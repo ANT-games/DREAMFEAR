@@ -1477,11 +1477,11 @@
 																{
 																	"id": "for",
 																	"objectClass": "System",
-																	"sid": 689210580647482,
+																	"sid": 137185819346346,
 																	"parameters": {
 																		"name": "\"angelFan\"",
 																		"start-index": "0",
-																		"end-index": "5"
+																		"end-index": "3"
 																	}
 																}
 															],
@@ -1501,10 +1501,10 @@
 																{
 																	"id": "set-angle-of-motion",
 																	"objectClass": "angelBossBullet",
-																	"sid": 171903192600090,
+																	"sid": 279261779806943,
 																	"behaviorType": "Bullet",
 																	"parameters": {
-																		"angle": "angle(bibleAngel.X, bibleAngel.Y, player1.X, player1.Y) + (loopindex(\"angelFan\") - 1) * 16"
+																		"angle": "angle(bibleAngel.X, bibleAngel.Y, player1.X, player1.Y) + (loopindex(\"angelFan\") - 1) * 32"
 																	}
 																},
 																{
@@ -1691,9 +1691,9 @@
 														{
 															"id": "every-x-seconds",
 															"objectClass": "System",
-															"sid": 171903192600111,
+															"sid": 450317270414008,
 															"parameters": {
-																"interval-seconds": "1.2"
+																"interval-seconds": "2"
 															}
 														}
 													],
@@ -1710,7 +1710,7 @@
 																	"parameters": {
 																		"name": "\"angelCross\"",
 																		"start-index": "0",
-																		"end-index": "47"
+																		"end-index": "24"
 																	}
 																}
 															],
@@ -1733,7 +1733,7 @@
 																	"sid": 171903192600115,
 																	"behaviorType": "Bullet",
 																	"parameters": {
-																		"angle": "floor(loopindex(\"angelCross\") / 12) * 90 + (loopindex(\"angelCross\") % 12) * 3 - 16.5"
+																		"angle": "floor(loopindex(\"angelCross\") / 6) * 90 + (loopindex(\"angelCross\") % 6) * 5 - 12.5"
 																	}
 																},
 																{
@@ -1780,11 +1780,11 @@
 																{
 																	"id": "for",
 																	"objectClass": "System",
-																	"sid": 171903192600121,
+																	"sid": 309074637296294,
 																	"parameters": {
 																		"name": "\"angelRingC\"",
 																		"start-index": "0",
-																		"end-index": "47"
+																		"end-index": "12"
 																	}
 																}
 															],
@@ -1804,10 +1804,10 @@
 																{
 																	"id": "set-angle-of-motion",
 																	"objectClass": "angelBossBullet",
-																	"sid": 171903192600123,
+																	"sid": 212410546691105,
 																	"behaviorType": "Bullet",
 																	"parameters": {
-																		"angle": "loopindex(\"angelRingC\") * 7.5 + bibleAngel.bulletDirection"
+																		"angle": "loopindex(\"angelRingC\") * 28.8 + bibleAngel.bulletDirection"
 																	}
 																},
 																{
