@@ -351,6 +351,26 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 299209392161809,
+							"parameters": {
+								"where": "back",
+								"value": "\"longerFlash\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 838044973980186,
+							"parameters": {
+								"where": "back",
+								"value": "\"slowEnemies\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 906605623228700,
 							"parameters": {
 								"where": "back",
@@ -501,17 +521,6 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
-							"sid": 572149657541839,
-							"disabled": true,
-							"parameters": {
-								"where": "back",
-								"value": "\"slowEnemies\"",
-								"axis": "x"
-							}
-						},
-						{
-							"id": "push",
-							"objectClass": "upgradesAvailableArray",
 							"sid": 697180544509245,
 							"parameters": {
 								"where": "back",
@@ -651,6 +660,7 @@
 							"id": "shuffle",
 							"objectClass": "upgradesAvailableArray",
 							"sid": 943381774546251,
+							"disabled": true,
 							"parameters": {
 								"axis": "x"
 							}
@@ -1301,6 +1311,150 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "longerFlash",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 367863122211035
+										},
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 552898443373932
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 422799663147278,
+											"parameters": {
+												"variable": "flashingHurtTime",
+												"value": "2.4"
+											}
+										}
+									],
+									"sid": 501478593063155,
+									"isOrBlock": true
+								}
+							],
+							"sid": 195705580615304
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "slowEnemies",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 188623918500001,
+											"parameters": {
+												"interval-seconds": "0.1"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 188623918500002,
+											"parameters": {
+												"object": "enemies"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "enemies",
+											"sid": 188623918500003,
+											"parameters": {
+												"instance-variable": "hp",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "enemies",
+											"sid": 188623918500004,
+											"parameters": {
+												"instance-variable": "startHP",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "enemies",
+											"sid": 188623918500005,
+											"parameters": {
+												"animation": "\"death\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-max-speed",
+											"objectClass": "enemies",
+											"sid": 495223399050763,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"max-speed": "Self.maxSpeed * (Self.hp/Self.startHP) + (Self.maxSpeed/2.5)"
+											}
+										},
+										{
+											"id": "set-max-speed",
+											"objectClass": "enemies",
+											"sid": 207274831725340,
+											"behaviorType": "Pathfinding",
+											"parameters": {
+												"speed": "Self.maxSpeed * (Self.hp/Self.startHP) + (Self.maxSpeed/2.5)"
+											}
+										}
+									],
+									"sid": 188623918500008,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-enabled",
+													"objectClass": "enemies",
+													"sid": 188623918500009,
+													"behaviorType": "Bullet"
+												}
+											],
+											"actions": [
+												{
+													"id": "set-speed",
+													"objectClass": "enemies",
+													"sid": 213777740535898,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "Self.maxSpeed * (Self.hp/Self.startHP) + (Self.maxSpeed/2.5)"
+													}
+												}
+											],
+											"sid": 188623918500011
+										}
+									]
+								}
+							],
+							"sid": 188623918496528
+						},
 						{
 							"eventType": "group",
 							"disabled": false,

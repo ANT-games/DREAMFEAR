@@ -73,6 +73,8 @@
         "goawayDesc": "Enemies fly back when they get hit",
         "daskExplosionName": "Dangerous and quick",
         "daskExplosionDesc": "When you dash, you leave a small explosion",
+        "longerFlashName": "Invulnerable",
+        "longerFlashDesc": "You remain immune to damage for a longer time after being hit ",
         "youDied": "YOU DIED",
         "earned": "Earned",
         "killed": "Enemies killed",
