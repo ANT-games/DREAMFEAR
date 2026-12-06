@@ -351,6 +351,26 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 491461114537400,
+							"parameters": {
+								"where": "back",
+								"value": "\"moreBullets\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 551594224763908,
+							"parameters": {
+								"where": "back",
+								"value": "\"waveBoost\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 704631954576576,
 							"parameters": {
 								"where": "back",
@@ -1381,7 +1401,322 @@
 							"title": "waveBoost",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "waveBoostActive",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 647833677900001
+								},
+								{
+									"eventType": "variable",
+									"name": "waveBoostToken",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 647833677900002
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-fade-in-finished",
+											"objectClass": "enemies",
+											"sid": 647833677900003,
+											"behaviorType": "Fade"
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 647833677900004,
+											"parameters": {
+												"variable": "waveBoostToken",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 647833677900005,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 647833677900006,
+													"parameters": {
+														"variable": "waveBoostActive"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 835251220629868,
+													"disabled": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 614181857919309
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 647833677900007,
+													"parameters": {
+														"instance-variable": "fireRate",
+														"value": "guns.fireRate * 0.75"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 267593223001488,
+													"parameters": {
+														"variable": "maxSpeedPlayer",
+														"value": "maxSpeedPlayer * 1.15"
+													}
+												},
+												{
+													"id": "set-max-speed",
+													"objectClass": "player1",
+													"sid": 647833677900009,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"max-speed": "maxSpeedPlayer"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 647833677900010,
+													"parameters": {
+														"variable": "waveBoostActive",
+														"value": "true"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 513339194165501,
+													"parameters": {
+														"seconds": "3",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "subtract-from-eventvar",
+													"objectClass": "System",
+													"sid": 308656298823549,
+													"parameters": {
+														"variable": "waveBoostToken",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 633783142719774,
+													"parameters": {
+														"instance-variable": "fireRate",
+														"value": "guns.fireRate / 0.75"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 503816496462573,
+													"parameters": {
+														"variable": "maxSpeedPlayer",
+														"value": "maxSpeedPlayer / 1.15"
+													}
+												},
+												{
+													"id": "set-max-speed",
+													"objectClass": "player1",
+													"sid": 779489302968186,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"max-speed": "maxSpeedPlayer"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 301349841063513,
+													"parameters": {
+														"variable": "waveBoostActive",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 647833677900011
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "combatEnemyArena",
+											"sid": 869160229594412,
+											"parameters": {
+												"instance-variable": "isFight"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 687100238777475
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 862182431514439,
+											"parameters": {
+												"variable": "waveBoostToken",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 500390837736504,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 918723932847023,
+													"parameters": {
+														"variable": "waveBoostActive"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 746873896515834,
+													"disabled": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 299571698665793
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 744586134945659,
+													"parameters": {
+														"instance-variable": "fireRate",
+														"value": "guns.fireRate * 0.75"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 586442372365523,
+													"parameters": {
+														"variable": "maxSpeedPlayer",
+														"value": "maxSpeedPlayer * 1.15"
+													}
+												},
+												{
+													"id": "set-max-speed",
+													"objectClass": "player1",
+													"sid": 395145705119580,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"max-speed": "maxSpeedPlayer"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 224960974005460,
+													"parameters": {
+														"variable": "waveBoostActive",
+														"value": "true"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 673520903891215,
+													"parameters": {
+														"seconds": "3",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "subtract-from-eventvar",
+													"objectClass": "System",
+													"sid": 843988894958456,
+													"parameters": {
+														"variable": "waveBoostToken",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 691523256229067,
+													"parameters": {
+														"instance-variable": "fireRate",
+														"value": "guns.fireRate / 0.75"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 532359540653194,
+													"parameters": {
+														"variable": "maxSpeedPlayer",
+														"value": "maxSpeedPlayer / 1.15"
+													}
+												},
+												{
+													"id": "set-max-speed",
+													"objectClass": "player1",
+													"sid": 511553629735934,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"max-speed": "maxSpeedPlayer"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 501106514129902,
+													"parameters": {
+														"variable": "waveBoostActive",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 654313761120873
+										}
+									]
+								}
+							],
 							"sid": 647833677883669
 						},
 						{
@@ -1390,7 +1725,79 @@
 							"title": "moreBullets",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 548858487900001
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 548858487900002,
+											"parameters": {
+												"object": "guns"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 548858487900003,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "guns",
+													"sid": 548858487900004,
+													"parameters": {
+														"instance-variable": "bulletsMax",
+														"comparison": 2,
+														"value": "5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 548858487900005,
+													"parameters": {
+														"instance-variable": "bulletsMax",
+														"value": "Self.bulletsMax + 1"
+													}
+												}
+											],
+											"sid": 548858487900006
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 548858487900007
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 548858487900008,
+													"parameters": {
+														"instance-variable": "bulletsMax",
+														"value": "round(Self.bulletsMax * 1.25)"
+													}
+												}
+											],
+											"sid": 548858487900009
+										}
+									]
+								}
+							],
 							"sid": 548858487898753
 						},
 						{

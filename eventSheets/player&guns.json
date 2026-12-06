@@ -826,6 +826,289 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "bullets destroy",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-speed",
+									"objectClass": "bullets",
+									"sid": 606987986297067,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"comparison": 2,
+										"speed": "50"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "bullets",
+									"sid": 818540005197158
+								}
+							],
+							"sid": 352019464406587,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "bullets",
+									"sid": 374315624630682,
+									"parameters": {
+										"object": "walls"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "bullets",
+									"sid": 313931469513476,
+									"parameters": {
+										"object": "enemies"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "bullets",
+									"sid": 919821745610428,
+									"parameters": {
+										"object": "enemyParts"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "bullets",
+									"sid": 645802768168025,
+									"parameters": {
+										"object": "bosses"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "bullets",
+									"sid": 890368159398766,
+									"parameters": {
+										"object": "sprike"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 502097419579307,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "bullets",
+											"sid": 122159888317619,
+											"parameters": {
+												"animation": "\"granate\""
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 599950195021443
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "granateBullet",
+											"sid": 946640776111549,
+											"parameters": {
+												"object": "fxBomb",
+												"layer": "\"obj1\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "fxBomb",
+											"sid": 291188085724167,
+											"parameters": {
+												"animation": "\"granate\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "shake",
+											"objectClass": "camera",
+											"sid": 357480264892731,
+											"behaviorType": "ScrollTo",
+											"parameters": {
+												"magnitude": "8 * (screenShake/100)",
+												"duration": "0.6",
+												"mode": "reducing-magnitude"
+											}
+										}
+									],
+									"sid": 526901088086335
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "bullets",
+											"sid": 195139895634905,
+											"parameters": {
+												"object": "enemies"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 412671749980058,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "enemies",
+													"sid": 280469661543866,
+													"parameters": {
+														"animation": "\"hide\""
+													},
+													"isInverted": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 944101623681679
+												}
+											],
+											"actions": [
+												{
+													"id": "shake",
+													"objectClass": "camera",
+													"sid": 131905257926362,
+													"behaviorType": "ScrollTo",
+													"parameters": {
+														"magnitude": "4 * (screenShake/100)",
+														"duration": "0.1",
+														"mode": "reducing-magnitude"
+													}
+												}
+											],
+											"sid": 205625042370353
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "bullets",
+											"sid": 307636527676824,
+											"parameters": {
+												"object": "bosses"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 900049961339539
+										}
+									],
+									"actions": [
+										{
+											"id": "shake",
+											"objectClass": "camera",
+											"sid": 543021428964583,
+											"behaviorType": "ScrollTo",
+											"parameters": {
+												"magnitude": "4 * (screenShake/100)",
+												"duration": "0.1",
+												"mode": "reducing-magnitude"
+											}
+										}
+									],
+									"sid": 343943625080732
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "bullets",
+											"sid": 654248869943673,
+											"parameters": {
+												"object": "walls"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 131112395295965
+										}
+									],
+									"actions": [],
+									"sid": 580404652343659,
+									"disabled": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 556462166184762,
+											"disabled": true
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 738739363733243,
+											"parameters": {
+												"seconds": "0.01",
+												"use-timescale": true
+											}
+										},
+										{
+											"callFunction": "spawnBulletDestroyParticle",
+											"sid": 578551772462287
+										},
+										{
+											"id": "destroy",
+											"objectClass": "bullets",
+											"sid": 194984394324306
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "bullets",
+											"sid": 914242821889211,
+											"disabled": true,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "0"
+											}
+										}
+									],
+									"sid": 340146765936594
+								}
+							],
+							"isOrBlock": true
+						}
+					],
+					"sid": 405928997912036
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
@@ -1467,255 +1750,6 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "is-overlapping-another-object",
-							"objectClass": "bullets",
-							"sid": 508402253074318,
-							"parameters": {
-								"object": "walls"
-							}
-						},
-						{
-							"id": "is-overlapping-another-object",
-							"objectClass": "bullets",
-							"sid": 564620855128829,
-							"parameters": {
-								"object": "enemies"
-							}
-						},
-						{
-							"id": "is-overlapping-another-object",
-							"objectClass": "bullets",
-							"sid": 390448348523119,
-							"parameters": {
-								"object": "enemyParts"
-							}
-						},
-						{
-							"id": "is-overlapping-another-object",
-							"objectClass": "bullets",
-							"sid": 129783372818163,
-							"parameters": {
-								"object": "bosses"
-							}
-						},
-						{
-							"id": "is-overlapping-another-object",
-							"objectClass": "bullets",
-							"sid": 489515311805727,
-							"parameters": {
-								"object": "sprike"
-							}
-						}
-					],
-					"actions": [],
-					"sid": 427087675355011,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-animation-playing",
-									"objectClass": "bullets",
-									"sid": 260945080387621,
-									"parameters": {
-										"animation": "\"granate\""
-									}
-								},
-								{
-									"id": "trigger-once-while-true",
-									"objectClass": "System",
-									"sid": 162956799912545
-								}
-							],
-							"actions": [
-								{
-									"id": "spawn-another-object",
-									"objectClass": "granateBullet",
-									"sid": 880574777233279,
-									"parameters": {
-										"object": "fxBomb",
-										"layer": "\"obj1\"",
-										"image-point": "0",
-										"create-hierarchy": false,
-										"template-name": "\"\""
-									}
-								},
-								{
-									"id": "set-animation",
-									"objectClass": "fxBomb",
-									"sid": 422552865792030,
-									"parameters": {
-										"animation": "\"granate\"",
-										"from": "beginning"
-									}
-								},
-								{
-									"id": "shake",
-									"objectClass": "camera",
-									"sid": 566567935761529,
-									"behaviorType": "ScrollTo",
-									"parameters": {
-										"magnitude": "8 * (screenShake/100)",
-										"duration": "0.6",
-										"mode": "reducing-magnitude"
-									}
-								}
-							],
-							"sid": 143586828354157
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "bullets",
-									"sid": 546073841119416,
-									"parameters": {
-										"object": "enemies"
-									}
-								}
-							],
-							"actions": [],
-							"sid": 617244776418094,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-animation-playing",
-											"objectClass": "enemies",
-											"sid": 378667315299737,
-											"parameters": {
-												"animation": "\"hide\""
-											},
-											"isInverted": true
-										},
-										{
-											"id": "trigger-once-while-true",
-											"objectClass": "System",
-											"sid": 396614949603771
-										}
-									],
-									"actions": [
-										{
-											"id": "shake",
-											"objectClass": "camera",
-											"sid": 720547968429378,
-											"behaviorType": "ScrollTo",
-											"parameters": {
-												"magnitude": "4 * (screenShake/100)",
-												"duration": "0.1",
-												"mode": "reducing-magnitude"
-											}
-										}
-									],
-									"sid": 384447979186388
-								}
-							],
-							"isOrBlock": true
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "bullets",
-									"sid": 814268809665907,
-									"parameters": {
-										"object": "bosses"
-									}
-								},
-								{
-									"id": "trigger-once-while-true",
-									"objectClass": "System",
-									"sid": 449137870805131
-								}
-							],
-							"actions": [
-								{
-									"id": "shake",
-									"objectClass": "camera",
-									"sid": 196109811019046,
-									"behaviorType": "ScrollTo",
-									"parameters": {
-										"magnitude": "4 * (screenShake/100)",
-										"duration": "0.1",
-										"mode": "reducing-magnitude"
-									}
-								}
-							],
-							"sid": 643703873474543
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "bullets",
-									"sid": 196188394696121,
-									"parameters": {
-										"object": "walls"
-									}
-								},
-								{
-									"id": "trigger-once-while-true",
-									"objectClass": "System",
-									"sid": 553080494525707
-								}
-							],
-							"actions": [],
-							"sid": 261753618803698,
-							"disabled": true
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "trigger-once-while-true",
-									"objectClass": "System",
-									"sid": 921605306265364,
-									"disabled": true
-								}
-							],
-							"actions": [
-								{
-									"id": "wait",
-									"objectClass": "System",
-									"sid": 819034009904759,
-									"parameters": {
-										"seconds": "0.01",
-										"use-timescale": true
-									}
-								},
-								{
-									"callFunction": "spawnBulletDestroyParticle",
-									"sid": 419421714440395
-								},
-								{
-									"id": "destroy",
-									"objectClass": "bullets",
-									"sid": 759159220059081
-								},
-								{
-									"id": "set-speed",
-									"objectClass": "bullets",
-									"sid": 889193809923522,
-									"disabled": true,
-									"behaviorType": "Bullet",
-									"parameters": {
-										"speed": "0"
-									}
-								}
-							],
-							"sid": 338741754303842
-						}
-					],
-					"isOrBlock": true
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
 							"id": "for-each",
 							"objectClass": "System",
 							"sid": 139039814279204,
@@ -1727,30 +1761,6 @@
 					],
 					"actions": [],
 					"sid": 958082841436254
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-speed",
-							"objectClass": "bullets",
-							"sid": 274427146177417,
-							"behaviorType": "Bullet",
-							"parameters": {
-								"comparison": 2,
-								"speed": "50"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "destroy",
-							"objectClass": "bullets",
-							"sid": 701592926636900
-						}
-					],
-					"sid": 543538550589053,
-					"isOrBlock": true
 				},
 				{
 					"eventType": "block",
