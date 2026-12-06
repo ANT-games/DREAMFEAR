@@ -351,6 +351,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 704631954576576,
+							"parameters": {
+								"where": "back",
+								"value": "\"levelHpBonus\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 299209392161809,
 							"parameters": {
 								"where": "back",
@@ -1311,6 +1321,78 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "levelHpBonus",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 284642868400001
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 528820449859403,
+											"parameters": {
+												"object-to-create": "medkit",
+												"layer": "\"loot\"",
+												"x": "player1.X",
+												"y": "player1.Y - 50",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 284642868400003
+								}
+							],
+							"sid": 284642868354192
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "ricochet",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 341966029903428
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "piercing",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 594063565991730
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "waveBoost",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 647833677883669
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "moreBullets",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 548858487898753
+						},
 						{
 							"eventType": "group",
 							"disabled": false,
