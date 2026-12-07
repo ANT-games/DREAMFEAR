@@ -351,6 +351,36 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 384255539419067,
+							"parameters": {
+								"where": "back",
+								"value": "\"piercing\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 679908513138655,
+							"parameters": {
+								"where": "back",
+								"value": "\"ricochet\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 309232712004535,
+							"parameters": {
+								"where": "back",
+								"value": "\"levelHpBonus\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 491461114537400,
 							"parameters": {
 								"where": "back",
@@ -365,16 +395,6 @@
 							"parameters": {
 								"where": "back",
 								"value": "\"waveBoost\"",
-								"axis": "x"
-							}
-						},
-						{
-							"id": "push",
-							"objectClass": "upgradesAvailableArray",
-							"sid": 704631954576576,
-							"parameters": {
-								"where": "back",
-								"value": "\"levelHpBonus\"",
 								"axis": "x"
 							}
 						},
@@ -690,7 +710,6 @@
 							"id": "shuffle",
 							"objectClass": "upgradesAvailableArray",
 							"sid": 943381774546251,
-							"disabled": true,
 							"parameters": {
 								"axis": "x"
 							}
@@ -1359,9 +1378,18 @@
 									],
 									"actions": [
 										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 842991733495463,
+											"parameters": {
+												"seconds": "0.1",
+												"use-timescale": true
+											}
+										},
+										{
 											"id": "create-object",
 											"objectClass": "System",
-											"sid": 528820449859403,
+											"sid": 194760895471454,
 											"parameters": {
 												"object-to-create": "medkit",
 												"layer": "\"loot\"",
@@ -1383,7 +1411,44 @@
 							"title": "ricochet",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "bullets",
+											"sid": 341966029900001
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bullets",
+											"sid": 814319730663281,
+											"parameters": {
+												"instance-variable": "size",
+												"comparison": 1,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "ricochet: allow 1 wall bounce; 2nd wall hit destroys (handled in bullets destroy)"
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "bullets",
+											"sid": 341966029900002,
+											"parameters": {
+												"instance-variable": "ricochetLimit",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 341966029900003
+								}
+							],
 							"sid": 341966029903428
 						},
 						{
@@ -1392,7 +1457,44 @@
 							"title": "piercing",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "bullets",
+											"sid": 594063565900001
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bullets",
+											"sid": 995385609808587,
+											"parameters": {
+												"instance-variable": "size",
+												"comparison": 1,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "piercing: allow 2 enemy pierces; 3rd enemy hit destroys (handled in bullets destroy)"
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "bullets",
+											"sid": 594063565900002,
+											"parameters": {
+												"instance-variable": "pierceLimit",
+												"value": "2"
+											}
+										}
+									],
+									"sid": 594063565900003
+								}
+							],
 							"sid": 594063565991730
 						},
 						{
@@ -1733,14 +1835,6 @@
 											"id": "trigger-once-while-true",
 											"objectClass": "System",
 											"sid": 548858487900001
-										},
-										{
-											"id": "for-each",
-											"objectClass": "System",
-											"sid": 548858487900002,
-											"parameters": {
-												"object": "guns"
-											}
 										}
 									],
 									"actions": [],
@@ -1750,52 +1844,70 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "compare-instance-variable",
-													"objectClass": "guns",
-													"sid": 548858487900004,
-													"parameters": {
-														"instance-variable": "bulletsMax",
-														"comparison": 2,
-														"value": "5"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "guns",
-													"sid": 548858487900005,
-													"parameters": {
-														"instance-variable": "bulletsMax",
-														"value": "Self.bulletsMax + 1"
-													}
-												}
-											],
-											"sid": 548858487900006
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "else",
+													"id": "for-each",
 													"objectClass": "System",
-													"sid": 548858487900007
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "guns",
-													"sid": 548858487900008,
+													"sid": 914361039742496,
 													"parameters": {
-														"instance-variable": "bulletsMax",
-														"value": "round(Self.bulletsMax * 1.25)"
+														"object": "guns"
 													}
 												}
 											],
-											"sid": 548858487900009
+											"actions": [],
+											"sid": 850056896417200,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "guns",
+															"sid": 933147041443192,
+															"parameters": {
+																"instance-variable": "bulletsMax",
+																"comparison": 2,
+																"value": "5"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "guns",
+															"sid": 905194742750376,
+															"parameters": {
+																"instance-variable": "bulletsMax",
+																"value": "Self.bulletsMax + 1"
+															}
+														}
+													],
+													"sid": 985012135478235
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 467579681227051
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "guns",
+															"sid": 911243879353624,
+															"parameters": {
+																"instance-variable": "bulletsMax",
+																"value": "round(Self.bulletsMax * 1.25)"
+															}
+														}
+													],
+													"sid": 922665793161488
+												}
+											]
 										}
-									]
+									],
+									"isOrBlock": true
 								}
 							],
 							"sid": 548858487898753

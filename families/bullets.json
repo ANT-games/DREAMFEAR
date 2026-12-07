@@ -23,6 +23,34 @@
 			"desc": "",
 			"show": true,
 			"sid": 115886959850208
+		},
+		{
+			"name": "pierceHits",
+			"type": "number",
+			"desc": "piercing: how many enemies this bullet has already passed through",
+			"show": true,
+			"sid": 594063565000001
+		},
+		{
+			"name": "pierceLimit",
+			"type": "number",
+			"desc": "piercing: max enemy pierces allowed before destroy (2 with upgrade, 0 = destroy on first enemy)",
+			"show": true,
+			"sid": 594063565000002
+		},
+		{
+			"name": "ricochetHits",
+			"type": "number",
+			"desc": "ricochet: how many walls this bullet has already bounced off",
+			"show": true,
+			"sid": 341966029000001
+		},
+		{
+			"name": "ricochetLimit",
+			"type": "number",
+			"desc": "ricochet: max wall bounces allowed before destroy (1 with upgrade, 0 = destroy on first wall)",
+			"show": true,
+			"sid": 341966029000002
 		}
 	],
 	"behaviorTypes": [
