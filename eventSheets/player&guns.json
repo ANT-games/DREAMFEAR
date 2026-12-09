@@ -1282,7 +1282,6 @@
 										}
 									],
 									"sid": 340146765936594,
-									"isOrBlock": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -1329,7 +1328,8 @@
 											],
 											"sid": 405928997900026
 										}
-									]
+									],
+									"isOrBlock": true
 								}
 							],
 							"isOrBlock": true
@@ -2325,6 +2325,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 280997632125856
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 525053727967784
 												}
 											],
 											"sid": 730671896070358
@@ -2395,6 +2399,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 218143450847651
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 952317624024418
 												}
 											],
 											"sid": 177783483031412
@@ -2465,6 +2473,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 840234905633256
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 500057220372566
 												}
 											],
 											"sid": 810423753796873
@@ -2535,6 +2547,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 211556306995384
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 100424487836165
 												}
 											],
 											"sid": 808611590031041
@@ -2605,6 +2621,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 805022449774486
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 316492981193113
 												}
 											],
 											"sid": 480732624537438
@@ -2675,6 +2695,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 403527789608641
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 643479740681200
 												}
 											],
 											"sid": 124396520470241
@@ -2745,6 +2769,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 644853659372268
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 630154626122801
 												}
 											],
 											"sid": 840442365085890
@@ -2815,6 +2843,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 529635054937299
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 798842277126226
 												}
 											],
 											"sid": 940832545181325
@@ -2885,6 +2917,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 868443589324506
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 157295303844904
 												}
 											],
 											"sid": 659347636146099
@@ -3063,6 +3099,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 709157435293418
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 337700758431054
 												}
 											],
 											"sid": 455836013742505
@@ -3385,6 +3425,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 280709531960464
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 573653314111280
 												}
 											],
 											"sid": 613809513286823
@@ -3587,6 +3631,10 @@
 												{
 													"callFunction": "substractStress",
 													"sid": 307935497173445
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 126049768632176
 												}
 											],
 											"sid": 329378851117149

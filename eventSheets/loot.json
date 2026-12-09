@@ -260,6 +260,16 @@
 			"disabled": true
 		},
 		{
+			"eventType": "variable",
+			"name": "bombsLimit",
+			"type": "number",
+			"initialValue": "3",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 403324477098358
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -287,6 +297,16 @@
 						"instance-variable": "active"
 					},
 					"isInverted": true
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 208959009632025,
+					"parameters": {
+						"variable": "bombs",
+						"comparison": 2,
+						"value": "bombsLimit"
+					}
 				}
 			],
 			"actions": [

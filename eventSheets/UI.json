@@ -153,9 +153,9 @@
 				{
 					"id": "set-text",
 					"objectClass": "bombsText",
-					"sid": 669754665325444,
+					"sid": 718226711625140,
 					"parameters": {
-						"text": "bombs"
+						"text": "bombs & \"/\" & bombsLimit"
 					}
 				},
 				{

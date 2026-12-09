@@ -351,6 +351,26 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 464490615468839,
+							"parameters": {
+								"where": "back",
+								"value": "\"noBulletLost\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 223096054890617,
+							"parameters": {
+								"where": "back",
+								"value": "\"moreBombs\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 384255539419067,
 							"parameters": {
 								"where": "back",
@@ -710,6 +730,7 @@
 							"id": "shuffle",
 							"objectClass": "upgradesAvailableArray",
 							"sid": 943381774546251,
+							"disabled": true,
 							"parameters": {
 								"axis": "x"
 							}
@@ -1360,6 +1381,98 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "moreBombs",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 893966843104333
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 166415030109223,
+											"parameters": {
+												"variable": "bombsLimit",
+												"value": "5"
+											}
+										}
+									],
+									"sid": 491416343468625
+								}
+							],
+							"sid": 192739705401693
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "noBulletLost",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"functionName": "bulletRecovery",
+									"functionDescription": "",
+									"functionCategory": "",
+									"functionReturnType": "none",
+									"functionCopyPicked": false,
+									"functionIsAsync": false,
+									"functionParameters": [],
+									"eventType": "function-block",
+									"conditions": [],
+									"actions": [],
+									"sid": 155832587629372,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "guns",
+													"sid": 488444843910085,
+													"parameters": {
+														"instance-variable": "isUsed"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 317202599904702,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "20"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-to-instvar",
+													"objectClass": "guns",
+													"sid": 478652343990250,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 890791221873367
+										}
+									]
+								}
+							],
+							"sid": 903687776514791
+						},
 						{
 							"eventType": "group",
 							"disabled": false,
