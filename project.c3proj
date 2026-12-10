@@ -689,14 +689,16 @@
 							"autoShotGunBullet",
 							"powerShotGunBullet",
 							"laserGunBullet",
-							"pneumaticBullet"
+							"pneumaticBullet",
+							"summonEyeBullet"
 						],
 						"subfolders": [],
 						"name": "bullets"
 					},
 					{
 						"items": [
-							"maskProtector"
+							"maskProtector",
+							"eyeTurretSummon"
 						],
 						"subfolders": [],
 						"name": "summons"

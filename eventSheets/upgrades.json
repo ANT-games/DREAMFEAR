@@ -351,6 +351,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 841462504282648,
+							"parameters": {
+								"where": "back",
+								"value": "\"eyeSummon\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 464490615468839,
 							"parameters": {
 								"where": "back",
@@ -1381,6 +1391,15 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "eyeSummon",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 913211315541812
+						},
 						{
 							"eventType": "group",
 							"disabled": false,

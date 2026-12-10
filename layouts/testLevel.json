@@ -648,7 +648,11 @@
 					"instanceVariables": {
 						"damage": 40,
 						"size": 1,
-						"kbPower": 180
+						"kbPower": 180,
+						"pierceHits": 0,
+						"pierceLimit": 0,
+						"ricochetHits": 0,
+						"ricochetLimit": 0
 					},
 					"behaviors": {
 						"Bullet": {

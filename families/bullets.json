@@ -87,6 +87,7 @@
 		"autoShotGunBullet",
 		"powerShotGunBullet",
 		"laserGunBullet",
-		"pneumaticBullet"
+		"pneumaticBullet",
+		"summonEyeBullet"
 	]
 }
