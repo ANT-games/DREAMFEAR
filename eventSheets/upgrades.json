@@ -1397,7 +1397,191 @@
 							"title": "eyeSummon",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 913211315500001,
+											"parameters": {
+												"first-value": "eyeTurretSummon.Count",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 913211315500002
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "player1",
+											"sid": 913211315500003,
+											"parameters": {
+												"object": "eyeTurretSummon",
+												"layer": "\"characters\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-position",
+											"objectClass": "eyeTurretSummon",
+											"sid": 913211315500004,
+											"parameters": {
+												"x": "player1.X + 22",
+												"y": "player1.Y - 26"
+											}
+										},
+										{
+											"id": "set-collisions-enabled",
+											"objectClass": "eyeTurretSummon",
+											"sid": 913211315500005,
+											"parameters": {
+												"collisions": "disabled"
+											}
+										}
+									],
+									"sid": 913211315500006
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 913211315500007
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 913211315500008,
+											"parameters": {
+												"object": "eyeTurretSummon"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "eyeTurretSummon",
+											"sid": 913211315500009,
+											"parameters": {
+												"x": "lerp(Self.X, player1.X + 22, 0.12)",
+												"y": "lerp(Self.Y, player1.Y - 26, 0.12)"
+											}
+										}
+									],
+									"sid": 913211315500010
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "eyeTurretSummon",
+											"sid": 860881011695768,
+											"parameters": {
+												"comparison": 0,
+												"number": "0"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 774449856716715,
+											"disabled": true,
+											"parameters": {
+												"object": "eyeTurretSummon"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 913211315500017
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "eyeTurretSummon",
+											"sid": 913211315500023,
+											"parameters": {
+												"object": "summonEyeBullet",
+												"layer": "\"bullets\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 913211315500026,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "enemies",
+													"sid": 228834175634362,
+													"parameters": {
+														"which": "nearest",
+														"x": "eyeTurretSummon.X",
+														"y": "eyeTurretSummon.Y",
+														"z": "0",
+														"pick-all-tied": false
+													}
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "enemies",
+													"sid": 311865850827981,
+													"parameters": {
+														"animation": "\"death\""
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "enemies",
+													"sid": 118003296138272,
+													"parameters": {
+														"instance-variable": "hp",
+														"comparison": 4,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "summonEyeBullet",
+													"sid": 149181930249549,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "angle(eyeTurretSummon.X, eyeTurretSummon.Y, enemies.X, enemies.Y)"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "summonEyeBullet",
+													"sid": 945084409519561,
+													"parameters": {
+														"angle": "angle(eyeTurretSummon.X, eyeTurretSummon.Y, enemies.X, enemies.Y)"
+													}
+												}
+											],
+											"sid": 363739517034040
+										}
+									]
+								}
+							],
 							"sid": 913211315541812
 						},
 						{

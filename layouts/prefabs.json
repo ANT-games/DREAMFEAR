@@ -48753,8 +48753,8 @@
 					"behaviors": {
 						"Bullet": {
 							"properties": {
-								"speed": 700,
-								"acceleration": -150,
+								"speed": 200,
+								"acceleration": -5,
 								"gravity": 0,
 								"bounce-off-solids": false,
 								"set-angle": true,
@@ -48787,9 +48787,9 @@
 					"locked": false,
 					"world": {
 						"x": 189,
-						"y": -531,
+						"y": -521,
 						"width": 13,
-						"height": 5,
+						"height": 7,
 						"originX": 0.46153846153846156,
 						"originY": 0.5,
 						"color": [
