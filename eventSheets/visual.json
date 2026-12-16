@@ -2255,14 +2255,14 @@
 					"conditions": [
 						{
 							"id": "on-destroyed",
-							"objectClass": "surgeonKnife",
+							"objectClass": "handBossKnife",
 							"sid": 923244688809277
 						}
 					],
 					"actions": [
 						{
 							"id": "spawn-another-object",
-							"objectClass": "surgeonKnife",
+							"objectClass": "handBossKnife",
 							"sid": 211167210500593,
 							"parameters": {
 								"object": "bulletHitParticle",
@@ -2286,7 +2286,7 @@
 							"objectClass": "bulletHitParticle",
 							"sid": 120338665873933,
 							"parameters": {
-								"angle": "surgeonKnife.Angle"
+								"angle": "handBossKnife.Angle"
 							}
 						},
 						{

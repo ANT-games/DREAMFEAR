@@ -30804,7 +30804,7 @@
 					}
 				},
 				{
-					"type": "surgeonKnife",
+					"type": "handBossKnife",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Animation 1",
