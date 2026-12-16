@@ -92,7 +92,7 @@
 	],
 	"members": [
 		"bossEye",
-		"bossSurgeon",
+		"bossHand",
 		"bossSheep",
 		"bossPlant",
 		"maskBoss",

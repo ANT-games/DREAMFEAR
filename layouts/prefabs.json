@@ -30700,7 +30700,7 @@
 					}
 				},
 				{
-					"type": "bossSurgeon",
+					"type": "bossHand",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "idle",
@@ -30787,12 +30787,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2858,
-						"y": -104,
+						"x": 2859,
+						"y": -99,
 						"width": 96,
 						"height": 96,
-						"originX": 0.5,
-						"originY": 0.5,
+						"originX": 0.4895833333333333,
+						"originY": 0.65625,
 						"color": [
 							1,
 							1,
@@ -48708,7 +48708,16 @@
 					"instanceVariables": {
 						"damage": 0
 					},
-					"behaviors": {},
+					"behaviors": {
+						"LineOfSight": {
+							"properties": {
+								"obstacles": "solids",
+								"range": 150,
+								"cone-of-view": 360,
+								"use-collision-cells": true
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -48742,7 +48751,7 @@
 					"sid": 997446130482265,
 					"tags": "",
 					"instanceVariables": {
-						"damage": 50,
+						"damage": 30,
 						"size": 4,
 						"kbPower": 340,
 						"pierceHits": 0,

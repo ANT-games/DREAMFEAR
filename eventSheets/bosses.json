@@ -153,7 +153,7 @@
 							"objectClass": "System",
 							"sid": 579267537819777,
 							"parameters": {
-								"object-to-create": "bossSurgeon",
+								"object-to-create": "bossHand",
 								"layer": "\"characters\"",
 								"x": "bossZone.X",
 								"y": "bossZone.Y - 10",
@@ -2891,7 +2891,7 @@
 				{
 					"eventType": "group",
 					"disabled": false,
-					"title": "surgeon boss",
+					"title": "hand boss",
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
@@ -2900,7 +2900,7 @@
 							"conditions": [
 								{
 									"id": "is-boolean-instance-variable-set",
-									"objectClass": "bossSurgeon",
+									"objectClass": "bossHand",
 									"sid": 362231565420929,
 									"parameters": {
 										"instance-variable": "active"
@@ -2922,7 +2922,7 @@
 									"actions": [
 										{
 											"id": "set-instvar-value",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 620619411550074,
 											"parameters": {
 												"instance-variable": "phase",
@@ -2937,7 +2937,7 @@
 									"conditions": [
 										{
 											"id": "compare-instance-variable",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 700878943698836,
 											"parameters": {
 												"instance-variable": "phase",
@@ -2963,7 +2963,7 @@
 										},
 										{
 											"id": "set-instvar-value",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 404404627264392,
 											"parameters": {
 												"instance-variable": "phase",
@@ -2978,7 +2978,7 @@
 									"conditions": [
 										{
 											"id": "compare-instance-variable",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 113046931924531,
 											"parameters": {
 												"instance-variable": "phase",
@@ -3004,7 +3004,7 @@
 										},
 										{
 											"id": "set-instvar-value",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 496705489879112,
 											"parameters": {
 												"instance-variable": "phase",
@@ -3199,7 +3199,7 @@
 									"conditions": [
 										{
 											"id": "is-animation-playing",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 433147215789029,
 											"parameters": {
 												"animation": "\"jumpAttack\""
@@ -3207,11 +3207,11 @@
 										},
 										{
 											"id": "compare-animation-frame",
-											"objectClass": "bossSurgeon",
-											"sid": 736488859728219,
+											"objectClass": "bossHand",
+											"sid": 697183393275448,
 											"parameters": {
 												"comparison": 0,
-												"number": "16"
+												"number": "9"
 											}
 										},
 										{
@@ -3240,15 +3240,15 @@
 									"conditions": [
 										{
 											"id": "is-animation-playing",
-											"objectClass": "bossSurgeon",
-											"sid": 467105233786159,
+											"objectClass": "bossHand",
+											"sid": 799668776284297,
 											"parameters": {
-												"animation": "\"jumpAttack\""
+												"animation": "\"groundAttack\""
 											}
 										},
 										{
 											"id": "compare-animation-frame",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 351348338224280,
 											"parameters": {
 												"comparison": 4,
@@ -3257,18 +3257,18 @@
 										},
 										{
 											"id": "compare-animation-frame",
-											"objectClass": "bossSurgeon",
-											"sid": 538532307858400,
+											"objectClass": "bossHand",
+											"sid": 636618084161773,
 											"parameters": {
 												"comparison": 2,
-												"number": "15"
+												"number": "11"
 											}
 										}
 									],
 									"actions": [
 										{
 											"id": "set-collisions-enabled",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 685023110427274,
 											"parameters": {
 												"collisions": "disabled"
@@ -3289,7 +3289,7 @@
 									"actions": [
 										{
 											"id": "set-collisions-enabled",
-											"objectClass": "bossSurgeon",
+											"objectClass": "bossHand",
 											"sid": 450118596555297,
 											"parameters": {
 												"collisions": "enabled"
@@ -3300,93 +3300,7 @@
 								},
 								{
 									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-on-screen",
-											"objectClass": "sawSurgeon",
-											"sid": 297030862316348,
-											"isInverted": true
-										},
-										{
-											"id": "on-collision-with-another-object",
-											"objectClass": "sawSurgeon",
-											"sid": 907638339726530,
-											"disabled": true,
-											"parameters": {
-												"object": "walls"
-											}
-										},
-										{
-											"id": "on-collision-with-another-object",
-											"objectClass": "sawSurgeon",
-											"sid": 377102892628274,
-											"disabled": true,
-											"parameters": {
-												"object": "sprike"
-											}
-										},
-										{
-											"id": "compare-speed",
-											"objectClass": "surgeonKnife",
-											"sid": 969110042746170,
-											"disabled": true,
-											"behaviorType": "Bullet",
-											"parameters": {
-												"comparison": 2,
-												"speed": "10"
-											}
-										},
-										{
-											"id": "on-collision-with-another-object",
-											"objectClass": "bigEyeBullet",
-											"sid": 402314421901709,
-											"disabled": true,
-											"parameters": {
-												"object": "player1"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "destroy",
-											"objectClass": "sawSurgeon",
-											"sid": 606738481744785,
-											"disabled": true
-										},
-										{
-											"id": "set-enabled",
-											"objectClass": "sawSurgeon",
-											"sid": 958041826186541,
-											"behaviorType": "Bullet",
-											"parameters": {
-												"state": "disabled"
-											}
-										},
-										{
-											"id": "stop-animation",
-											"objectClass": "sawSurgeon",
-											"sid": 876144008388269
-										}
-									],
-									"sid": 999048028819453,
-									"disabled": true,
-									"isOrBlock": true
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "bossEye",
-											"sid": 972356241488279,
-											"disabled": true,
-											"parameters": {
-												"instance-variable": "hp",
-												"comparison": 4,
-												"value": "0"
-											}
-										}
-									],
+									"conditions": [],
 									"actions": [],
 									"sid": 667466649045779,
 									"children": [
@@ -3395,7 +3309,7 @@
 											"conditions": [
 												{
 													"id": "compare-instance-variable",
-													"objectClass": "bossSurgeon",
+													"objectClass": "bossHand",
 													"sid": 653998067017380,
 													"parameters": {
 														"instance-variable": "phase",
@@ -3408,290 +3322,13 @@
 											"sid": 436159991141076,
 											"children": [
 												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "trigger-once-while-true",
-															"objectClass": "System",
-															"sid": 787018422432791
-														}
-													],
-													"actions": [
-														{
-															"id": "set-animation",
-															"objectClass": "bossSurgeon",
-															"sid": 277923114214976,
-															"parameters": {
-																"animation": "\"jumpAttack\"",
-																"from": "beginning"
-															}
-														}
-													],
-													"sid": 939187595463151
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-animation-playing",
-															"objectClass": "bossSurgeon",
-															"sid": 905212648794041,
-															"parameters": {
-																"animation": "\"jumpAttack\""
-															}
-														},
-														{
-															"id": "compare-animation-frame",
-															"objectClass": "bossSurgeon",
-															"sid": 467896162187997,
-															"parameters": {
-																"comparison": 0,
-																"number": "11"
-															}
-														},
-														{
-															"id": "trigger-once-while-true",
-															"objectClass": "System",
-															"sid": 151582308101338
-														}
-													],
-													"actions": [
-														{
-															"id": "set-position",
-															"objectClass": "bossSurgeon",
-															"sid": 841665262756776,
-															"parameters": {
-																"x": "bossZone.X",
-																"y": "bossZone.Y - 10"
-															}
-														}
-													],
-													"sid": 345603193062997
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-animation-playing",
-															"objectClass": "bossSurgeon",
-															"sid": 390915116810860,
-															"parameters": {
-																"animation": "\"jumpAttack\""
-															},
-															"isInverted": true
-														}
-													],
-													"actions": [],
-													"sid": 896309405201454,
-													"children": [
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "every-x-seconds",
-																	"objectClass": "System",
-																	"sid": 823990729618924,
-																	"parameters": {
-																		"interval-seconds": "1.5"
-																	}
-																}
-															],
-															"actions": [
-																{
-																	"id": "set-animation",
-																	"objectClass": "bossSurgeon",
-																	"sid": 939292007518843,
-																	"parameters": {
-																		"animation": "\"attack1\"",
-																		"from": "beginning"
-																	}
-																}
-															],
-															"sid": 478551541625938
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "every-x-seconds",
-																	"objectClass": "System",
-																	"sid": 663654842158446,
-																	"parameters": {
-																		"interval-seconds": "2"
-																	}
-																}
-															],
-															"actions": [
-																{
-																	"id": "create-object",
-																	"objectClass": "System",
-																	"sid": 278668293452646,
-																	"parameters": {
-																		"object-to-create": "sawSurgeon",
-																		"layer": "\"obj1\"",
-																		"x": "bossSurgeon.X",
-																		"y": "bossSurgeon.Y + sawSurgeon.Orbit.SecondaryRadius",
-																		"create-hierarchy": false,
-																		"template-name": "\"\""
-																	}
-																},
-																{
-																	"id": "create-object",
-																	"objectClass": "System",
-																	"sid": 329906119036428,
-																	"parameters": {
-																		"object-to-create": "sawSurgeon",
-																		"layer": "\"obj1\"",
-																		"x": "bossSurgeon.X",
-																		"y": "bossSurgeon.Y - sawSurgeon.Orbit.SecondaryRadius",
-																		"create-hierarchy": false,
-																		"template-name": "\"\""
-																	}
-																}
-															],
-															"sid": 688784596340879
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "on-animation-finished",
-																	"objectClass": "bossSurgeon",
-																	"sid": 306423510025785,
-																	"parameters": {
-																		"animation": "\"attack1\""
-																	}
-																}
-															],
-															"actions": [
-																{
-																	"id": "set-animation",
-																	"objectClass": "bossSurgeon",
-																	"sid": 645791120087386,
-																	"parameters": {
-																		"animation": "\"idle\"",
-																		"from": "beginning"
-																	}
-																}
-															],
-															"sid": 193529676200323
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "compare-x",
-																	"objectClass": "bossSurgeon",
-																	"sid": 193840153059696,
-																	"parameters": {
-																		"comparison": 1,
-																		"x-co-ordinate": "bossZone.X"
-																	}
-																},
-																{
-																	"id": "compare-y",
-																	"objectClass": "bossSurgeon",
-																	"sid": 303504272596302,
-																	"parameters": {
-																		"comparison": 1,
-																		"y-co-ordinate": "bossZone.Y - 50"
-																	}
-																}
-															],
-															"actions": [],
-															"sid": 858664491561445,
-															"isOrBlock": true
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "compare-animation-frame",
-																	"objectClass": "bossSurgeon",
-																	"sid": 959915119416508,
-																	"parameters": {
-																		"comparison": 0,
-																		"number": "6"
-																	}
-																},
-																{
-																	"id": "is-animation-playing",
-																	"objectClass": "bossSurgeon",
-																	"sid": 947382824123544,
-																	"parameters": {
-																		"animation": "\"attack1\""
-																	}
-																},
-																{
-																	"id": "trigger-once-while-true",
-																	"objectClass": "System",
-																	"sid": 472036981749764
-																}
-															],
-															"actions": [],
-															"sid": 477876053133290,
-															"children": [
-																{
-																	"eventType": "block",
-																	"conditions": [
-																		{
-																			"id": "for",
-																			"objectClass": "System",
-																			"sid": 949164678014825,
-																			"parameters": {
-																				"name": "\"knives\"",
-																				"start-index": "1",
-																				"end-index": "20"
-																			}
-																		}
-																	],
-																	"actions": [
-																		{
-																			"id": "wait",
-																			"objectClass": "System",
-																			"sid": 123012598598040,
-																			"disabled": true,
-																			"parameters": {
-																				"seconds": "0.15",
-																				"use-timescale": true
-																			}
-																		},
-																		{
-																			"id": "spawn-another-object",
-																			"objectClass": "bossSurgeon",
-																			"sid": 320482246823882,
-																			"parameters": {
-																				"object": "surgeonKnife",
-																				"layer": "\"obj1\"",
-																				"image-point": "\"knife1\"",
-																				"create-hierarchy": false,
-																				"template-name": "\"\""
-																			}
-																		},
-																		{
-																			"id": "set-angle-of-motion",
-																			"objectClass": "surgeonKnife",
-																			"sid": 937460444690846,
-																			"behaviorType": "Bullet",
-																			"parameters": {
-																				"angle": "loopindex(\"knives\") * 18"
-																			}
-																		},
-																		{
-																			"id": "set-mirrored",
-																			"objectClass": "surgeonKnife",
-																			"sid": 615360005375916,
-																			"disabled": true,
-																			"parameters": {
-																				"state": "mirrored"
-																			}
-																		}
-																	],
-																	"sid": 388390518307502
-																}
-															]
-														}
-													]
+													"eventType": "group",
+													"disabled": false,
+													"title": "phase 1 boss hand",
+													"description": "",
+													"isActiveOnStart": true,
+													"children": [],
+													"sid": 515048163238168
 												}
 											]
 										},
@@ -3699,34 +3336,9 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "on-animation-finished",
-													"objectClass": "bossSurgeon",
-													"sid": 686842133036819,
-													"parameters": {
-														"animation": "\"jumpAttack\""
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-animation",
-													"objectClass": "bossSurgeon",
-													"sid": 914854750148553,
-													"parameters": {
-														"animation": "\"idle\"",
-														"from": "beginning"
-													}
-												}
-											],
-											"sid": 487839004004825
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
 													"id": "compare-instance-variable",
-													"objectClass": "bossSurgeon",
-													"sid": 747997080075227,
+													"objectClass": "bossHand",
+													"sid": 163631405928350,
 													"parameters": {
 														"instance-variable": "phase",
 														"comparison": 0,
@@ -3735,71 +3347,45 @@
 												}
 											],
 											"actions": [],
+											"sid": 420807588087610,
+											"children": [
+												{
+													"eventType": "group",
+													"disabled": false,
+													"title": "phase 2 boss hand",
+													"description": "",
+													"isActiveOnStart": true,
+													"children": [],
+													"sid": 609445266669341
+												}
+											],
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "bossHand",
+													"sid": 344525882608403,
+													"parameters": {
+														"instance-variable": "phase",
+														"comparison": 0,
+														"value": "3"
+													}
+												}
+											],
+											"actions": [],
 											"sid": 122986318399860,
 											"children": [
 												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "every-x-seconds",
-															"objectClass": "System",
-															"sid": 477226659231727,
-															"parameters": {
-																"interval-seconds": "5"
-															}
-														}
-													],
-													"actions": [
-														{
-															"id": "set-animation",
-															"objectClass": "bossSurgeon",
-															"sid": 894925189894860,
-															"parameters": {
-																"animation": "\"jumpAttack\"",
-																"from": "beginning"
-															}
-														}
-													],
-													"sid": 349918137124953
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-animation-playing",
-															"objectClass": "bossSurgeon",
-															"sid": 660975553871544,
-															"parameters": {
-																"animation": "\"jumpAttack\""
-															}
-														},
-														{
-															"id": "compare-animation-frame",
-															"objectClass": "bossSurgeon",
-															"sid": 808808603278595,
-															"parameters": {
-																"comparison": 0,
-																"number": "11"
-															}
-														},
-														{
-															"id": "trigger-once-while-true",
-															"objectClass": "System",
-															"sid": 691887287296267
-														}
-													],
-													"actions": [
-														{
-															"id": "set-position",
-															"objectClass": "bossSurgeon",
-															"sid": 908102277415302,
-															"parameters": {
-																"x": "player1.X",
-																"y": "player1.Y"
-															}
-														}
-													],
-													"sid": 491273276346497
+													"eventType": "group",
+													"disabled": false,
+													"title": "phase 3 boss hand",
+													"description": "",
+													"isActiveOnStart": true,
+													"children": [],
+													"sid": 359489064728179
 												}
 											],
 											"isOrBlock": true

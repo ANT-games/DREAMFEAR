@@ -1399,6 +1399,26 @@
 							"isActiveOnStart": true,
 							"children": [
 								{
+									"eventType": "variable",
+									"name": "eyeOffsetX",
+									"type": "number",
+									"initialValue": "22",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 913211315500027
+								},
+								{
+									"eventType": "variable",
+									"name": "eyeOffsetY",
+									"type": "number",
+									"initialValue": "-26",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 913211315500028
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
@@ -1435,8 +1455,8 @@
 											"objectClass": "eyeTurretSummon",
 											"sid": 913211315500004,
 											"parameters": {
-												"x": "player1.X + 22",
-												"y": "player1.Y - 26"
+												"x": "player1.X + eyeOffsetX",
+												"y": "player1.Y + eyeOffsetY"
 											}
 										},
 										{
@@ -1454,16 +1474,53 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "every-tick",
+											"id": "every-x-seconds",
 											"objectClass": "System",
-											"sid": 913211315500007
+											"sid": 752873183775660,
+											"parameters": {
+												"interval-seconds": "0.01"
+											}
 										},
 										{
-											"id": "for-each",
-											"objectClass": "System",
-											"sid": 913211315500008,
+											"id": "is-overlapping-another-object",
+											"objectClass": "player1",
+											"sid": 913211315500030,
 											"parameters": {
-												"object": "eyeTurretSummon"
+												"object": "back"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 913211315500031,
+											"parameters": {
+												"variable": "eyeOffsetX",
+												"value": "22 * ((player1.X < back.BBoxMidX) ? 1 : -1)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 913211315500032,
+											"parameters": {
+												"variable": "eyeOffsetY",
+												"value": "26 * ((player1.Y < back.BBoxMidY) ? 1 : -1)"
+											}
+										}
+									],
+									"sid": 913211315500033
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 953070455461604,
+											"parameters": {
+												"interval-seconds": "0.01"
 											}
 										}
 									],
@@ -1473,8 +1530,8 @@
 											"objectClass": "eyeTurretSummon",
 											"sid": 913211315500009,
 											"parameters": {
-												"x": "lerp(Self.X, player1.X + 22, 0.12)",
-												"y": "lerp(Self.Y, player1.Y - 26, 0.12)"
+												"x": "lerp(Self.X, player1.X + eyeOffsetX, 0.12)",
+												"y": "lerp(Self.Y, player1.Y + eyeOffsetY, 0.12)"
 											}
 										}
 									],
@@ -1493,18 +1550,19 @@
 											}
 										},
 										{
-											"id": "for-each",
-											"objectClass": "System",
-											"sid": 774449856716715,
-											"disabled": true,
-											"parameters": {
-												"object": "eyeTurretSummon"
-											}
-										},
-										{
 											"id": "trigger-once-while-true",
 											"objectClass": "System",
 											"sid": 913211315500017
+										},
+										{
+											"id": "has-los-to-object",
+											"objectClass": "eyeTurretSummon",
+											"sid": 217687489200775,
+											"behaviorType": "LineOfSight",
+											"parameters": {
+												"object": "enemies",
+												"image-point": "0"
+											}
 										}
 									],
 									"actions": [
@@ -1519,9 +1577,63 @@
 												"create-hierarchy": false,
 												"template-name": "\"\""
 											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 264896835419085,
+											"parameters": {
+												"seconds": "0.1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "eyeTurretSummon",
+											"sid": 183575442954675,
+											"parameters": {
+												"object": "summonEyeBullet",
+												"layer": "\"bullets\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 715141374956331,
+											"parameters": {
+												"seconds": "0.1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "eyeTurretSummon",
+											"sid": 339358342740024,
+											"parameters": {
+												"object": "summonEyeBullet",
+												"layer": "\"bullets\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
 										}
 									],
-									"sid": 913211315500026,
+									"sid": 913211315500026
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "summonEyeBullet",
+											"sid": 254954876476031
+										}
+									],
+									"actions": [],
+									"sid": 900997790928815,
 									"children": [
 										{
 											"eventType": "block",
@@ -1529,11 +1641,11 @@
 												{
 													"id": "pick-nearestfurthest",
 													"objectClass": "enemies",
-													"sid": 228834175634362,
+													"sid": 724700117374468,
 													"parameters": {
 														"which": "nearest",
-														"x": "eyeTurretSummon.X",
-														"y": "eyeTurretSummon.Y",
+														"x": "player1.X",
+														"y": "player1.Y",
 														"z": "0",
 														"pick-all-tied": false
 													}
@@ -1541,43 +1653,30 @@
 												{
 													"id": "is-animation-playing",
 													"objectClass": "enemies",
-													"sid": 311865850827981,
+													"sid": 304216978312703,
 													"parameters": {
 														"animation": "\"death\""
 													},
 													"isInverted": true
 												},
 												{
-													"id": "compare-instance-variable",
+													"id": "is-on-screen",
 													"objectClass": "enemies",
-													"sid": 118003296138272,
-													"parameters": {
-														"instance-variable": "hp",
-														"comparison": 4,
-														"value": "0"
-													}
+													"sid": 739285043935792
 												}
 											],
 											"actions": [
 												{
-													"id": "set-angle-of-motion",
+													"id": "set-angle-toward-position",
 													"objectClass": "summonEyeBullet",
-													"sid": 149181930249549,
-													"behaviorType": "Bullet",
+													"sid": 587610533109535,
 													"parameters": {
-														"angle": "angle(eyeTurretSummon.X, eyeTurretSummon.Y, enemies.X, enemies.Y)"
-													}
-												},
-												{
-													"id": "set-angle",
-													"objectClass": "summonEyeBullet",
-													"sid": 945084409519561,
-													"parameters": {
-														"angle": "angle(eyeTurretSummon.X, eyeTurretSummon.Y, enemies.X, enemies.Y)"
+														"x": "enemies.X",
+														"y": "enemies.Y"
 													}
 												}
 											],
-											"sid": 363739517034040
+											"sid": 825538436057074
 										}
 									]
 								}
