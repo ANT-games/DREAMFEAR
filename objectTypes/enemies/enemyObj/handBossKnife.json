@@ -29,14 +29,14 @@
 						"imageSpriteId": 5494858,
 						"collisionPoly": {
 							"points": [
-								0.4375,
-								0.46875,
-								0.5,
-								0.46875,
-								0.5,
-								0.53125,
-								0.4375,
-								0.53125
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -55,14 +55,14 @@
 						"imageSpriteId": 2724599,
 						"collisionPoly": {
 							"points": [
-								0.4375,
-								0.46875,
-								0.5,
-								0.46875,
-								0.5,
-								0.53125,
-								0.4375,
-								0.53125
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -72,8 +72,8 @@
 					{
 						"width": 32,
 						"height": 32,
-						"originX": 0.5,
-						"originY": 0.46875,
+						"originX": 0.46875,
+						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -81,14 +81,14 @@
 						"imageSpriteId": 7226335,
 						"collisionPoly": {
 							"points": [
-								0.46875,
-								0.4375,
-								0.53125,
-								0.4375,
-								0.53125,
-								0.5,
-								0.46875,
-								0.5
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -98,8 +98,8 @@
 					{
 						"width": 32,
 						"height": 32,
-						"originX": 0.5,
-						"originY": 0.46875,
+						"originX": 0.46875,
+						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -107,14 +107,14 @@
 						"imageSpriteId": 9018146,
 						"collisionPoly": {
 							"points": [
-								0.46875,
-								0.4375,
-								0.53125,
-								0.4375,
-								0.53125,
-								0.5,
-								0.46875,
-								0.5
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -124,7 +124,7 @@
 					{
 						"width": 32,
 						"height": 32,
-						"originX": 0.53125,
+						"originX": 0.46875,
 						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
@@ -133,14 +133,14 @@
 						"imageSpriteId": 2761036,
 						"collisionPoly": {
 							"points": [
-								0.5,
-								0.46875,
-								0.5625,
-								0.46875,
-								0.5625,
-								0.53125,
-								0.5,
-								0.53125
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -150,7 +150,7 @@
 					{
 						"width": 32,
 						"height": 32,
-						"originX": 0.53125,
+						"originX": 0.46875,
 						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
@@ -159,14 +159,14 @@
 						"imageSpriteId": 1469979,
 						"collisionPoly": {
 							"points": [
-								0.5,
-								0.46875,
-								0.5625,
-								0.46875,
-								0.5625,
-								0.53125,
-								0.5,
-								0.53125
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -176,8 +176,8 @@
 					{
 						"width": 32,
 						"height": 32,
-						"originX": 0.5,
-						"originY": 0.53125,
+						"originX": 0.46875,
+						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -185,14 +185,14 @@
 						"imageSpriteId": 1791613,
 						"collisionPoly": {
 							"points": [
-								0.46875,
-								0.5,
-								0.53125,
-								0.5,
-								0.53125,
-								0.5625,
-								0.46875,
-								0.5625
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,
@@ -202,8 +202,8 @@
 					{
 						"width": 32,
 						"height": 32,
-						"originX": 0.5,
-						"originY": 0.53125,
+						"originX": 0.46875,
+						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
@@ -211,14 +211,14 @@
 						"imageSpriteId": 7017510,
 						"collisionPoly": {
 							"points": [
-								0.46875,
-								0.5,
-								0.53125,
-								0.5,
-								0.53125,
-								0.5625,
-								0.46875,
-								0.5625
+								0.34375,
+								0.3718750476837158,
+								0.59375,
+								0.375,
+								0.59375,
+								0.625,
+								0.34375,
+								0.625
 							]
 						},
 						"useCollisionPoly": true,

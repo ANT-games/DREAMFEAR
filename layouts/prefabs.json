@@ -30837,7 +30837,7 @@
 						},
 						"Bullet": {
 							"properties": {
-								"speed": 110,
+								"speed": 90,
 								"acceleration": -20,
 								"gravity": 0,
 								"bounce-off-solids": false,
@@ -48850,7 +48850,12 @@
 	"height": 6000,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",
