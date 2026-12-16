@@ -2951,13 +2951,13 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "0.15"
+														"value": "0.1"
 													}
 												},
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "handBossKnife",
-													"sid": 705740563069141,
+													"sid": 280623399724378,
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
@@ -2969,14 +2969,14 @@
 													"objectClass": "System",
 													"sid": 287671505700006,
 													"parameters": {
-														"interval-seconds": "0.04"
+														"interval-seconds": "0.05"
 													}
 												}
 											],
 											"actions": [
 												{
 													"type": "comment",
-													"text": "pattern 1: strong home toward player"
+													"text": "pattern 1: steady arc home — anglelerp so turn never wraps the wrong way"
 												},
 												{
 													"id": "set-angle-of-motion",
@@ -2984,7 +2984,15 @@
 													"sid": 281294745701333,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "lerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.08)"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.14)"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "handBossKnife",
+													"sid": 705740563069141,
+													"parameters": {
+														"angle": "Self.Bullet.AngleOfMotion"
 													}
 												}
 											],
@@ -3015,11 +3023,21 @@
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "handBossKnife",
-													"sid": 543132329223715,
+													"sid": 443145786229536,
+													"parameters": {
+														"instance-variable": "lifetime",
+														"comparison": 4,
+														"value": "0.08"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "handBossKnife",
+													"sid": 579246342167622,
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "0.8"
+														"value": "1"
 													}
 												},
 												{
@@ -3027,14 +3045,14 @@
 													"objectClass": "System",
 													"sid": 287671505700012,
 													"parameters": {
-														"interval-seconds": "0.035"
+														"interval-seconds": "0.05"
 													}
 												}
 											],
 											"actions": [
 												{
 													"type": "comment",
-													"text": "pattern 2: tight spiral curve"
+													"text": "pattern 2: spiral flourish then pull toward player (UID picks spiral side)"
 												},
 												{
 													"id": "set-angle-of-motion",
@@ -3042,11 +3060,19 @@
 													"sid": 287671505700013,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 6.5 * ((Self.UID % 2) * 2 - 1)"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion + 3.2 * ((Self.UID % 2) * 2 - 1), angle(Self.X, Self.Y, player1.X, player1.Y), 0.1)"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "handBossKnife",
+													"sid": 287671505700014,
+													"parameters": {
+														"angle": "Self.Bullet.AngleOfMotion"
 													}
 												}
 											],
-											"sid": 287671505700014
+											"sid": 766667212553397
 										}
 									]
 								},
@@ -3077,7 +3103,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "0.25"
+														"value": "0.18"
 													}
 												},
 												{
@@ -3089,7 +3115,7 @@
 											"actions": [
 												{
 													"type": "comment",
-													"text": "pattern 3: early hard retarget at player"
+													"text": "pattern 3: hard lock onto player once, then stay locked"
 												},
 												{
 													"id": "set-angle-of-motion",
@@ -3101,16 +3127,25 @@
 													}
 												},
 												{
-													"id": "set-speed",
+													"id": "set-angle",
 													"objectClass": "handBossKnife",
 													"sid": 287671505700021,
+													"parameters": {
+														"angle": "Self.Bullet.AngleOfMotion"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "handBossKnife",
+													"sid": 287671505700020,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"speed": "Self.Bullet.Speed + 35"
+														"speed": "Self.Bullet.Speed + 40"
 													}
 												}
 											],
-											"sid": 287671505700020
+											"sid": 287671505700022,
+											"disabled": true
 										},
 										{
 											"eventType": "block",
@@ -3118,48 +3153,56 @@
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "handBossKnife",
-													"sid": 287671505700022,
+													"sid": 287671505700023,
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "0.45"
+														"value": "0.18"
 													}
 												},
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "handBossKnife",
-													"sid": 766667212553397,
+													"sid": 598109635803098,
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "0.8"
+														"value": "0.9"
 													}
 												},
 												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
-													"sid": 287671505700023,
+													"sid": 418021951863048,
 													"parameters": {
-														"interval-seconds": "0.05"
+														"interval-seconds": "0.04"
 													}
 												}
 											],
 											"actions": [
 												{
 													"type": "comment",
-													"text": "pattern 3: keep chasing after retarget"
+													"text": "pattern 3: continuous missile chase — always shortest turn to player"
 												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "handBossKnife",
-													"sid": 418021951863048,
+													"sid": 824472973618565,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "lerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.2)"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.1)"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "handBossKnife",
+													"sid": 705740563069142,
+													"parameters": {
+														"angle": "Self.Bullet.AngleOfMotion"
 													}
 												}
 											],
-											"sid": 287671505700025
+											"sid": 287671505700026
 										}
 									]
 								}
@@ -3826,11 +3869,11 @@
 																				{
 																					"id": "for",
 																					"objectClass": "System",
-																					"sid": 515048163200020,
+																					"sid": 388139914416351,
 																					"parameters": {
 																						"name": "\"handRingP1\"",
 																						"start-index": "0",
-																						"end-index": "11"
+																						"end-index": "8"
 																					}
 																				}
 																			],
@@ -3850,10 +3893,10 @@
 																				{
 																					"id": "set-angle-of-motion",
 																					"objectClass": "handBossKnife",
-																					"sid": 515048163200022,
+																					"sid": 340823830546239,
 																					"behaviorType": "Bullet",
 																					"parameters": {
-																						"angle": "loopindex(\"handRingP1\") * 30 + bossHand.bulletDirection * 8"
+																						"angle": "loopindex(\"handRingP1\") * 30 + bossHand.bulletDirection * 11"
 																					}
 																				},
 																				{
@@ -4423,10 +4466,10 @@
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "handBossKnife",
-																			"sid": 609445266600023,
+																			"sid": 833368916573956,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "angle(bossHand.X, bossHand.Y, player1.X, player1.Y) + (loopindex(\"handAimP2\") - 4) * 12"
+																				"angle": "angle(bossHand.X, bossHand.Y, player1.X, player1.Y) + (loopindex(\"handAimP2\") - 6) * 12"
 																			}
 																		},
 																		{
