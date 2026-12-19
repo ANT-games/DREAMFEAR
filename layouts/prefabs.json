@@ -30713,8 +30713,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"shadowType": 1,
-						"hp": 1600,
-						"hpMax": 1600,
+						"hp": 2400,
+						"hpMax": 2400,
 						"active": false,
 						"phase": 0,
 						"movementDestinationX": 0,
