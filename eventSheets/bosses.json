@@ -1906,6 +1906,164 @@
 							]
 						},
 						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "paranoia boss patterns",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bigEyeBullet",
+											"sid": 903534649170001,
+											"parameters": {
+												"instance-variable": "pattern",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "pattern 0: straight readable flight"
+										}
+									],
+									"sid": 903534649170002
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bigEyeBullet",
+											"sid": 903534649170003,
+											"parameters": {
+												"instance-variable": "pattern",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 903534649170004,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "bigEyeBullet",
+													"sid": 903534649170005,
+													"parameters": {
+														"instance-variable": "lifetime",
+														"comparison": 2,
+														"value": "2.4"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 903534649170006,
+													"parameters": {
+														"interval-seconds": "0.05"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 1: slow iris spiral, UID picks turn side"
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "bigEyeBullet",
+													"sid": 903534649170007,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "Self.Bullet.AngleOfMotion + 2.4 * ((Self.UID % 2) * 2 - 1)"
+													}
+												}
+											],
+											"sid": 903534649170008
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bigEyeBullet",
+											"sid": 903534649170009,
+											"parameters": {
+												"instance-variable": "pattern",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 903534649170010,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "bigEyeBullet",
+													"sid": 903534649170011,
+													"parameters": {
+														"instance-variable": "lifetime",
+														"comparison": 4,
+														"value": "0.55"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "bigEyeBullet",
+													"sid": 903534649170012,
+													"parameters": {
+														"instance-variable": "lifetime",
+														"comparison": 2,
+														"value": "1.7"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 903534649170013,
+													"parameters": {
+														"interval-seconds": "0.06"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 2: delayed soft glance toward player"
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "bigEyeBullet",
+													"sid": 903534649170014,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.07)"
+													}
+												}
+											],
+											"sid": 903534649170015
+										}
+									]
+								}
+							],
+							"sid": 903534649170016
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -2165,11 +2323,15 @@
 															"objectClass": "System",
 															"sid": 903217098944773,
 															"parameters": {
-																"interval-seconds": "0.1"
+																"interval-seconds": "1.15"
 															}
 														}
 													],
 													"actions": [
+														{
+															"type": "comment",
+															"text": "phase 1: aimed 5-fan, then slow 8-ring iris"
+														},
 														{
 															"id": "set-instvar-value",
 															"objectClass": "bossEye",
@@ -2195,38 +2357,177 @@
 															"parameters": {
 																"frame-number": "Self.curFrame"
 															}
-														},
-														{
-															"id": "spawn-another-object",
-															"objectClass": "bossEye",
-															"sid": 879014370476093,
-															"parameters": {
-																"object": "bigEyeBullet",
-																"layer": "\"obj2\"",
-																"image-point": "0",
-																"create-hierarchy": false,
-																"template-name": "\"\""
-															}
-														},
-														{
-															"id": "set-angle-toward-position",
-															"objectClass": "bigEyeBullet",
-															"sid": 981567802975685,
-															"parameters": {
-																"x": "player1.X",
-																"y": "player1.Y"
-															}
-														},
-														{
-															"id": "set-angle",
-															"objectClass": "bigEyeBullet",
-															"sid": 794690041041503,
-															"parameters": {
-																"angle": "Self.Angle + random(-20,20)"
-															}
 														}
 													],
-													"sid": 344937722404661
+													"sid": 344937722404661,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 903534649170020,
+																	"parameters": {
+																		"name": "\"eyeFanP1\"",
+																		"start-index": "0",
+																		"end-index": "4"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossEye",
+																	"sid": 903534649170021,
+																	"parameters": {
+																		"object": "bigEyeBullet",
+																		"layer": "\"obj2\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170022,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossEye.X, bossEye.Y, player1.X, player1.Y) + (loopindex(\"eyeFanP1\") - 2) * 18"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170023,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "118"
+																	}
+																},
+																{
+																	"id": "set-acceleration",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170024,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"acceleration": "0"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170025,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																}
+															],
+															"sid": 903534649170026
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"id": "wait",
+																	"objectClass": "System",
+																	"sid": 903534649170027,
+																	"parameters": {
+																		"seconds": "0.32",
+																		"use-timescale": true
+																	}
+																}
+															],
+															"sid": 903534649170028,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "for",
+																			"objectClass": "System",
+																			"sid": 903534649170029,
+																			"parameters": {
+																				"name": "\"eyeRingP1\"",
+																				"start-index": "0",
+																				"end-index": "7"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "bossEye",
+																			"sid": 903534649170030,
+																			"parameters": {
+																				"object": "bigEyeBullet",
+																				"layer": "\"obj2\"",
+																				"image-point": "0",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170031,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "loopindex(\"eyeRingP1\") * 45 + bossEye.bulletDirection"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170032,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "92"
+																			}
+																		},
+																		{
+																			"id": "set-acceleration",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170033,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"acceleration": "0"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170034,
+																			"parameters": {
+																				"instance-variable": "pattern",
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"sid": 903534649170035
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "add-to-instvar",
+																			"objectClass": "bossEye",
+																			"sid": 903534649170036,
+																			"parameters": {
+																				"instance-variable": "bulletDirection",
+																				"value": "14"
+																			}
+																		}
+																	],
+																	"sid": 903534649170037
+																}
+															]
+														}
+													]
 												},
 												{
 													"eventType": "block",
@@ -2398,11 +2699,15 @@
 															"objectClass": "System",
 															"sid": 530315753335658,
 															"parameters": {
-																"interval-seconds": "0.1"
+																"interval-seconds": "0.26"
 															}
 														}
 													],
 													"actions": [
+														{
+															"type": "comment",
+															"text": "phase 2: slow 2-arm iris spiral"
+														},
 														{
 															"id": "spawn-another-object",
 															"objectClass": "bossEye",
@@ -2416,11 +2721,39 @@
 															}
 														},
 														{
-															"id": "set-angle",
+															"id": "set-angle-of-motion",
 															"objectClass": "bigEyeBullet",
 															"sid": 702482009917511,
+															"behaviorType": "Bullet",
 															"parameters": {
 																"angle": "bossEye.bulletDirection"
+															}
+														},
+														{
+															"id": "set-speed",
+															"objectClass": "bigEyeBullet",
+															"sid": 903534649170040,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "105"
+															}
+														},
+														{
+															"id": "set-acceleration",
+															"objectClass": "bigEyeBullet",
+															"sid": 903534649170041,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"acceleration": "0"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "bigEyeBullet",
+															"sid": 903534649170042,
+															"parameters": {
+																"instance-variable": "pattern",
+																"value": "0"
 															}
 														},
 														{
@@ -2436,53 +2769,39 @@
 															}
 														},
 														{
-															"id": "set-angle",
+															"id": "set-angle-of-motion",
 															"objectClass": "bigEyeBullet",
 															"sid": 767453541610669,
+															"behaviorType": "Bullet",
 															"parameters": {
-																"angle": "bossEye.bulletDirection + 120"
+																"angle": "bossEye.bulletDirection + 180"
 															}
 														},
 														{
-															"id": "spawn-another-object",
-															"objectClass": "bossEye",
-															"sid": 367749498894656,
-															"parameters": {
-																"object": "bigEyeBullet",
-																"layer": "\"obj1\"",
-																"image-point": "0",
-																"create-hierarchy": false,
-																"template-name": "\"\""
-															}
-														},
-														{
-															"id": "set-angle",
+															"id": "set-speed",
 															"objectClass": "bigEyeBullet",
-															"sid": 777080694138010,
+															"sid": 903534649170043,
+															"behaviorType": "Bullet",
 															"parameters": {
-																"angle": "bossEye.bulletDirection + 240"
+																"speed": "105"
 															}
 														},
 														{
-															"id": "spawn-another-object",
-															"objectClass": "bossEye",
-															"sid": 764329013551560,
-															"disabled": true,
-															"parameters": {
-																"object": "bigEyeBullet",
-																"layer": "\"obj1\"",
-																"image-point": "0",
-																"create-hierarchy": false,
-																"template-name": "\"\""
-															}
-														},
-														{
-															"id": "set-angle",
+															"id": "set-acceleration",
 															"objectClass": "bigEyeBullet",
-															"sid": 627954265983785,
-															"disabled": true,
+															"sid": 903534649170044,
+															"behaviorType": "Bullet",
 															"parameters": {
-																"angle": "bossEye.bulletDirection + 270"
+																"acceleration": "0"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "bigEyeBullet",
+															"sid": 903534649170045,
+															"parameters": {
+																"instance-variable": "pattern",
+																"value": "0"
 															}
 														},
 														{
@@ -2491,11 +2810,99 @@
 															"sid": 725812423722977,
 															"parameters": {
 																"instance-variable": "bulletDirection",
-																"value": "10"
+																"value": "13"
 															}
 														}
 													],
 													"sid": 557978375563863
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 903534649170046,
+															"parameters": {
+																"interval-seconds": "2.35"
+															}
+														}
+													],
+													"actions": [
+														{
+															"type": "comment",
+															"text": "phase 2: 10-bullet ring with wide gaps"
+														}
+													],
+													"sid": 903534649170047,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 903534649170048,
+																	"parameters": {
+																		"name": "\"eyeRingP2\"",
+																		"start-index": "0",
+																		"end-index": "9"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossEye",
+																	"sid": 903534649170049,
+																	"parameters": {
+																		"object": "bigEyeBullet",
+																		"layer": "\"obj1\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170050,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "loopindex(\"eyeRingP2\") * 36 + bossEye.bulletDirection + 18"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170051,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "84"
+																	}
+																},
+																{
+																	"id": "set-acceleration",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170052,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"acceleration": "0"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170053,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "1"
+																	}
+																}
+															],
+															"sid": 903534649170054
+														}
+													]
 												},
 												{
 													"eventType": "block",
@@ -2618,63 +3025,39 @@
 															"objectClass": "System",
 															"sid": 850342679310061,
 															"parameters": {
-																"interval-seconds": "4"
+																"interval-seconds": "3.8"
 															}
 														}
 													],
 													"actions": [
 														{
-															"id": "spawn-another-object",
+															"type": "comment",
+															"text": "phase 3: double iris ring, aimed fan, then 4 small eyes on a cross"
+														},
+														{
+															"id": "set-instvar-value",
 															"objectClass": "bossEye",
-															"sid": 823629695262384,
-															"disabled": true,
+															"sid": 323367668579214,
 															"parameters": {
-																"object": "bigEyeBullet",
-																"layer": "\"obj2\"",
-																"image-point": "0",
-																"create-hierarchy": false,
-																"template-name": "\"\""
+																"instance-variable": "curFrame",
+																"value": "Self.AnimationFrame"
 															}
 														},
 														{
-															"id": "set-angle",
-															"objectClass": "bigEyeBullet",
-															"sid": 256659602163103,
-															"disabled": true,
-															"parameters": {
-																"angle": "bossEye.bulletDirection"
-															}
-														},
-														{
-															"id": "spawn-another-object",
+															"id": "set-animation",
 															"objectClass": "bossEye",
-															"sid": 384376462139738,
-															"disabled": true,
+															"sid": 855490378016654,
 															"parameters": {
-																"object": "bigEyeBullet",
-																"layer": "\"obj2\"",
-																"image-point": "0",
-																"create-hierarchy": false,
-																"template-name": "\"\""
+																"animation": "\"attack\"",
+																"from": "beginning"
 															}
 														},
 														{
-															"id": "set-angle",
-															"objectClass": "bigEyeBullet",
-															"sid": 620893915916292,
-															"disabled": true,
-															"parameters": {
-																"angle": "bossEye.bulletDirection + 180"
-															}
-														},
-														{
-															"id": "add-to-instvar",
+															"id": "set-animation-frame",
 															"objectClass": "bossEye",
-															"sid": 688440825473599,
-															"disabled": true,
+															"sid": 769628780149972,
 															"parameters": {
-																"instance-variable": "bulletDirection",
-																"value": "10"
+																"frame-number": "Self.curFrame"
 															}
 														}
 													],
@@ -2684,24 +3067,17 @@
 															"eventType": "block",
 															"conditions": [
 																{
-																	"id": "repeat",
+																	"id": "for",
 																	"objectClass": "System",
-																	"sid": 648230467609111,
+																	"sid": 903534649170060,
 																	"parameters": {
-																		"count": "36"
+																		"name": "\"eyeRingP3a\"",
+																		"start-index": "0",
+																		"end-index": "9"
 																	}
 																}
 															],
 															"actions": [
-																{
-																	"id": "wait",
-																	"objectClass": "System",
-																	"sid": 282541410440037,
-																	"parameters": {
-																		"seconds": "0.03",
-																		"use-timescale": true
-																	}
-																},
 																{
 																	"id": "spawn-another-object",
 																	"objectClass": "bossEye",
@@ -2720,68 +3096,34 @@
 																	"sid": 273122502944178,
 																	"behaviorType": "Bullet",
 																	"parameters": {
-																		"angle": "random(360)"
+																		"angle": "loopindex(\"eyeRingP3a\") * 36 + bossEye.bulletDirection"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170061,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "98"
+																	}
+																},
+																{
+																	"id": "set-acceleration",
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170062,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"acceleration": "0"
 																	}
 																},
 																{
 																	"id": "set-instvar-value",
-																	"objectClass": "bossEye",
-																	"sid": 323367668579214,
+																	"objectClass": "bigEyeBullet",
+																	"sid": 903534649170063,
 																	"parameters": {
-																		"instance-variable": "curFrame",
-																		"value": "Self.AnimationFrame"
-																	}
-																},
-																{
-																	"id": "set-animation",
-																	"objectClass": "bossEye",
-																	"sid": 855490378016654,
-																	"parameters": {
-																		"animation": "\"attack\"",
-																		"from": "beginning"
-																	}
-																},
-																{
-																	"id": "set-animation-frame",
-																	"objectClass": "bossEye",
-																	"sid": 769628780149972,
-																	"parameters": {
-																		"frame-number": "Self.curFrame"
-																	}
-																},
-																{
-																	"id": "wait",
-																	"objectClass": "System",
-																	"sid": 961790656106863,
-																	"parameters": {
-																		"seconds": "0.3",
-																		"use-timescale": true
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "bossEye",
-																	"sid": 626289726315325,
-																	"parameters": {
-																		"instance-variable": "curFrame",
-																		"value": "Self.AnimationFrame"
-																	}
-																},
-																{
-																	"id": "set-animation",
-																	"objectClass": "bossEye",
-																	"sid": 434901748083176,
-																	"parameters": {
-																		"animation": "\"idle\"",
-																		"from": "beginning"
-																	}
-																},
-																{
-																	"id": "set-animation-frame",
-																	"objectClass": "bossEye",
-																	"sid": 958192699338128,
-																	"parameters": {
-																		"frame-number": "Self.curFrame"
+																		"instance-variable": "pattern",
+																		"value": "0"
 																	}
 																}
 															],
@@ -2789,49 +3131,243 @@
 														},
 														{
 															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "repeat",
-																	"objectClass": "System",
-																	"sid": 789091373464422,
-																	"parameters": {
-																		"count": "5"
-																	}
-																}
-															],
+															"conditions": [],
 															"actions": [
 																{
-																	"id": "spawn-another-object",
-																	"objectClass": "bossEye",
-																	"sid": 944111781036094,
+																	"id": "wait",
+																	"objectClass": "System",
+																	"sid": 903534649170064,
 																	"parameters": {
-																		"object": "eyeSmall",
-																		"layer": "\"characters\"",
-																		"image-point": "0",
-																		"create-hierarchy": false,
-																		"template-name": "\"\""
-																	}
-																},
-																{
-																	"id": "set-enabled",
-																	"objectClass": "eyeSmall",
-																	"sid": 464394018696596,
-																	"behaviorType": "Bullet",
-																	"parameters": {
-																		"state": "enabled"
-																	}
-																},
-																{
-																	"id": "set-angle-of-motion",
-																	"objectClass": "eyeSmall",
-																	"sid": 560692947000818,
-																	"behaviorType": "Bullet",
-																	"parameters": {
-																		"angle": "random(360)"
+																		"seconds": "0.42",
+																		"use-timescale": true
 																	}
 																}
 															],
-															"sid": 796962493865440
+															"sid": 903534649170065,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "for",
+																			"objectClass": "System",
+																			"sid": 903534649170066,
+																			"parameters": {
+																				"name": "\"eyeRingP3b\"",
+																				"start-index": "0",
+																				"end-index": "9"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "bossEye",
+																			"sid": 903534649170067,
+																			"parameters": {
+																				"object": "bigEyeBullet",
+																				"layer": "\"characters\"",
+																				"image-point": "0",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170068,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "loopindex(\"eyeRingP3b\") * 36 + bossEye.bulletDirection + 18"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170069,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "82"
+																			}
+																		},
+																		{
+																			"id": "set-acceleration",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170070,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"acceleration": "0"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170071,
+																			"parameters": {
+																				"instance-variable": "pattern",
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"sid": 903534649170072
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "for",
+																			"objectClass": "System",
+																			"sid": 903534649170073,
+																			"parameters": {
+																				"name": "\"eyeFanP3\"",
+																				"start-index": "0",
+																				"end-index": "4"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "bossEye",
+																			"sid": 903534649170074,
+																			"parameters": {
+																				"object": "bigEyeBullet",
+																				"layer": "\"characters\"",
+																				"image-point": "0",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170075,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "angle(bossEye.X, bossEye.Y, player1.X, player1.Y) + (loopindex(\"eyeFanP3\") - 2) * 16"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170076,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "112"
+																			}
+																		},
+																		{
+																			"id": "set-acceleration",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170077,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"acceleration": "0"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "bigEyeBullet",
+																			"sid": 903534649170078,
+																			"parameters": {
+																				"instance-variable": "pattern",
+																				"value": "2"
+																			}
+																		}
+																	],
+																	"sid": 903534649170079
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "for",
+																			"objectClass": "System",
+																			"sid": 903534649170080,
+																			"parameters": {
+																				"name": "\"eyeMinionP3\"",
+																				"start-index": "0",
+																				"end-index": "3"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "bossEye",
+																			"sid": 944111781036094,
+																			"parameters": {
+																				"object": "eyeSmall",
+																				"layer": "\"characters\"",
+																				"image-point": "0",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-enabled",
+																			"objectClass": "eyeSmall",
+																			"sid": 464394018696596,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"state": "enabled"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "eyeSmall",
+																			"sid": 560692947000818,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "loopindex(\"eyeMinionP3\") * 90 + bossEye.bulletDirection"
+																			}
+																		}
+																	],
+																	"sid": 796962493865440
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "add-to-instvar",
+																			"objectClass": "bossEye",
+																			"sid": 903534649170081,
+																			"parameters": {
+																				"instance-variable": "bulletDirection",
+																				"value": "18"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "bossEye",
+																			"sid": 626289726315325,
+																			"parameters": {
+																				"instance-variable": "curFrame",
+																				"value": "Self.AnimationFrame"
+																			}
+																		},
+																		{
+																			"id": "set-animation",
+																			"objectClass": "bossEye",
+																			"sid": 434901748083176,
+																			"parameters": {
+																				"animation": "\"idle\"",
+																				"from": "beginning"
+																			}
+																		},
+																		{
+																			"id": "set-animation-frame",
+																			"objectClass": "bossEye",
+																			"sid": 958192699338128,
+																			"parameters": {
+																				"frame-number": "Self.curFrame"
+																			}
+																		}
+																	],
+																	"sid": 903534649170082
+																}
+															]
 														}
 													]
 												},
