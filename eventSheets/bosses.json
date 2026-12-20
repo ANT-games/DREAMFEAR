@@ -9528,7 +9528,7 @@
 									"actions": [
 										{
 											"type": "comment",
-											"text": "just direct bullet"
+											"text": "pattern 0: straight bullet"
 										}
 									],
 									"sid": 343939083901960
@@ -9560,7 +9560,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "1"
+														"value": "0.08"
 													}
 												},
 												{
@@ -9568,111 +9568,36 @@
 													"objectClass": "maskBossBullet",
 													"sid": 410693677445379,
 													"parameters": {
-														"instance-variable": "pattern",
+														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "1.5"
+														"value": "1.7"
 													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 574846823773420
 												},
 												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
 													"sid": 817065514509530,
-													"disabled": true,
 													"parameters": {
-														"interval-seconds": "0.2"
+														"interval-seconds": "0.04"
 													}
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 1: steady clockwise spiral"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "maskBossBullet",
 													"sid": 153176817864099,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion - 35"
+														"angle": "Self.Bullet.AngleOfMotion + 1.7"
 													}
 												}
 											],
 											"sid": 838077949042209
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "maskBossBullet",
-													"sid": 971292742908895,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "1.5"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 786736278400617
-												},
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 495503976598964,
-													"disabled": true,
-													"parameters": {
-														"interval-seconds": "0.2"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "maskBossBullet",
-													"sid": 441937445158503,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion -35"
-													}
-												}
-											],
-											"sid": 141866462407972
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "maskBossBullet",
-													"sid": 217851209253544,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "2"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 448833443337663
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "maskBossBullet",
-													"sid": 103598708190910,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion - 35"
-													}
-												}
-											],
-											"sid": 985609967308952
 										}
 									]
 								},
@@ -9703,7 +9628,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "1"
+														"value": "0.08"
 													}
 												},
 												{
@@ -9713,109 +9638,34 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "1.5"
+														"value": "1.7"
 													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 647728380813207
 												},
 												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
 													"sid": 916283244131524,
-													"disabled": true,
 													"parameters": {
-														"interval-seconds": "0.2"
+														"interval-seconds": "0.04"
 													}
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 2: steady counter-clockwise spiral"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "maskBossBullet",
 													"sid": 317156134374765,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 35"
+														"angle": "Self.Bullet.AngleOfMotion - 1.7"
 													}
 												}
 											],
 											"sid": 335835517347172
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "maskBossBullet",
-													"sid": 687791351953687,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "1.5"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 955891593851480
-												},
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 605718858190935,
-													"disabled": true,
-													"parameters": {
-														"interval-seconds": "0.2"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "maskBossBullet",
-													"sid": 211818568254780,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 35"
-													}
-												}
-											],
-											"sid": 944898800442662
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "maskBossBullet",
-													"sid": 649569471998018,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "2"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 845560008983289
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "maskBossBullet",
-													"sid": 172738022660869,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 35"
-													}
-												}
-											],
-											"sid": 881518187816194
 										}
 									]
 								},
@@ -9846,7 +9696,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "0.7"
+														"value": "0.35"
 													}
 												},
 												{
@@ -9856,78 +9706,34 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "1.3"
+														"value": "1.35"
 													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 368184122638355
 												},
 												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
 													"sid": 869717233691176,
-													"disabled": true,
 													"parameters": {
-														"interval-seconds": "0.2"
+														"interval-seconds": "0.04"
 													}
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 3: delayed readable home, shortest turn only"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "maskBossBullet",
 													"sid": 838906948152488,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "angle(Self.X, Self.Y, player1.X, player1.Y)"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.11)"
 													}
 												}
 											],
 											"sid": 566424273684467
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "maskBossBullet",
-													"sid": 569467269440576,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "1.3"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 992378731490031
-												},
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 274316759958400,
-													"disabled": true,
-													"parameters": {
-														"interval-seconds": "0.2"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "maskBossBullet",
-													"sid": 472241944085497,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion"
-													}
-												}
-											],
-											"sid": 557858010648568,
-											"disabled": true
 										}
 									]
 								}
@@ -10202,9 +10008,9 @@
 														{
 															"id": "every-x-seconds",
 															"objectClass": "System",
-															"sid": 639220133969554,
+															"sid": 985346040894604,
 															"parameters": {
-																"interval-seconds": "2"
+																"interval-seconds": "1"
 															}
 														}
 													],
@@ -10221,11 +10027,25 @@
 																	"parameters": {
 																		"name": "\"bulletSpawnMaskBoss\"",
 																		"start-index": "0",
-																		"end-index": "36"
+																		"end-index": "15"
+																	}
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 703461810900001,
+																	"parameters": {
+																		"first-value": "loopindex(\"bulletSpawnMaskBoss\")",
+																		"comparison": 1,
+																		"second-value": "maskBoss.bulletDirection % 16"
 																	}
 																}
 															],
 															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 1: gapped clockwise spiral ring"
+																},
 																{
 																	"id": "spawn-another-object",
 																	"objectClass": "maskBoss",
@@ -10244,7 +10064,16 @@
 																	"sid": 700451972687039,
 																	"behaviorType": "Bullet",
 																	"parameters": {
-																		"angle": "loopindex(\"bulletSpawnMaskBoss\") * 10 "
+																		"angle": "loopindex(\"bulletSpawnMaskBoss\") * 22.5 + maskBoss.bulletDirection * 7"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "maskBossBullet",
+																	"sid": 703461810900002,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "78"
 																	}
 																},
 																{
@@ -10268,7 +10097,7 @@
 																	"objectClass": "System",
 																	"sid": 312957512163348,
 																	"parameters": {
-																		"seconds": "1",
+																		"seconds": "0.72",
 																		"use-timescale": true
 																	}
 																}
@@ -10283,13 +10112,27 @@
 																			"objectClass": "System",
 																			"sid": 962628685046616,
 																			"parameters": {
-																				"name": "\"bulletSpawnMaskBoss\"",
+																				"name": "\"bulletSpawnMaskBossB\"",
 																				"start-index": "0",
-																				"end-index": "36"
+																				"end-index": "15"
+																			}
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 703461810900003,
+																			"parameters": {
+																				"first-value": "loopindex(\"bulletSpawnMaskBossB\")",
+																				"comparison": 1,
+																				"second-value": "(maskBoss.bulletDirection + 5) % 16"
 																			}
 																		}
 																	],
 																	"actions": [
+																		{
+																			"type": "comment",
+																			"text": "phase 1: offset counter spiral, gap moved so lanes stay readable"
+																		},
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "maskBoss",
@@ -10308,7 +10151,16 @@
 																			"sid": 903652907943136,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "loopindex(\"bulletSpawnMaskBoss\") * 10 "
+																				"angle": "loopindex(\"bulletSpawnMaskBossB\") * 22.5 + maskBoss.bulletDirection * 7 + 11.25"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "maskBossBullet",
+																			"sid": 703461810900004,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "70"
 																			}
 																		},
 																		{
@@ -10322,6 +10174,22 @@
 																		}
 																	],
 																	"sid": 786425015364385
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "add-to-instvar",
+																			"objectClass": "maskBoss",
+																			"sid": 703461810900005,
+																			"parameters": {
+																				"instance-variable": "bulletDirection",
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"sid": 703461810900006
 																}
 															]
 														}
@@ -10376,11 +10244,15 @@
 															"objectClass": "System",
 															"sid": 228098569411558,
 															"parameters": {
-																"interval-seconds": "0.15"
+																"interval-seconds": "0.26"
 															}
 														}
 													],
 													"actions": [
+														{
+															"type": "comment",
+															"text": "phase 2: rotating 2-arm spiral, no random spray"
+														},
 														{
 															"id": "spawn-another-object",
 															"objectClass": "maskBoss",
@@ -10394,6 +10266,24 @@
 															}
 														},
 														{
+															"id": "set-angle-of-motion",
+															"objectClass": "maskBossBullet",
+															"sid": 889403096135170,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "maskBoss.bulletDirection * 12"
+															}
+														},
+														{
+															"id": "set-speed",
+															"objectClass": "maskBossBullet",
+															"sid": 703461810900010,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "82"
+															}
+														},
+														{
 															"id": "set-instvar-value",
 															"objectClass": "maskBossBullet",
 															"sid": 640677147126059,
@@ -10403,16 +10293,133 @@
 															}
 														},
 														{
+															"id": "spawn-another-object",
+															"objectClass": "maskBoss",
+															"sid": 703461810900011,
+															"parameters": {
+																"object": "maskBossBullet",
+																"layer": "\"bullets\"",
+																"image-point": "0",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
 															"id": "set-angle-of-motion",
 															"objectClass": "maskBossBullet",
-															"sid": 889403096135170,
+															"sid": 703461810900012,
 															"behaviorType": "Bullet",
 															"parameters": {
-																"angle": "angle(Self.X, Self.Y, player1.X, player1.Y) + random(-20, 20)"
+																"angle": "maskBoss.bulletDirection * 12 + 180"
+															}
+														},
+														{
+															"id": "set-speed",
+															"objectClass": "maskBossBullet",
+															"sid": 703461810900013,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "82"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "maskBossBullet",
+															"sid": 703461810900014,
+															"parameters": {
+																"instance-variable": "pattern",
+																"value": "0"
+															}
+														},
+														{
+															"id": "add-to-instvar",
+															"objectClass": "maskBoss",
+															"sid": 703461810900015,
+															"parameters": {
+																"instance-variable": "bulletDirection",
+																"value": "1"
 															}
 														}
 													],
 													"sid": 460010222656038
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 703461810900016,
+															"parameters": {
+																"interval-seconds": "1.15"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 703461810900022,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 703461810900017,
+																	"parameters": {
+																		"name": "\"maskFanP2\"",
+																		"start-index": "0",
+																		"end-index": "4"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 2: aimed fan with delayed home"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "maskBoss",
+																	"sid": 703461810900018,
+																	"parameters": {
+																		"object": "maskBossBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "maskBossBullet",
+																	"sid": 703461810900019,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(maskBoss.X, maskBoss.Y, player1.X, player1.Y) + (loopindex(\"maskFanP2\") - 2) * 13"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "maskBossBullet",
+																	"sid": 703461810900020,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "90"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "maskBossBullet",
+																	"sid": 703461810900021,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "3"
+																	}
+																}
+															],
+															"sid": 703461810900023
+														}
+													]
 												}
 											]
 										},
@@ -10461,9 +10468,9 @@
 														{
 															"id": "every-x-seconds",
 															"objectClass": "System",
-															"sid": 573936045996070,
+															"sid": 590227513528881,
 															"parameters": {
-																"interval-seconds": "2"
+																"interval-seconds": "1"
 															}
 														}
 													],
@@ -10478,13 +10485,27 @@
 																	"objectClass": "System",
 																	"sid": 623141401705359,
 																	"parameters": {
-																		"name": "\"bulletSpawnMaskBoss\"",
+																		"name": "\"maskRingP3\"",
 																		"start-index": "0",
-																		"end-index": "18"
+																		"end-index": "13"
+																	}
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 703461810900030,
+																	"parameters": {
+																		"first-value": "loopindex(\"maskRingP3\")",
+																		"comparison": 1,
+																		"second-value": "maskBoss.bulletDirection % 14"
 																	}
 																}
 															],
 															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 3: gapped ring, then a delayed homing fan"
+																},
 																{
 																	"id": "spawn-another-object",
 																	"objectClass": "maskBoss",
@@ -10503,7 +10524,16 @@
 																	"sid": 160312884434397,
 																	"behaviorType": "Bullet",
 																	"parameters": {
-																		"angle": "loopindex(\"bulletSpawnMaskBoss\") * 20"
+																		"angle": "loopindex(\"maskRingP3\") * 25.7 + maskBoss.bulletDirection * 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "maskBossBullet",
+																	"sid": 703461810900031,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "76"
 																	}
 																},
 																{
@@ -10512,11 +10542,102 @@
 																	"sid": 100904977586632,
 																	"parameters": {
 																		"instance-variable": "pattern",
-																		"value": "3"
+																		"value": "0"
 																	}
 																}
 															],
 															"sid": 645839418291356
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"id": "wait",
+																	"objectClass": "System",
+																	"sid": 703461810900032,
+																	"parameters": {
+																		"seconds": "0.55",
+																		"use-timescale": true
+																	}
+																}
+															],
+															"sid": 703461810900033,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "for",
+																			"objectClass": "System",
+																			"sid": 703461810900034,
+																			"parameters": {
+																				"name": "\"maskFanP3\"",
+																				"start-index": "0",
+																				"end-index": "6"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "maskBoss",
+																			"sid": 703461810900035,
+																			"parameters": {
+																				"object": "maskBossBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "0",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "maskBossBullet",
+																			"sid": 703461810900036,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "angle(maskBoss.X, maskBoss.Y, player1.X, player1.Y) + (loopindex(\"maskFanP3\") - 3) * 12"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "maskBossBullet",
+																			"sid": 703461810900037,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "88"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "maskBossBullet",
+																			"sid": 703461810900038,
+																			"parameters": {
+																				"instance-variable": "pattern",
+																				"value": "3"
+																			}
+																		}
+																	],
+																	"sid": 703461810900039
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "add-to-instvar",
+																			"objectClass": "maskBoss",
+																			"sid": 703461810900040,
+																			"parameters": {
+																				"instance-variable": "bulletDirection",
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"sid": 703461810900041
+																}
+															]
 														}
 													]
 												}
