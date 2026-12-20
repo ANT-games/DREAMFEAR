@@ -6137,7 +6137,7 @@
 							"children": [
 								{
 									"eventType": "comment",
-									"text": "PRIME ANGLE DIDNT WORK SO I CHANGED THE BULET LOGICS A LIL BIT"
+									"text": "sheep bullet motion: straight, spiral, short home, corner seek"
 								},
 								{
 									"eventType": "block",
@@ -6170,7 +6170,7 @@
 										},
 										{
 											"type": "comment",
-											"text": "just direct bullet"
+											"text": "pattern 0: straight flight, used for rings and corner shots"
 										}
 									],
 									"sid": 262110866819172
@@ -6198,43 +6198,11 @@
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "sheepHeadBullet",
-													"sid": 168938106373453,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "0.1"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 428794760134895
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "sheepHeadBullet",
-													"sid": 424537262264220,
-													"parameters": {
-														"instance-variable": "primeAngle",
-														"value": "Self.Bullet.AngleOfMotion"
-													}
-												}
-											],
-											"sid": 536105848781943
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
 													"sid": 821277846060210,
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "0.5"
+														"value": "0.08"
 													}
 												},
 												{
@@ -6244,7 +6212,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "2.5"
+														"value": "2.1"
 													}
 												},
 												{
@@ -6252,99 +6220,26 @@
 													"objectClass": "System",
 													"sid": 702236141361061,
 													"parameters": {
-														"interval-seconds": "0.4"
+														"interval-seconds": "0.05"
 													}
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 1: steady spiral curl, same direction for the whole volley"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "sheepHeadBullet",
 													"sid": 785581732414461,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 45"
+														"angle": "Self.Bullet.AngleOfMotion + 2.4"
 													}
 												}
 											],
 											"sid": 355816415469865
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 719656123085913,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "2.5"
-													}
-												},
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 926128910339845,
-													"parameters": {
-														"interval-seconds": "0.2"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 586355869010609,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 22.5"
-													}
-												}
-											],
-											"sid": 667951633469739
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 661349443467183,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "5"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 984174919570136
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 447464172811351,
-													"disabled": true,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.primeAngle"
-													}
-												},
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 343832696400265,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion - 40"
-													}
-												}
-											],
-											"sid": 905795754875242
 										}
 									]
 								},
@@ -6362,46 +6257,9 @@
 											}
 										}
 									],
-									"actions": [
-										{
-											"type": "comment",
-											"text": "similar to 1 but goes further"
-										}
-									],
+									"actions": [],
 									"sid": 631813836164453,
 									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 561326853188775,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "0.1"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 322393799412307
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "sheepHeadBullet",
-													"sid": 504561442175581,
-													"parameters": {
-														"instance-variable": "primeAngle",
-														"value": "Self.Bullet.AngleOfMotion"
-													}
-												}
-											],
-											"sid": 125479573573144
-										},
 										{
 											"eventType": "block",
 											"conditions": [
@@ -6412,7 +6270,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "1.5"
+														"value": "0.28"
 													}
 												},
 												{
@@ -6422,7 +6280,7 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
-														"value": "2.5"
+														"value": "1.55"
 													}
 												},
 												{
@@ -6430,183 +6288,26 @@
 													"objectClass": "System",
 													"sid": 514956465896898,
 													"parameters": {
-														"interval-seconds": "0.4"
+														"interval-seconds": "0.04"
 													}
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 2: delayed readable home toward the player"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "sheepHeadBullet",
 													"sid": 649354741046833,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 45"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, player1.X, player1.Y), 0.13)"
 													}
 												}
 											],
 											"sid": 855695363032563
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 987770940597744,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "2.5"
-													}
-												},
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 746897139866202,
-													"parameters": {
-														"interval-seconds": "0.2"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 448193559805470,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 22.5"
-													}
-												}
-											],
-											"sid": 157232620284842
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 539401867355528,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "3"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 542195165594640
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 455171530621279,
-													"disabled": true,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.primeAngle"
-													}
-												},
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 262826317046555,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 60"
-													}
-												}
-											],
-											"sid": 103552699552712
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 406324858932094,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "3.5"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 938179492246007
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 612395815634070,
-													"disabled": true,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.primeAngle"
-													}
-												},
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 655789472239013,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 60"
-													}
-												}
-											],
-											"sid": 943005444613131
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 225865608921676,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "4"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 380431562157321
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 275269034220918,
-													"disabled": true,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.primeAngle"
-													}
-												},
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 983898904330633,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 60"
-													}
-												}
-											],
-											"sid": 843409157351914
 										}
 									]
 								},
@@ -6624,46 +6325,9 @@
 											}
 										}
 									],
-									"actions": [
-										{
-											"type": "comment",
-											"text": "rotating"
-										}
-									],
+									"actions": [],
 									"sid": 810966400589773,
 									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 765629443126426,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "0.1"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 706069069983312
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "sheepHeadBullet",
-													"sid": 753663486464466,
-													"parameters": {
-														"instance-variable": "primeAngle",
-														"value": "Self.Bullet.AngleOfMotion"
-													}
-												}
-											],
-											"sid": 576752421916841
-										},
 										{
 											"eventType": "block",
 											"conditions": [
@@ -6674,7 +6338,17 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "1"
+														"value": "0.12"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "sheepHeadBullet",
+													"sid": 599998042730001,
+													"parameters": {
+														"instance-variable": "lifetime",
+														"comparison": 2,
+														"value": "1.9"
 													}
 												},
 												{
@@ -6682,81 +6356,26 @@
 													"objectClass": "System",
 													"sid": 179315850973651,
 													"parameters": {
-														"interval-seconds": "0.1"
+														"interval-seconds": "0.05"
 													}
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 3: spiral that slowly leans toward the player"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "sheepHeadBullet",
 													"sid": 954120014016231,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "Self.Bullet.AngleOfMotion + 3"
-													}
-												},
-												{
-													"id": "set-speed",
-													"objectClass": "sheepHeadBullet",
-													"sid": 309037615183325,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"speed": "100"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion + 2.1, angle(Self.X, Self.Y, player1.X, player1.Y), 0.06)"
 													}
 												}
 											],
 											"sid": 937423269557374
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 484166119727981,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "2"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 594464484055085
-												},
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 434563381989507,
-													"disabled": true,
-													"parameters": {
-														"interval-seconds": "0.1"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle-of-motion",
-													"objectClass": "sheepHeadBullet",
-													"sid": 360262090929742,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"angle": "angle(Self.X, Self.Y, player1.X, player1.Y) + random(-20, 20)"
-													}
-												},
-												{
-													"id": "set-speed",
-													"objectClass": "sheepHeadBullet",
-													"sid": 771120681932563,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"speed": "80"
-													}
-												}
-											],
-											"sid": 654723378388633
 										}
 									]
 								},
@@ -6774,46 +6393,9 @@
 											}
 										}
 									],
-									"actions": [
-										{
-											"type": "comment",
-											"text": "rotating"
-										}
-									],
+									"actions": [],
 									"sid": 661453173981784,
 									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "sheepHeadBullet",
-													"sid": 109570925264568,
-													"parameters": {
-														"instance-variable": "lifetime",
-														"comparison": 4,
-														"value": "0.1"
-													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 362102288073361
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "sheepHeadBullet",
-													"sid": 250212310922907,
-													"parameters": {
-														"instance-variable": "primeAngle",
-														"value": "Self.Bullet.AngleOfMotion"
-													}
-												}
-											],
-											"sid": 332955925019459
-										},
 										{
 											"eventType": "block",
 											"conditions": [
@@ -6824,41 +6406,40 @@
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 4,
-														"value": "1"
+														"value": "0.4"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "sheepHeadBullet",
+													"sid": 599998042730002,
+													"parameters": {
+														"instance-variable": "lifetime",
+														"comparison": 2,
+														"value": "2.2"
 													}
 												},
 												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
 													"sid": 439484477695500,
-													"disabled": true,
 													"parameters": {
-														"interval-seconds": "0.1"
+														"interval-seconds": "0.05"
 													}
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 339102164817597
 												}
 											],
 											"actions": [
+												{
+													"type": "comment",
+													"text": "pattern 4: after a short flight, curve into the nearest room corner"
+												},
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "sheepHeadBullet",
 													"sid": 750605922232785,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"angle": "angle(Self.X, Self.Y, player1.X, player1.Y) + random(-20, 20)"
-													}
-												},
-												{
-													"id": "set-speed",
-													"objectClass": "sheepHeadBullet",
-													"sid": 542698601852454,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"speed": "80"
+														"angle": "anglelerp(Self.Bullet.AngleOfMotion, angle(Self.X, Self.Y, choose(Self.X < bossZone.X, bossZone.BBoxLeft + 12, bossZone.BBoxRight - 12), choose(Self.Y < bossZone.Y, bossZone.BBoxTop + 12, bossZone.BBoxBottom - 12)), 0.11)"
 													}
 												}
 											],
@@ -7088,7 +6669,7 @@
 															"objectClass": "System",
 															"sid": 313662908796477,
 															"parameters": {
-																"interval-seconds": "5"
+																"interval-seconds": "1.8"
 															}
 														}
 													],
@@ -7099,131 +6680,23 @@
 															"eventType": "block",
 															"conditions": [
 																{
-																	"id": "for",
+																	"id": "compare-two-values",
 																	"objectClass": "System",
-																	"sid": 542847711143277,
+																	"sid": 599998042730010,
 																	"parameters": {
-																		"name": "\"bulletSpawnSheep\"",
-																		"start-index": "0",
-																		"end-index": "18"
+																		"first-value": "bossSheep.bulletDirection % 3",
+																		"comparison": 0,
+																		"second-value": "0"
 																	}
 																}
 															],
 															"actions": [
 																{
-																	"id": "spawn-another-object",
-																	"objectClass": "bossSheep",
-																	"sid": 775120267925404,
-																	"parameters": {
-																		"object": "sheepHeadBullet",
-																		"layer": "\"bullets\"",
-																		"image-point": "0",
-																		"create-hierarchy": false,
-																		"template-name": "\"\""
-																	}
-																},
-																{
-																	"id": "set-angle-of-motion",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 183463180674383,
-																	"behaviorType": "Bullet",
-																	"parameters": {
-																		"angle": "loopindex(\"bulletSpawnSheep\") * 20 + 10"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 840049331358049,
-																	"parameters": {
-																		"instance-variable": "pattern",
-																		"value": "0"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 890038681933463,
-																	"parameters": {
-																		"instance-variable": "primeAngle",
-																		"value": "Self.Bullet.AngleOfMotion"
-																	}
+																	"type": "comment",
+																	"text": "phase 1: rotating gapped ring"
 																}
 															],
-															"sid": 469997888200043
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "for",
-																	"objectClass": "System",
-																	"sid": 761433108250051,
-																	"parameters": {
-																		"name": "\"bulletSpawnSheep\"",
-																		"start-index": "0",
-																		"end-index": "18"
-																	}
-																}
-															],
-															"actions": [
-																{
-																	"id": "spawn-another-object",
-																	"objectClass": "bossSheep",
-																	"sid": 180816029188202,
-																	"parameters": {
-																		"object": "sheepHeadBullet",
-																		"layer": "\"bullets\"",
-																		"image-point": "0",
-																		"create-hierarchy": false,
-																		"template-name": "\"\""
-																	}
-																},
-																{
-																	"id": "set-angle-of-motion",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 769280869044781,
-																	"behaviorType": "Bullet",
-																	"parameters": {
-																		"angle": "loopindex(\"bulletSpawnSheep\") * 20"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 428659964590982,
-																	"parameters": {
-																		"instance-variable": "primeAngle",
-																		"value": "Self.Bullet.AngleOfMotion"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 177344825092891,
-																	"parameters": {
-																		"instance-variable": "pattern",
-																		"value": "1"
-																	}
-																}
-															],
-															"sid": 507775838882695
-														},
-														{
-															"eventType": "block",
-															"conditions": [],
-															"actions": [
-																{
-																	"id": "wait",
-																	"objectClass": "System",
-																	"sid": 828551748025967,
-																	"parameters": {
-																		"seconds": "1",
-																		"use-timescale": true
-																	}
-																}
-															],
-															"sid": 476030206141835,
+															"sid": 599998042730011,
 															"children": [
 																{
 																	"eventType": "block",
@@ -7231,11 +6704,21 @@
 																		{
 																			"id": "for",
 																			"objectClass": "System",
-																			"sid": 647783806925089,
+																			"sid": 542847711143277,
 																			"parameters": {
 																				"name": "\"bulletSpawnSheep\"",
 																				"start-index": "0",
-																				"end-index": "18"
+																				"end-index": "17"
+																			}
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 599998042730012,
+																			"parameters": {
+																				"first-value": "loopindex(\"bulletSpawnSheep\")",
+																				"comparison": 1,
+																				"second-value": "bossSheep.bulletDirection % 18"
 																			}
 																		}
 																	],
@@ -7243,7 +6726,7 @@
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "bossSheep",
-																			"sid": 450035648194211,
+																			"sid": 775120267925404,
 																			"parameters": {
 																				"object": "sheepHeadBullet",
 																				"layer": "\"bullets\"",
@@ -7255,50 +6738,141 @@
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 839604547196480,
+																			"sid": 183463180674383,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "loopindex(\"bulletSpawnSheep\") * 20 "
+																				"angle": "loopindex(\"bulletSpawnSheep\") * 20 + bossSheep.bulletDirection * 8"
 																			}
 																		},
 																		{
-																			"id": "set-instvar-value",
+																			"id": "set-speed",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 333580982573190,
+																			"sid": 599998042730013,
+																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"instance-variable": "primeAngle",
-																				"value": "Self.Bullet.AngleOfMotion"
+																				"speed": "108"
 																			}
 																		},
 																		{
 																			"id": "set-instvar-value",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 369237303229258,
+																			"sid": 840049331358049,
 																			"parameters": {
 																				"instance-variable": "pattern",
 																				"value": "0"
 																			}
 																		}
 																	],
-																	"sid": 354463705580943
+																	"sid": 469997888200043
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "wait",
+																			"objectClass": "System",
+																			"sid": 599998042730080,
+																			"parameters": {
+																				"seconds": "0.32",
+																				"use-timescale": true
+																			}
+																		}
+																	],
+																	"sid": 599998042730081,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "for",
+																					"objectClass": "System",
+																					"sid": 599998042730082,
+																					"parameters": {
+																						"name": "\"bulletSpawnSheepB\"",
+																						"start-index": "0",
+																						"end-index": "17"
+																					}
+																				},
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 599998042730083,
+																					"parameters": {
+																						"first-value": "loopindex(\"bulletSpawnSheepB\")",
+																						"comparison": 1,
+																						"second-value": "(bossSheep.bulletDirection + 7) % 18"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "spawn-another-object",
+																					"objectClass": "bossSheep",
+																					"sid": 599998042730084,
+																					"parameters": {
+																						"object": "sheepHeadBullet",
+																						"layer": "\"bullets\"",
+																						"image-point": "0",
+																						"create-hierarchy": false,
+																						"template-name": "\"\""
+																					}
+																				},
+																				{
+																					"id": "set-angle-of-motion",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730085,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"angle": "loopindex(\"bulletSpawnSheepB\") * 20 + bossSheep.bulletDirection * 8 + 10"
+																					}
+																				},
+																				{
+																					"id": "set-speed",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730086,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"speed": "98"
+																					}
+																				},
+																				{
+																					"id": "set-instvar-value",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730087,
+																					"parameters": {
+																						"instance-variable": "pattern",
+																						"value": "1"
+																					}
+																				}
+																			],
+																			"sid": 599998042730088
+																		}
+																	]
 																}
 															]
 														},
 														{
 															"eventType": "block",
-															"conditions": [],
-															"actions": [
+															"conditions": [
 																{
-																	"id": "wait",
+																	"id": "compare-two-values",
 																	"objectClass": "System",
-																	"sid": 976893794308367,
+																	"sid": 599998042730014,
 																	"parameters": {
-																		"seconds": "1",
-																		"use-timescale": true
+																		"first-value": "bossSheep.bulletDirection % 3",
+																		"comparison": 0,
+																		"second-value": "1"
 																	}
 																}
 															],
-															"sid": 229408207458109,
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 1: spiral ring, then a delayed offset ring"
+																}
+															],
+															"sid": 599998042730015,
 															"children": [
 																{
 																	"eventType": "block",
@@ -7306,11 +6880,11 @@
 																		{
 																			"id": "for",
 																			"objectClass": "System",
-																			"sid": 919819171822058,
+																			"sid": 761433108250051,
 																			"parameters": {
-																				"name": "\"bulletSpawnSheep\"",
+																				"name": "\"sheepSpiralP1\"",
 																				"start-index": "0",
-																				"end-index": "18"
+																				"end-index": "15"
 																			}
 																		}
 																	],
@@ -7318,7 +6892,7 @@
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "bossSheep",
-																			"sid": 676713862024193,
+																			"sid": 180816029188202,
 																			"parameters": {
 																				"object": "sheepHeadBullet",
 																				"layer": "\"bullets\"",
@@ -7330,34 +6904,512 @@
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 370862156837968,
+																			"sid": 769280869044781,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "loopindex(\"bulletSpawnSheep\") * 20 + 10"
+																				"angle": "loopindex(\"sheepSpiralP1\") * 22.5 + bossSheep.bulletDirection * 10"
 																			}
 																		},
 																		{
-																			"id": "set-instvar-value",
+																			"id": "set-speed",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 173778294928326,
+																			"sid": 599998042730016,
+																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"instance-variable": "primeAngle",
-																				"value": "Self.Bullet.AngleOfMotion"
+																				"speed": "96"
 																			}
 																		},
 																		{
 																			"id": "set-instvar-value",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 162696630121579,
+																			"sid": 177344825092891,
 																			"parameters": {
 																				"instance-variable": "pattern",
-																				"value": "2"
+																				"value": "1"
 																			}
 																		}
 																	],
-																	"sid": 252086896136947
+																	"sid": 507775838882695
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "wait",
+																			"objectClass": "System",
+																			"sid": 828551748025967,
+																			"parameters": {
+																				"seconds": "0.38",
+																				"use-timescale": true
+																			}
+																		}
+																	],
+																	"sid": 476030206141835,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "for",
+																					"objectClass": "System",
+																					"sid": 647783806925089,
+																					"parameters": {
+																						"name": "\"sheepSpiralP1b\"",
+																						"start-index": "0",
+																						"end-index": "15"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "spawn-another-object",
+																					"objectClass": "bossSheep",
+																					"sid": 450035648194211,
+																					"parameters": {
+																						"object": "sheepHeadBullet",
+																						"layer": "\"bullets\"",
+																						"image-point": "0",
+																						"create-hierarchy": false,
+																						"template-name": "\"\""
+																					}
+																				},
+																				{
+																					"id": "set-angle-of-motion",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 839604547196480,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"angle": "loopindex(\"sheepSpiralP1b\") * 22.5 + bossSheep.bulletDirection * 10 + 11.25"
+																					}
+																				},
+																				{
+																					"id": "set-speed",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730017,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"speed": "104"
+																					}
+																				},
+																				{
+																					"id": "set-instvar-value",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 369237303229258,
+																					"parameters": {
+																						"instance-variable": "pattern",
+																						"value": "1"
+																					}
+																				}
+																			],
+																			"sid": 354463705580943
+																		}
+																	]
 																}
 															]
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 599998042730018,
+																	"parameters": {
+																		"first-value": "bossSheep.bulletDirection % 3",
+																		"comparison": 0,
+																		"second-value": "2"
+																	}
+																},
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 919819171822058,
+																	"parameters": {
+																		"name": "\"sheepFanP1\"",
+																		"start-index": "0",
+																		"end-index": "10"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 1: aimed fan with short home"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 676713862024193,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 370862156837968,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, player1.X, player1.Y) + (loopindex(\"sheepFanP1\") - 5) * 9"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730019,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "118"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 162696630121579,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "2"
+																	}
+																}
+															],
+															"sid": 252086896136947
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "always shoot the four corners so hiding there is not safe"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730020,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730021,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxTop + 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730022,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "100"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730023,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730100,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730101,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxTop + 14) + 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730102,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "92"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730103,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730024,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730025,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxTop + 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730026,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "100"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730027,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730104,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730105,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxTop + 14) - 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730106,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "92"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730107,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730028,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730029,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxBottom - 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730030,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "100"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730031,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730108,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730109,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxBottom - 14) - 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730110,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "92"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730111,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730032,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730033,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxBottom - 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730034,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "100"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730035,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730112,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730113,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxBottom - 14) + 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730114,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "92"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730115,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "add-to-instvar",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730036,
+																	"parameters": {
+																		"instance-variable": "bulletDirection",
+																		"value": "1"
+																	}
+																}
+															],
+															"sid": 599998042730037
 														}
 													]
 												}
@@ -7388,7 +7440,7 @@
 															"objectClass": "System",
 															"sid": 467127940001904,
 															"parameters": {
-																"interval-seconds": "5"
+																"interval-seconds": "1.5"
 															}
 														}
 													],
@@ -7399,74 +7451,23 @@
 															"eventType": "block",
 															"conditions": [
 																{
-																	"id": "for",
+																	"id": "compare-two-values",
 																	"objectClass": "System",
-																	"sid": 272213970426906,
+																	"sid": 599998042730040,
 																	"parameters": {
-																		"name": "\"bulletSpawnSheep\"",
-																		"start-index": "0",
-																		"end-index": "18"
+																		"first-value": "bossSheep.bulletDirection % 2",
+																		"comparison": 0,
+																		"second-value": "0"
 																	}
 																}
 															],
 															"actions": [
 																{
-																	"id": "spawn-another-object",
-																	"objectClass": "bossSheep",
-																	"sid": 516841810399041,
-																	"parameters": {
-																		"object": "sheepHeadBullet",
-																		"layer": "\"bullets\"",
-																		"image-point": "0",
-																		"create-hierarchy": false,
-																		"template-name": "\"\""
-																	}
-																},
-																{
-																	"id": "set-angle-of-motion",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 141238821971561,
-																	"behaviorType": "Bullet",
-																	"parameters": {
-																		"angle": "loopindex(\"bulletSpawnSheep\") * 20 + 10"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 861543180638148,
-																	"parameters": {
-																		"instance-variable": "pattern",
-																		"value": "3"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "sheepHeadBullet",
-																	"sid": 938398430912090,
-																	"parameters": {
-																		"instance-variable": "primeAngle",
-																		"value": "Self.Bullet.AngleOfMotion"
-																	}
+																	"type": "comment",
+																	"text": "phase 2: spiral ring that later seeks corners"
 																}
 															],
-															"sid": 463321264662802
-														},
-														{
-															"eventType": "block",
-															"conditions": [],
-															"actions": [
-																{
-																	"id": "wait",
-																	"objectClass": "System",
-																	"sid": 621634099723286,
-																	"parameters": {
-																		"seconds": "2.5",
-																		"use-timescale": true
-																	}
-																}
-															],
-															"sid": 331944553673436,
+															"sid": 599998042730041,
 															"children": [
 																{
 																	"eventType": "block",
@@ -7474,11 +7475,21 @@
 																		{
 																			"id": "for",
 																			"objectClass": "System",
-																			"sid": 264100074950959,
+																			"sid": 272213970426906,
 																			"parameters": {
-																				"name": "\"bulletSpawnSheep\"",
+																				"name": "\"sheepRingP2\"",
 																				"start-index": "0",
-																				"end-index": "18"
+																				"end-index": "17"
+																			}
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 599998042730042,
+																			"parameters": {
+																				"first-value": "loopindex(\"sheepRingP2\")",
+																				"comparison": 1,
+																				"second-value": "bossSheep.bulletDirection % 18"
 																			}
 																		}
 																	],
@@ -7486,7 +7497,7 @@
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "bossSheep",
-																			"sid": 945090520672506,
+																			"sid": 516841810399041,
 																			"parameters": {
 																				"object": "sheepHeadBullet",
 																				"layer": "\"bullets\"",
@@ -7498,34 +7509,607 @@
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 323107875824646,
+																			"sid": 141238821971561,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "loopindex(\"bulletSpawnSheep\") * 20"
+																				"angle": "loopindex(\"sheepRingP2\") * 20 + bossSheep.bulletDirection * 9"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "sheepHeadBullet",
+																			"sid": 599998042730043,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "102"
 																			}
 																		},
 																		{
 																			"id": "set-instvar-value",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 958501338451370,
+																			"sid": 861543180638148,
 																			"parameters": {
 																				"instance-variable": "pattern",
 																				"value": "4"
 																			}
+																		}
+																	],
+																	"sid": 463321264662802
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "wait",
+																			"objectClass": "System",
+																			"sid": 599998042730090,
+																			"parameters": {
+																				"seconds": "0.28",
+																				"use-timescale": true
+																			}
+																		}
+																	],
+																	"sid": 599998042730091,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "for",
+																					"objectClass": "System",
+																					"sid": 599998042730092,
+																					"parameters": {
+																						"name": "\"sheepRingP2b\"",
+																						"start-index": "0",
+																						"end-index": "17"
+																					}
+																				},
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 599998042730093,
+																					"parameters": {
+																						"first-value": "loopindex(\"sheepRingP2b\")",
+																						"comparison": 1,
+																						"second-value": "(bossSheep.bulletDirection + 6) % 18"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "spawn-another-object",
+																					"objectClass": "bossSheep",
+																					"sid": 599998042730094,
+																					"parameters": {
+																						"object": "sheepHeadBullet",
+																						"layer": "\"bullets\"",
+																						"image-point": "0",
+																						"create-hierarchy": false,
+																						"template-name": "\"\""
+																					}
+																				},
+																				{
+																					"id": "set-angle-of-motion",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730095,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"angle": "loopindex(\"sheepRingP2b\") * 20 + bossSheep.bulletDirection * 9 + 10"
+																					}
+																				},
+																				{
+																					"id": "set-speed",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730096,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"speed": "94"
+																					}
+																				},
+																				{
+																					"id": "set-instvar-value",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730097,
+																					"parameters": {
+																						"instance-variable": "pattern",
+																						"value": "3"
+																					}
+																				}
+																			],
+																			"sid": 599998042730098
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 599998042730044,
+																	"parameters": {
+																		"first-value": "bossSheep.bulletDirection % 2",
+																		"comparison": 0,
+																		"second-value": "1"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 2: player fan, then a curling ring"
+																}
+															],
+															"sid": 599998042730045,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "for",
+																			"objectClass": "System",
+																			"sid": 599998042730046,
+																			"parameters": {
+																				"name": "\"sheepFanP2\"",
+																				"start-index": "0",
+																				"end-index": "10"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "bossSheep",
+																			"sid": 599998042730047,
+																			"parameters": {
+																				"object": "sheepHeadBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "0",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "sheepHeadBullet",
+																			"sid": 599998042730048,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "angle(bossSheep.X, bossSheep.Y, player1.X, player1.Y) + (loopindex(\"sheepFanP2\") - 5) * 8"
+																			}
+																		},
+																		{
+																			"id": "set-speed",
+																			"objectClass": "sheepHeadBullet",
+																			"sid": 599998042730049,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"speed": "122"
+																			}
 																		},
 																		{
 																			"id": "set-instvar-value",
 																			"objectClass": "sheepHeadBullet",
-																			"sid": 718823246293166,
+																			"sid": 599998042730050,
 																			"parameters": {
-																				"instance-variable": "primeAngle",
-																				"value": "Self.Bullet.AngleOfMotion"
+																				"instance-variable": "pattern",
+																				"value": "2"
 																			}
 																		}
 																	],
-																	"sid": 921370536075219
+																	"sid": 599998042730051
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "wait",
+																			"objectClass": "System",
+																			"sid": 621634099723286,
+																			"parameters": {
+																				"seconds": "0.34",
+																				"use-timescale": true
+																			}
+																		}
+																	],
+																	"sid": 331944553673436,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "for",
+																					"objectClass": "System",
+																					"sid": 264100074950959,
+																					"parameters": {
+																						"name": "\"sheepCurlP2\"",
+																						"start-index": "0",
+																						"end-index": "15"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "spawn-another-object",
+																					"objectClass": "bossSheep",
+																					"sid": 945090520672506,
+																					"parameters": {
+																						"object": "sheepHeadBullet",
+																						"layer": "\"bullets\"",
+																						"image-point": "0",
+																						"create-hierarchy": false,
+																						"template-name": "\"\""
+																					}
+																				},
+																				{
+																					"id": "set-angle-of-motion",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 323107875824646,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"angle": "loopindex(\"sheepCurlP2\") * 22.5 + bossSheep.bulletDirection * 11"
+																					}
+																				},
+																				{
+																					"id": "set-speed",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 599998042730052,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"speed": "100"
+																					}
+																				},
+																				{
+																					"id": "set-instvar-value",
+																					"objectClass": "sheepHeadBullet",
+																					"sid": 958501338451370,
+																					"parameters": {
+																						"instance-variable": "pattern",
+																						"value": "3"
+																					}
+																				}
+																			],
+																			"sid": 921370536075219
+																		}
+																	]
 																}
 															]
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "phase 2 corner denial, slightly faster than phase 1"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730053,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730054,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxTop + 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730055,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "112"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730056,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730116,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730117,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxTop + 14) + 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730118,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "104"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730119,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730057,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730058,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxTop + 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730059,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "112"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730060,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730120,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730121,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxTop + 14) - 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730122,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "104"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730123,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730061,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730062,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxBottom - 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730063,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "112"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730064,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730124,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730125,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxLeft + 14, bossZone.BBoxBottom - 14) - 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730126,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "104"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730127,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730065,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730066,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxBottom - 14)"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730067,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "112"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730068,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730128,
+																	"parameters": {
+																		"object": "sheepHeadBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730129,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossSheep.X, bossSheep.Y, bossZone.BBoxRight - 14, bossZone.BBoxBottom - 14) + 8"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730130,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "104"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "sheepHeadBullet",
+																	"sid": 599998042730131,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "add-to-instvar",
+																	"objectClass": "bossSheep",
+																	"sid": 599998042730069,
+																	"parameters": {
+																		"instance-variable": "bulletDirection",
+																		"value": "1"
+																	}
+																}
+															],
+															"sid": 599998042730070
 														}
 													]
 												}
