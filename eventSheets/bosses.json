@@ -245,8 +245,22 @@
 							"id": "create-object",
 							"objectClass": "System",
 							"sid": 548659092616352,
+							"disabled": true,
 							"parameters": {
 								"object-to-create": "bibleAngel",
+								"layer": "\"characters\"",
+								"x": "bossZone.X",
+								"y": "bossZone.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 747545318529131,
+							"parameters": {
+								"object-to-create": "maskBoss",
 								"layer": "\"characters\"",
 								"x": "bossZone.X",
 								"y": "bossZone.Y",
@@ -8435,7 +8449,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "plantBossBullet",
-											"sid": 189293499965178,
+											"sid": 407188185771623,
 											"parameters": {
 												"instance-variable": "pattern",
 												"comparison": 0,
@@ -8444,7 +8458,7 @@
 										}
 									],
 									"actions": [],
-									"sid": 844765621646691,
+									"sid": 769469987019080,
 									"children": [
 										{
 											"eventType": "block",
@@ -8452,7 +8466,7 @@
 												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
-													"sid": 455018178983980,
+													"sid": 932966105662763,
 													"parameters": {
 														"interval-seconds": "0.01"
 													}
@@ -8460,7 +8474,7 @@
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "plantBossBullet",
-													"sid": 801279575113168,
+													"sid": 898947494742658,
 													"parameters": {
 														"instance-variable": "lifetime",
 														"comparison": 2,
@@ -8472,14 +8486,14 @@
 												{
 													"id": "set-angle-of-motion",
 													"objectClass": "plantBossBullet",
-													"sid": 380182040042079,
+													"sid": 455832480579572,
 													"behaviorType": "Bullet",
 													"parameters": {
 														"angle": "Self.Bullet.AngleOfMotion - 2"
 													}
 												}
 											],
-											"sid": 335947975694848
+											"sid": 848303561534248
 										}
 									]
 								}
@@ -8555,9 +8569,9 @@
 										{
 											"id": "wait",
 											"objectClass": "System",
-											"sid": 436584828107288,
+											"sid": 626652594917743,
 											"parameters": {
-												"seconds": "15",
+												"seconds": "9",
 												"use-timescale": true
 											}
 										},
@@ -8596,7 +8610,48 @@
 										{
 											"id": "wait",
 											"objectClass": "System",
-											"sid": 716935917212160,
+											"sid": 954284194063288,
+											"parameters": {
+												"seconds": "12",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "bossPlant",
+											"sid": 258007313207080,
+											"parameters": {
+												"instance-variable": "phase",
+												"value": "3"
+											}
+										}
+									],
+									"sid": 594197460313947
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bossPlant",
+											"sid": 992574244598534,
+											"parameters": {
+												"instance-variable": "phase",
+												"comparison": 0,
+												"value": "3"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 269362338078654
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 757577383308436,
 											"parameters": {
 												"seconds": "15",
 												"use-timescale": true
@@ -8605,14 +8660,14 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "bossPlant",
-											"sid": 266555579021407,
+											"sid": 815308109001605,
 											"parameters": {
 												"instance-variable": "phase",
 												"value": "1"
 											}
 										}
 									],
-									"sid": 594197460313947
+									"sid": 275935292666921
 								},
 								{
 									"eventType": "block",
@@ -8715,6 +8770,318 @@
 									"actions": [],
 									"sid": 206725393753829,
 									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "bossPlant",
+													"sid": 868561258422273,
+													"parameters": {
+														"instance-variable": "phase",
+														"comparison": 0,
+														"value": "3"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 525748038823415,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 576855491622774,
+															"parameters": {
+																"interval-seconds": "0.5"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 103623801724126,
+															"parameters": {
+																"variable": "targetAngle",
+																"value": "angle(bossPlant.X, bossPlant.Y, player1.X, player1.Y) + random(-20, 20)"
+															}
+														},
+														{
+															"id": "shake",
+															"objectClass": "camera",
+															"sid": 835498938867904,
+															"behaviorType": "ScrollTo",
+															"parameters": {
+																"magnitude": "6",
+																"duration": "0.25",
+																"mode": "reducing-magnitude"
+															}
+														}
+													],
+													"sid": 173036700772140,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 725968176277401,
+																	"parameters": {
+																		"name": "\"rootsWave\"",
+																		"start-index": "1",
+																		"end-index": "15"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "create-object",
+																	"objectClass": "System",
+																	"sid": 349083471776466,
+																	"parameters": {
+																		"object-to-create": "plantBossWave",
+																		"layer": "\"obj0\"",
+																		"x": "bossPlant.X + cos(targetAngle) * (loopindex(\"rootsWave\") * 15) + random(-5, 5)",
+																		"y": "bossPlant.Y + sin(targetAngle) * (loopindex(\"rootsWave\") * 15) + random(-5, 5)",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "plantBossWave",
+																	"sid": 744836018688297,
+																	"parameters": {
+																		"instance-variable": "index",
+																		"value": "loopindex(\"rootsWave\")"
+																	}
+																},
+																{
+																	"type": "script",
+																	"language": "javascript",
+																	"script": [
+																		"console.log(\"root created\")"
+																	],
+																	"disabled": true
+																}
+															],
+															"sid": 855607210884903
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 458266190548827,
+															"parameters": {
+																"interval-seconds": "2"
+															}
+														}
+													],
+													"actions": [
+														{
+															"type": "comment",
+															"text": "phase 3: attack anim for the simpler bullet volleys"
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "bossPlant",
+															"sid": 283234221290002,
+															"parameters": {
+																"animation": "\"attack\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 283234221290003
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-animation-playing",
+															"objectClass": "bossPlant",
+															"sid": 283234221290004,
+															"parameters": {
+																"animation": "\"attack\""
+															}
+														},
+														{
+															"id": "compare-animation-frame",
+															"objectClass": "bossPlant",
+															"sid": 283234221290005,
+															"parameters": {
+																"comparison": 0,
+																"number": "10"
+															}
+														},
+														{
+															"id": "trigger-once-while-true",
+															"objectClass": "System",
+															"sid": 283234221290006
+														}
+													],
+													"actions": [
+														{
+															"type": "comment",
+															"text": "phase 3 bullets: sparser than phase 2, straight cross or aimed fan"
+														}
+													],
+													"sid": 283234221290007,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 283234221290008,
+																	"disabled": true,
+																	"parameters": {
+																		"first-value": "bossPlant.bulletDirection % 2",
+																		"comparison": 0,
+																		"second-value": "0"
+																	}
+																},
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 283234221290009,
+																	"parameters": {
+																		"name": "\"plantP3Cross\"",
+																		"start-index": "0",
+																		"end-index": "7"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "rotating 4-arm cross, 2 bullets per arm"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossPlant",
+																	"sid": 283234221290010,
+																	"parameters": {
+																		"object": "plantBossBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "1",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "plantBossBullet",
+																	"sid": 283234221290011,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "floor(loopindex(\"plantP3Cross\") / 2) * 90 + (loopindex(\"plantP3Cross\") % 2) * 14 - 7 + bossPlant.bulletDirection * 12"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "plantBossBullet",
+																	"sid": 283234221290012,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																}
+															],
+															"sid": 283234221290013
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 283234221290014,
+																	"disabled": true,
+																	"parameters": {
+																		"first-value": "bossPlant.bulletDirection % 2",
+																		"comparison": 0,
+																		"second-value": "1"
+																	}
+																},
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 283234221290015,
+																	"parameters": {
+																		"name": "\"plantP3Fan\"",
+																		"start-index": "0",
+																		"end-index": "4"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "5-bullet straight fan toward the player"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "bossPlant",
+																	"sid": 283234221290016,
+																	"parameters": {
+																		"object": "plantBossBullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "1",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "plantBossBullet",
+																	"sid": 283234221290017,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "angle(bossPlant.X, bossPlant.Y, player1.X, player1.Y) + (loopindex(\"plantP3Fan\") - 2) * 16"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "plantBossBullet",
+																	"sid": 283234221290018,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "0"
+																	}
+																}
+															],
+															"sid": 283234221290019
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"id": "add-to-instvar",
+																	"objectClass": "bossPlant",
+																	"sid": 283234221290020,
+																	"parameters": {
+																		"instance-variable": "bulletDirection",
+																		"value": "1"
+																	}
+																}
+															],
+															"sid": 283234221290021
+														}
+													]
+												}
+											]
+										},
 										{
 											"eventType": "block",
 											"conditions": [
