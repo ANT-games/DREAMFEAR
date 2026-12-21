@@ -4461,7 +4461,8 @@
 											"parameters": {
 												"object": "walls",
 												"offset-x": "cos(Self.kbAngle) * (Self.kbPower * dt)",
-												"offset-y": "sin(Self.kbAngle) * (Self.kbPower * dt)"
+												"offset-y": "sin(Self.kbAngle) * (Self.kbPower * dt)",
+												"offset-z": "0"
 											}
 										},
 										{
@@ -4471,7 +4472,8 @@
 											"parameters": {
 												"object": "sprike",
 												"offset-x": "cos(Self.kbAngle) * (Self.kbPower * dt)",
-												"offset-y": "sin(Self.kbAngle) * (Self.kbPower * dt)"
+												"offset-y": "sin(Self.kbAngle) * (Self.kbPower * dt)",
+												"offset-z": "0"
 											}
 										}
 									],

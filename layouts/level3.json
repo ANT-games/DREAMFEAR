@@ -264,7 +264,8 @@
 						"gunName": "revolver",
 						"index": 0,
 						"aimDistance": 75,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 0
 					},
 					"behaviors": {
 						"Pin": {
@@ -317,7 +318,8 @@
 						"gunName": "shotgun",
 						"index": 0,
 						"aimDistance": 75,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 1
 					},
 					"behaviors": {
 						"Pin": {
@@ -370,7 +372,8 @@
 						"gunName": "uzi",
 						"index": 0,
 						"aimDistance": 115,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 1
 					},
 					"behaviors": {
 						"Pin": {
@@ -423,7 +426,8 @@
 						"gunName": "assaultRiffle",
 						"index": 0,
 						"aimDistance": 120,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 2
 					},
 					"behaviors": {
 						"Pin": {
@@ -476,7 +480,8 @@
 						"gunName": "sniperRiffle",
 						"index": 0,
 						"aimDistance": 225,
-						"fireRateConst": 0
+						"fireRateConst": 2,
+						"level": 0
 					},
 					"behaviors": {
 						"Pin": {
@@ -529,7 +534,8 @@
 						"gunName": "autoShotgun",
 						"index": 2,
 						"aimDistance": 75,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 3
 					},
 					"behaviors": {
 						"Pin": {
@@ -574,7 +580,7 @@
 						"isUsed": false,
 						"bulletsMax": 15,
 						"spread": 0,
-						"fireRate": 0.27,
+						"fireRate": 0.22,
 						"bulletsInTheGun": 15,
 						"energyNeededBullet": 1,
 						"typeFX": "laserRed",
@@ -582,7 +588,8 @@
 						"gunName": "laserGun",
 						"index": 5,
 						"aimDistance": 120,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 4
 					},
 					"behaviors": {
 						"Pin": {
@@ -627,7 +634,7 @@
 						"isUsed": false,
 						"bulletsMax": 10,
 						"spread": 1,
-						"fireRate": 0.35,
+						"fireRate": 0.3,
 						"bulletsInTheGun": 10,
 						"energyNeededBullet": 1,
 						"typeFX": "pneumaticGun",
@@ -635,7 +642,8 @@
 						"gunName": "pneumaticGun",
 						"index": 5,
 						"aimDistance": 120,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 4
 					},
 					"behaviors": {
 						"Pin": {
@@ -688,7 +696,8 @@
 						"gunName": "autoShotgun",
 						"index": 2,
 						"aimDistance": 65,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 3
 					},
 					"behaviors": {
 						"Pin": {
@@ -847,7 +856,8 @@
 						"gunName": "laserPistol",
 						"index": 0,
 						"aimDistance": 120,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 1
 					},
 					"behaviors": {
 						"Pin": {
@@ -900,7 +910,8 @@
 						"gunName": "riffle",
 						"index": 0,
 						"aimDistance": 150,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 1
 					},
 					"behaviors": {
 						"Pin": {
@@ -953,7 +964,8 @@
 						"gunName": "granateLauncher",
 						"index": 6,
 						"aimDistance": 150,
-						"fireRateConst": 0
+						"fireRateConst": 0,
+						"level": 3
 					},
 					"behaviors": {
 						"Pin": {
@@ -2247,7 +2259,12 @@
 	"height": 6000,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

@@ -1180,8 +1180,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"locked": true,
-						"price": 800,
-						"upgrade": "glitchDash",
+						"price": 600,
+						"upgrade": "startGun",
 						"stage": 0,
 						"availvable": false,
 						"Xupgrade": 0,
@@ -5043,7 +5043,12 @@
 	"height": 240,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

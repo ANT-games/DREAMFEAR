@@ -86,6 +86,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 299166770168212
+		},
+		{
+			"name": "level",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 202016235502005
 		}
 	],
 	"behaviorTypes": [

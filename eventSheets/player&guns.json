@@ -6207,7 +6207,8 @@
 									"parameters": {
 										"object": "sprike",
 										"offset-x": "0",
-										"offset-y": "2"
+										"offset-y": "2",
+										"offset-z": "0"
 									}
 								},
 								{
@@ -6217,7 +6218,8 @@
 									"parameters": {
 										"object": "sprike",
 										"offset-x": "0",
-										"offset-y": "-2"
+										"offset-y": "-2",
+										"offset-z": "0"
 									}
 								}
 							],
@@ -6257,7 +6259,8 @@
 											"parameters": {
 												"object": "sprike",
 												"offset-x": "2",
-												"offset-y": "0"
+												"offset-y": "0",
+												"offset-z": "0"
 											}
 										},
 										{
@@ -6267,7 +6270,8 @@
 											"parameters": {
 												"object": "sprike",
 												"offset-x": "-2",
-												"offset-y": "0"
+												"offset-y": "0",
+												"offset-z": "0"
 											}
 										}
 									],
