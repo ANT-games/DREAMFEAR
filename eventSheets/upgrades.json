@@ -4589,6 +4589,36 @@
 					"sid": 237324880596087
 				},
 				{
+					"eventType": "variable",
+					"name": "layoutGunLevel",
+					"type": "number",
+					"initialValue": "1",
+					"comment": "digits from LayoutName, compared to guns.level",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 202016235502101
+				},
+				{
+					"eventType": "variable",
+					"name": "gunSpawnRoll",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 202016235502102
+				},
+				{
+					"eventType": "variable",
+					"name": "gunWeightTotal",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 202016235502103
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
@@ -4808,17 +4838,385 @@
 							}
 						},
 						{
+							"type": "comment",
+							"text": "weight by guns.level vs LayoutName digit: match=10, earlier gun on later level=3, later gun on earlier level=1"
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 202016235502104,
+							"parameters": {
+								"variable": "layoutGunLevel",
+								"value": "int(right(LayoutName, 1))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 202016235502105,
+							"parameters": {
+								"variable": "gunWeightTotal",
+								"value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 202016235502106,
+							"parameters": {
+								"variable": "gunSpawnRoll",
+								"value": "random(gunWeightTotal)"
+							}
+						},
+						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
 							"sid": 713681755874348,
 							"parameters": {
 								"variable": "randomGunPick",
-								"value": "int(random(1, 12))"
+								"value": "0"
 							}
 						}
 					],
 					"sid": 584270188599320,
 					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502110,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502130,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 202016235502120
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502151
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502111,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502131,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "2"
+									}
+								}
+							],
+							"sid": 202016235502121
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502152
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502112,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502132,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "3"
+									}
+								}
+							],
+							"sid": 202016235502122
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502153
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502113,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502133,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "4"
+									}
+								}
+							],
+							"sid": 202016235502123
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502154
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502114,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502134,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "5"
+									}
+								}
+							],
+							"sid": 202016235502124
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502155
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502115,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502135,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "6"
+									}
+								}
+							],
+							"sid": 202016235502125
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502156
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502116,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502136,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "7"
+									}
+								}
+							],
+							"sid": 202016235502126
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502157
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502117,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502137,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "8"
+									}
+								}
+							],
+							"sid": 202016235502127
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502158
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502118,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502138,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "9"
+									}
+								}
+							],
+							"sid": 202016235502128
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502159
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235502119,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502139,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "10"
+									}
+								}
+							],
+							"sid": 202016235502129
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235502160
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235502142,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "11"
+									}
+								}
+							],
+							"sid": 202016235502141
+						},
 						{
 							"eventType": "block",
 							"conditions": [
