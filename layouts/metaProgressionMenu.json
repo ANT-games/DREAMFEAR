@@ -1170,7 +1170,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -4787,6 +4787,48 @@
 					"world": {
 						"x": 320,
 						"y": 72,
+						"width": 22,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "startGun",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 620,
+					"sid": 249210141880414,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 64,
+						"y": 136,
 						"width": 22,
 						"height": 22,
 						"originX": 0.5,
