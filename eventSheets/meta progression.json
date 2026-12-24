@@ -2562,7 +2562,178 @@
 					"title": "lowHPmadness",
 					"description": "",
 					"isActiveOnStart": true,
-					"children": [],
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "contains-value",
+									"objectClass": "metaUpgradesUnlocked",
+									"sid": 551660010000002,
+									"parameters": {
+										"value": "\"lowHPmadness\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 551660010000003,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 551660010000004,
+											"parameters": {
+												"variable": "hp",
+												"comparison": 3,
+												"value": "20"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 551660010000011,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 725105365123878,
+													"parameters": {
+														"variable": "lowHPmadnessOn"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 301732422694295
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 842350187184898,
+													"parameters": {
+														"instance-variable": "fireRate",
+														"value": "guns.fireRate * 0.75"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 206849570280302,
+													"parameters": {
+														"variable": "maxSpeedPlayer",
+														"value": "maxSpeedPlayer * 1.15"
+													}
+												},
+												{
+													"id": "set-max-speed",
+													"objectClass": "player1",
+													"sid": 437581577465069,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"max-speed": "maxSpeedPlayer"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 971085958043541,
+													"parameters": {
+														"variable": "lowHPmadnessOn",
+														"value": "true"
+													}
+												}
+											],
+											"sid": 234499420259999
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 499379759753917,
+											"parameters": {
+												"variable": "hp",
+												"comparison": 4,
+												"value": "20"
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 983435717685721,
+											"parameters": {
+												"variable": "lowHPmadnessOn"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 551660010000014,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 307812965206405
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guns",
+													"sid": 551660010000017,
+													"parameters": {
+														"instance-variable": "fireRate",
+														"value": "guns.fireRate / 0.75"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 551660010000018,
+													"parameters": {
+														"variable": "maxSpeedPlayer",
+														"value": "maxSpeedPlayer / 1.15"
+													}
+												},
+												{
+													"id": "set-max-speed",
+													"objectClass": "player1",
+													"sid": 551660010000019,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"max-speed": "maxSpeedPlayer"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 551660010000020,
+													"parameters": {
+														"variable": "lowHPmadnessOn",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 551660010000021
+										}
+									]
+								}
+							]
+						}
+					],
 					"sid": 551658104638084
 				},
 				{
@@ -2605,6 +2776,16 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 458838128213034
+		},
+		{
+			"eventType": "variable",
+			"name": "lowHPmadnessOn",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 204159045093299
 		},
 		{
 			"eventType": "block",
