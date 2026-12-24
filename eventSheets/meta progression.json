@@ -2225,6 +2225,174 @@
 				{
 					"eventType": "group",
 					"disabled": false,
+					"title": "enemies explode meta",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "enemies",
+									"sid": 416510833292879,
+									"parameters": {
+										"animation": "\"death\""
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "enemies",
+									"sid": 980725759575027,
+									"parameters": {
+										"comparison": 0,
+										"number": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 532383841863076,
+									"parameters": {
+										"first-value": "distance(player1.X, player1.Y, enemies.X, enemies.Y)",
+										"comparison": 4,
+										"second-value": "70"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 873591294077658
+								}
+							],
+							"actions": [],
+							"sid": 893648887190257,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 507408070536514,
+											"parameters": {
+												"value": "\"enemyExplosion_2\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 932772862955787,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 398364238597922,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "33"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "enemies",
+													"sid": 489589152321869,
+													"parameters": {
+														"object": "fxBomb",
+														"layer": "\"obj2\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "fxBomb",
+													"sid": 489372217589009,
+													"parameters": {
+														"animation": "\"enemy\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 929293844958107
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 564852315386599
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 653900521461415,
+											"parameters": {
+												"value": "\"enemyExplosion_1\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 745530837803610,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 158880956661941,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "20"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "enemies",
+													"sid": 493643826581157,
+													"parameters": {
+														"object": "fxBomb",
+														"layer": "\"obj2\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "fxBomb",
+													"sid": 186487223699979,
+													"parameters": {
+														"animation": "\"enemy\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 481156532894620
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 183984084349758
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
 					"title": "criticalHitProb",
 					"description": "",
 					"isActiveOnStart": true,
@@ -2262,11 +2430,11 @@
 												{
 													"id": "compare-two-values",
 													"objectClass": "System",
-													"sid": 601830010000004,
+													"sid": 759970972800425,
 													"parameters": {
 														"first-value": "random(100)",
 														"comparison": 2,
-														"second-value": "30"
+														"second-value": "40"
 													}
 												}
 											],
@@ -2311,11 +2479,11 @@
 												{
 													"id": "compare-two-values",
 													"objectClass": "System",
-													"sid": 601830010000009,
+													"sid": 831560061555080,
 													"parameters": {
 														"first-value": "random(100)",
 														"comparison": 2,
-														"second-value": "20"
+														"second-value": "25"
 													}
 												}
 											],
@@ -2360,11 +2528,11 @@
 												{
 													"id": "compare-two-values",
 													"objectClass": "System",
-													"sid": 601830010000014,
+													"sid": 120963026154367,
 													"parameters": {
 														"first-value": "random(100)",
 														"comparison": 2,
-														"second-value": "10"
+														"second-value": "15"
 													}
 												}
 											],
