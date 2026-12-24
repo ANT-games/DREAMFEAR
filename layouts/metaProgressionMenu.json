@@ -1170,7 +1170,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "notAvailable",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -1183,7 +1183,7 @@
 						"price": 600,
 						"upgrade": "startGun",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 0,
 						"Yupgrade": 3
 					},
@@ -1238,7 +1238,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "notAvailable",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -1251,7 +1251,7 @@
 						"price": 800,
 						"upgrade": "secondChance",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 0,
 						"Yupgrade": 4
 					},
@@ -2339,7 +2339,7 @@
 						"price": 800,
 						"upgrade": "criticalHitProb_1",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 10,
 						"Yupgrade": 2
 					},
@@ -2530,7 +2530,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "notAvailable",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2543,7 +2543,7 @@
 						"price": 800,
 						"upgrade": "enemyExplosion_1",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 10,
 						"Yupgrade": 3
 					},
@@ -2598,7 +2598,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2611,7 +2611,7 @@
 						"price": 800,
 						"upgrade": "lowHPmadness",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 10,
 						"Yupgrade": 4
 					},
@@ -2870,7 +2870,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2938,7 +2938,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2948,10 +2948,10 @@
 					"tags": "",
 					"instanceVariables": {
 						"locked": true,
-						"price": 800,
-						"upgrade": "",
+						"price": 1200,
+						"upgrade": "refreshCards",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 20,
 						"Yupgrade": 3
 					},
@@ -3006,75 +3006,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 480,
-					"sid": 823551669644222,
-					"tags": "",
-					"instanceVariables": {
-						"locked": true,
-						"price": 800,
-						"upgrade": "",
-						"stage": 1,
-						"availvable": false,
-						"Xupgrade": 21,
-						"Yupgrade": 3
-					},
-					"behaviors": {},
-					"effects": {
-						"ReplaceColor": {
-							"isEnabled": true,
-							"parameters": {
-								"source-color": [
-									1,
-									1,
-									1,
-									1
-								],
-								"replace-color": [
-									0,
-									0,
-									0,
-									1
-								],
-								"tolerance": 0.01
-							}
-						},
-						"Grayscale": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 320,
-						"y": 136,
-						"width": 26,
-						"height": 26,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "metaUpgradeSlot",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -3084,10 +3016,10 @@
 					"tags": "",
 					"instanceVariables": {
 						"locked": true,
-						"price": 800,
-						"upgrade": "enemyKillHP_1",
+						"price": 400,
+						"upgrade": "bossKillDamage_1",
 						"stage": 0,
-						"availvable": false,
+						"availvable": true,
 						"Xupgrade": 20,
 						"Yupgrade": 4
 					},
@@ -3142,7 +3074,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -3152,8 +3084,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"locked": true,
-						"price": 800,
-						"upgrade": "enemyKillHP_2",
+						"price": 1000,
+						"upgrade": "bossKillDamage_2",
 						"stage": 1,
 						"availvable": false,
 						"Xupgrade": 21,
@@ -3210,7 +3142,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -3220,8 +3152,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"locked": true,
-						"price": 800,
-						"upgrade": "enemyKillHP_3",
+						"price": 1000,
+						"upgrade": "bossKillDamage_3",
 						"stage": 2,
 						"availvable": false,
 						"Xupgrade": 22,
@@ -3908,9 +3840,9 @@
 					"locked": false,
 					"world": {
 						"x": 81,
-						"y": 193,
+						"y": 187,
 						"width": 211,
-						"height": 18,
+						"height": 36,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -4080,7 +4012,7 @@
 					"locked": false,
 					"world": {
 						"x": 59,
-						"y": 193,
+						"y": 187,
 						"width": 15,
 						"height": 19,
 						"originX": 0,
@@ -4114,7 +4046,7 @@
 					"locked": false,
 					"world": {
 						"x": 55,
-						"y": 203,
+						"y": 197,
 						"width": 6,
 						"height": 6,
 						"originX": 0.5,
@@ -5015,7 +4947,7 @@
 					"type": "metaUpgradesIcon",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "enemiesExplode",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -5057,7 +4989,7 @@
 					"type": "metaUpgradesIcon",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "enemiesExplode",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -5085,6 +5017,258 @@
 						"height": 24,
 						"originX": 0.5,
 						"originY": 0.4583333333333333,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "medication upgrade",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 627,
+					"sid": 211793109002878,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 320,
+						"y": 104,
+						"width": 22,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "lowHPmadness",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 628,
+					"sid": 140415337516242,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 176,
+						"y": 167,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.4583333333333333,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "refreshCards",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 480,
+					"sid": 639017611699832,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 288,
+						"y": 136,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bossKillDamage",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 629,
+					"sid": 151212935813464,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 288,
+						"y": 168,
+						"width": 24,
+						"height": 24,
+						"originX": 0.4791666666666667,
+						"originY": 0.4791666666666667,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bossKillDamage",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 630,
+					"sid": 715973362762744,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 320,
+						"y": 168,
+						"width": 24,
+						"height": 24,
+						"originX": 0.4791666666666667,
+						"originY": 0.4791666666666667,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bossKillDamage",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 631,
+					"sid": 552615359923910,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 352,
+						"y": 168,
+						"width": 24,
+						"height": 24,
+						"originX": 0.4791666666666667,
+						"originY": 0.4791666666666667,
 						"color": [
 							1,
 							1,

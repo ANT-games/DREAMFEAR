@@ -559,11 +559,11 @@
 								{
 									"id": "on-created",
 									"objectClass": "gameCurrency",
-									"sid": 221124140250755
+									"sid": 782065651828311
 								}
 							],
 							"actions": [],
-							"sid": 571938928049160,
+							"sid": 216619792144134,
 							"children": [
 								{
 									"eventType": "block",
@@ -571,7 +571,7 @@
 										{
 											"id": "contains-value",
 											"objectClass": "metaUpgradesUnlocked",
-											"sid": 851843970742649,
+											"sid": 565313694572225,
 											"parameters": {
 												"value": "\"lootMagnet_2\""
 											}
@@ -581,14 +581,14 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "gameCurrency",
-											"sid": 745763032569888,
+											"sid": 996775897269687,
 											"parameters": {
 												"instance-variable": "radius",
 												"value": "(Self.radius * 1.6)"
 											}
 										}
 									],
-									"sid": 127068546247710
+									"sid": 972154271435455
 								},
 								{
 									"eventType": "block",
@@ -596,12 +596,12 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 688020693796616
+											"sid": 522413836068814
 										},
 										{
 											"id": "contains-value",
 											"objectClass": "metaUpgradesUnlocked",
-											"sid": 548867856788400,
+											"sid": 525429914690812,
 											"parameters": {
 												"value": "\"lootMagnet_1\""
 											}
@@ -611,19 +611,19 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "gameCurrency",
-											"sid": 758594475716242,
+											"sid": 804434168328779,
 											"parameters": {
 												"instance-variable": "radius",
 												"value": "(Self.radius * 1.3)"
 											}
 										}
 									],
-									"sid": 275899567255707
+									"sid": 196457612286930
 								}
 							]
 						}
 					],
-					"sid": 983530533625331
+					"sid": 202858084008133
 				},
 				{
 					"eventType": "group",
@@ -2555,6 +2555,33 @@
 						}
 					],
 					"sid": 601824678989973
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "lowHPmadness",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [],
+					"sid": 551658104638084
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "refreshCards",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [],
+					"sid": 312341189564656
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "bossKillDamage",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [],
+					"sid": 130618921135708
 				}
 			],
 			"sid": 609174232990639

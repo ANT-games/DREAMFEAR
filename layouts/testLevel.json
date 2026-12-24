@@ -2660,7 +2660,42 @@
 							"global": true
 						}
 					],
-					"instances": [],
+					"instances": [
+						{
+							"type": "refreshCard",
+							"properties": {
+								"initially-visible": false,
+								"initial-animation": "base",
+								"initial-frame": 0,
+								"enable-collisions": true,
+								"live-preview": false
+							},
+							"uid": 632,
+							"sid": 777811376409817,
+							"tags": "",
+							"instanceVariables": {},
+							"behaviors": {},
+							"materialSurfaceType": "smooth",
+							"showing": true,
+							"locked": false,
+							"world": {
+								"x": 199,
+								"y": 38,
+								"width": 34,
+								"height": 34,
+								"originX": 0.5,
+								"originY": 0.5,
+								"color": [
+									1,
+									1,
+									1,
+									1
+								],
+								"z": 0,
+								"angle": 0
+							}
+						}
+					],
 					"sid": 612222913031091,
 					"effectTypes": [],
 					"isInitiallyVisible": true,

@@ -740,7 +740,6 @@
 							"id": "shuffle",
 							"objectClass": "upgradesAvailableArray",
 							"sid": 943381774546251,
-							"disabled": true,
 							"parameters": {
 								"axis": "x"
 							}
