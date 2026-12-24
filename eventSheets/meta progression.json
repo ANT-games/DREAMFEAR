@@ -2221,6 +2221,172 @@
 						}
 					],
 					"sid": 138943048039541
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "criticalHitProb",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "bullets",
+									"sid": 601830010000001
+								}
+							],
+							"actions": [],
+							"sid": 601830010000002,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 601830010000003,
+											"parameters": {
+												"value": "\"criticalHitProb_3\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 601830010000006,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 601830010000004,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "30"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "bullets",
+													"sid": 771236196393347,
+													"parameters": {
+														"instance-variable": "damage",
+														"value": "(bullets.damage * 5)"
+													}
+												}
+											],
+											"sid": 601830010000017
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 601830010000007
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 601830010000008,
+											"parameters": {
+												"value": "\"criticalHitProb_2\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 601830010000011,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 601830010000009,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "20"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "bullets",
+													"sid": 680737725273076,
+													"parameters": {
+														"instance-variable": "damage",
+														"value": "(bullets.damage * 5)"
+													}
+												}
+											],
+											"sid": 601830010000018
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 601830010000012
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 601830010000013,
+											"parameters": {
+												"value": "\"criticalHitProb_1\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 601830010000016,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 601830010000014,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "bullets",
+													"sid": 871839110019106,
+													"parameters": {
+														"instance-variable": "damage",
+														"value": "(bullets.damage * 5)"
+													}
+												}
+											],
+											"sid": 601830010000019
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 601824678989973
 				}
 			],
 			"sid": 609174232990639
