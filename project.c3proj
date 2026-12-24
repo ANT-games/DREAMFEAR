@@ -452,7 +452,8 @@
 			"ant_logo",
 			"bossNotiffication",
 			"lastChanceUpgradeUI",
-			"riaAbilityCountdown"
+			"riaAbilityCountdown",
+			"gunGivingZoneUpgrade"
 		],
 		"subfolders": [
 			{

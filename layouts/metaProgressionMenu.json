@@ -1238,7 +1238,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2326,7 +2326,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2394,7 +2394,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2462,7 +2462,7 @@
 					"type": "metaUpgradeSlot",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "notAvailable",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -4833,6 +4833,174 @@
 						"height": 22,
 						"originX": 0.5,
 						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "secondChance",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 621,
+					"sid": 411823100266880,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 64,
+						"y": 168,
+						"width": 22,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "criticalHitProb",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 622,
+					"sid": 799989126122689,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 176,
+						"y": 103,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.4583333333333333,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "criticalHitProb",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 623,
+					"sid": 938024838709867,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 208,
+						"y": 103,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.4583333333333333,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "metaUpgradesIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "criticalHitProb",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 624,
+					"sid": 548236511539700,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Grayscale": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 103,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.4583333333333333,
 						"color": [
 							1,
 							1,
