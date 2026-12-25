@@ -351,6 +351,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 950684329537944,
+							"parameters": {
+								"where": "back",
+								"value": "\"strongerForBossfights\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 841462504282648,
 							"parameters": {
 								"where": "back",
@@ -740,6 +750,7 @@
 							"id": "shuffle",
 							"objectClass": "upgradesAvailableArray",
 							"sid": 943381774546251,
+							"disabled": true,
 							"parameters": {
 								"axis": "x"
 							}
@@ -1390,6 +1401,50 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "strongerForBossfights",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "bullets",
+											"sid": 825615059622140
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "bosses",
+											"sid": 825615059622141,
+											"parameters": {
+												"instance-variable": "active"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "during a boss fight, each player bullet deals 20% more damage"
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "bullets",
+											"sid": 825615059622142,
+											"parameters": {
+												"instance-variable": "damage",
+												"value": "Self.damage * 1.2"
+											}
+										}
+									],
+									"sid": 825615059622143
+								}
+							],
+							"sid": 825615059622131
+						},
 						{
 							"eventType": "group",
 							"disabled": false,
