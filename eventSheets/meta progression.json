@@ -2742,7 +2742,578 @@
 					"title": "refreshCards",
 					"description": "",
 					"isActiveOnStart": true,
-					"children": [],
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "refreshCardsUsed",
+							"type": "boolean",
+							"initialValue": "false",
+							"comment": "static: group locals reset every tick unless static",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 312350020000001
+						},
+						{
+							"eventType": "variable",
+							"name": "refreshCardOld0",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 312350020000002
+						},
+						{
+							"eventType": "variable",
+							"name": "refreshCardOld1",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 312350020000003
+						},
+						{
+							"eventType": "variable",
+							"name": "refreshCardOld2",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 312350020000004
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "layer-is-visible",
+									"objectClass": "System",
+									"sid": 312350020000010,
+									"parameters": {
+										"layer": "\"upgrades\""
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 312350020000011
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "new upgrade choice: allow one refresh again"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 312350020000012,
+									"parameters": {
+										"variable": "refreshCardsUsed",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 312350020000013
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "layer-is-visible",
+									"objectClass": "System",
+									"sid": 312350020000020,
+									"parameters": {
+										"layer": "\"upgrades\""
+									}
+								},
+								{
+									"id": "contains-value",
+									"objectClass": "metaUpgradesUnlocked",
+									"sid": 312350020000021,
+									"parameters": {
+										"value": "\"refreshCards\""
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 312350020000022,
+									"parameters": {
+										"variable": "refreshCardsUsed"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "show the button only while this choice is open and refresh is unused"
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "refreshCard",
+									"sid": 312350020000023,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "refreshCard",
+									"sid": 312350020000024,
+									"parameters": {
+										"collisions": "enabled"
+									}
+								}
+							],
+							"sid": 312350020000025
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 312350020000026
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "hide the button after refresh, or when the choice is closed"
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "refreshCard",
+									"sid": 312350020000027,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "refreshCard",
+									"sid": 312350020000028,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "refreshCard",
+									"sid": 312350020000029,
+									"parameters": {
+										"animation": "\"base\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 312350020000030
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 312350020000031,
+									"parameters": {
+										"object": "refreshCard"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "cursor",
+									"sid": 312350020000032,
+									"parameters": {
+										"object": "refreshCard"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 312350020000035,
+							"isOrBlock": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-visible",
+											"objectClass": "refreshCard",
+											"sid": 312350020000033
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "cursor over the visible button: picked"
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "refreshCard",
+											"sid": 312350020000034,
+											"parameters": {
+												"animation": "\"picked\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 312350020000088
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 312350020000036
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "cursor not over the button: base"
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "refreshCard",
+									"sid": 312350020000037,
+									"parameters": {
+										"animation": "\"base\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 312350020000038
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-object-clicked",
+									"objectClass": "Mouse",
+									"sid": 312350020000040,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked",
+										"object-clicked": "refreshCard"
+									}
+								},
+								{
+									"id": "is-visible",
+									"objectClass": "refreshCard",
+									"sid": 312350020000043
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 312350020000044,
+									"parameters": {
+										"variable": "refreshCardsUsed"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "layer-is-visible",
+									"objectClass": "System",
+									"sid": 312350020000045,
+									"parameters": {
+										"layer": "\"upgrades\""
+									}
+								},
+								{
+									"id": "contains-value",
+									"objectClass": "metaUpgradesUnlocked",
+									"sid": 312350020000046,
+									"parameters": {
+										"value": "\"refreshCards\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "mouse: lock refresh for this choice, then reroll the three cards"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 312350020000048,
+									"parameters": {
+										"variable": "refreshCardsUsed",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "refreshCard",
+									"sid": 312350020000049,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "refreshCard",
+									"sid": 312350020000050,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312350020000051,
+									"parameters": {
+										"variable": "refreshCardOld0",
+										"value": "upgradesChoice.At(0, 0, 0)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312350020000052,
+									"parameters": {
+										"variable": "refreshCardOld1",
+										"value": "upgradesChoice.At(1, 0, 0)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312350020000053,
+									"parameters": {
+										"variable": "refreshCardOld2",
+										"value": "upgradesChoice.At(2, 0, 0)"
+									}
+								},
+								{
+									"callFunction": "upgradeChoice",
+									"sid": 312350020000054
+								}
+							],
+							"sid": 312350020000055,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 312350020000056,
+											"parameters": {
+												"count": "12"
+											}
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "upgradesChoice",
+											"sid": 312350020000057,
+											"parameters": {
+												"value": "refreshCardOld0"
+											}
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "upgradesChoice",
+											"sid": 312350020000058,
+											"parameters": {
+												"value": "refreshCardOld1"
+											}
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "upgradesChoice",
+											"sid": 312350020000059,
+											"parameters": {
+												"value": "refreshCardOld2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "upgradeChoice can return the same three cards, reroll until they change"
+										},
+										{
+											"callFunction": "upgradeChoice",
+											"sid": 312350020000060
+										}
+									],
+									"sid": 312350020000061
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-button-pressed",
+									"objectClass": "Gamepad",
+									"sid": 312350020000041,
+									"parameters": {
+										"gamepad": "0",
+										"button": "button-a"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "cursor",
+									"sid": 312350020000047,
+									"parameters": {
+										"object": "refreshCard"
+									}
+								},
+								{
+									"id": "is-visible",
+									"objectClass": "refreshCard",
+									"sid": 312350020000070
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 312350020000071,
+									"parameters": {
+										"variable": "refreshCardsUsed"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "layer-is-visible",
+									"objectClass": "System",
+									"sid": 312350020000072,
+									"parameters": {
+										"layer": "\"upgrades\""
+									}
+								},
+								{
+									"id": "contains-value",
+									"objectClass": "metaUpgradesUnlocked",
+									"sid": 312350020000073,
+									"parameters": {
+										"value": "\"refreshCards\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "gamepad: same one-time refresh while the cursor is on the button"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 312350020000074,
+									"parameters": {
+										"variable": "refreshCardsUsed",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "refreshCard",
+									"sid": 312350020000075,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "refreshCard",
+									"sid": 312350020000076,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312350020000077,
+									"parameters": {
+										"variable": "refreshCardOld0",
+										"value": "upgradesChoice.At(0, 0, 0)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312350020000078,
+									"parameters": {
+										"variable": "refreshCardOld1",
+										"value": "upgradesChoice.At(1, 0, 0)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312350020000079,
+									"parameters": {
+										"variable": "refreshCardOld2",
+										"value": "upgradesChoice.At(2, 0, 0)"
+									}
+								},
+								{
+									"callFunction": "upgradeChoice",
+									"sid": 312350020000080
+								}
+							],
+							"sid": 312350020000081,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 312350020000082,
+											"parameters": {
+												"count": "12"
+											}
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "upgradesChoice",
+											"sid": 312350020000083,
+											"parameters": {
+												"value": "refreshCardOld0"
+											}
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "upgradesChoice",
+											"sid": 312350020000084,
+											"parameters": {
+												"value": "refreshCardOld1"
+											}
+										},
+										{
+											"id": "contains-value",
+											"objectClass": "upgradesChoice",
+											"sid": 312350020000085,
+											"parameters": {
+												"value": "refreshCardOld2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "upgradeChoice can return the same three cards, reroll until they change"
+										},
+										{
+											"callFunction": "upgradeChoice",
+											"sid": 312350020000086
+										}
+									],
+									"sid": 312350020000087
+								}
+							]
+						}
+					],
 					"sid": 312341189564656
 				},
 				{
