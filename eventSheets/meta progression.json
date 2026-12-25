@@ -2751,7 +2751,281 @@
 					"title": "bossKillDamage",
 					"description": "",
 					"isActiveOnStart": true,
-					"children": [],
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "bossKillDamageSpeedKills",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 130630010000001
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 130630010000002
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 130630010000003,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"level1\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 130630010000004,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 130630010000005,
+											"parameters": {
+												"value": "\"bossKillDamage_2\""
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 130630010000006,
+											"parameters": {
+												"variable": "bossKillDamageSpeedKills",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 130630010000007,
+											"parameters": {
+												"variable": "maxSpeedPlayer",
+												"value": "maxSpeedPlayer / (1.03 ^ bossKillDamageSpeedKills)"
+											}
+										},
+										{
+											"id": "set-max-speed",
+											"objectClass": "player1",
+											"sid": 130630010000008,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"max-speed": "maxSpeedPlayer"
+											}
+										}
+									],
+									"sid": 130630010000009
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 130630010000010,
+											"parameters": {
+												"variable": "bossKillDamageSpeedKills",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 130630010000032,
+											"parameters": {
+												"variable": "bossKillDamageFireKills",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 130630010000011
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "bosses",
+									"sid": 130630010000012,
+									"parameters": {
+										"instance-variable": "hp",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 130630010000013
+								}
+							],
+							"actions": [],
+							"sid": 130630010000015,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 130630010000016,
+											"parameters": {
+												"value": "\"bossKillDamage_1\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 130630010000017,
+											"parameters": {
+												"object-to-create": "medkit",
+												"layer": "\"loot\"",
+												"x": "bosses.X",
+												"y": "bosses.Y",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 130630010000018
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 130630010000019,
+											"parameters": {
+												"value": "\"bossKillDamage_2\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 130630010000020,
+											"parameters": {
+												"variable": "maxSpeedPlayer",
+												"value": "maxSpeedPlayer * 1.03"
+											}
+										},
+										{
+											"id": "set-max-speed",
+											"objectClass": "player1",
+											"sid": 130630010000021,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"max-speed": "maxSpeedPlayer"
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 130630010000014,
+											"parameters": {
+												"variable": "bossKillDamageSpeedKills",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 130630010000022
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "contains-value",
+											"objectClass": "metaUpgradesUnlocked",
+											"sid": 130630010000023,
+											"parameters": {
+												"value": "\"bossKillDamage_3\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guns",
+											"sid": 130630010000024,
+											"parameters": {
+												"instance-variable": "fireRate",
+												"value": "guns.fireRate * 0.96"
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 130630010000033,
+											"parameters": {
+												"variable": "bossKillDamageFireKills",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 130630010000025
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "guns",
+									"sid": 130630010000026
+								},
+								{
+									"id": "contains-value",
+									"objectClass": "metaUpgradesUnlocked",
+									"sid": 130630010000027,
+									"parameters": {
+										"value": "\"bossKillDamage_3\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 130630010000028,
+									"parameters": {
+										"variable": "bossKillDamageFireKills",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guns",
+									"sid": 130630010000029,
+									"parameters": {
+										"instance-variable": "fireRate",
+										"value": "Self.fireRate * (0.96 ^ bossKillDamageFireKills)"
+									}
+								}
+							],
+							"sid": 130630010000030
+						}
+					],
 					"sid": 130618921135708
 				}
 			],
@@ -2786,6 +3060,16 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 204159045093299
+		},
+		{
+			"eventType": "variable",
+			"name": "bossKillDamageFireKills",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 165733107962199
 		},
 		{
 			"eventType": "block",
