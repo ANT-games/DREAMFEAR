@@ -4599,6 +4599,96 @@
 								}
 							],
 							"sid": 537438780999093
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "crossfire",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 645889495318529
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "stationaryTurret",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 234425945324666
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "explosionsDefence",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 610443342894392
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "avoidMoreHurt",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 626268561990839
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "revenge",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 270677972822480
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "smoke",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 942166890904504
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "addBomb",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 945574224008765
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "enemyBulletSpeed",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 767297442433648
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "xpNotHurt",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 658234031670988
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "blade",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 204958203893211
 						}
 					],
 					"sid": 655205359837697
