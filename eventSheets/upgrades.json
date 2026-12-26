@@ -351,6 +351,36 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 934605587812164,
+							"parameters": {
+								"where": "back",
+								"value": "\"explosionsDefence\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 147217249420171,
+							"parameters": {
+								"where": "back",
+								"value": "\"avoidMoreHurt\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 216569754144558,
+							"parameters": {
+								"where": "back",
+								"value": "\"enemyBulletSpeed\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 451812841084216,
 							"parameters": {
 								"where": "back",
@@ -9090,7 +9120,131 @@
 							"title": "explosionsDefence",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player1",
+											"sid": 610443342894401,
+											"parameters": {
+												"object": "fxBomb"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 610443342894402,
+											"parameters": {
+												"animation": "\"death\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 610443342894403,
+											"parameters": {
+												"variable": "riaAbilityActive"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 610443342894404
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "refund half the explosion damage before player&guns applies it"
+										}
+									],
+									"sid": 610443342894405,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fxBomb",
+													"sid": 610443342894406,
+													"parameters": {
+														"animation": "\"bomb\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 610443342894407,
+													"parameters": {
+														"variable": "hp",
+														"value": "20"
+													}
+												}
+											],
+											"sid": 610443342894408,
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fxBomb",
+													"sid": 610443342894409,
+													"parameters": {
+														"animation": "\"granate\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 162440459314988,
+													"parameters": {
+														"variable": "hp",
+														"value": "20"
+													}
+												}
+											],
+											"sid": 610443342894411,
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fxBomb",
+													"sid": 610443342894412,
+													"parameters": {
+														"animation": "\"enemy\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 610443342894413,
+													"parameters": {
+														"variable": "hp",
+														"value": "10"
+													}
+												}
+											],
+											"sid": 610443342894414,
+											"isOrBlock": true
+										}
+									]
+								}
+							],
 							"sid": 610443342894392
 						},
 						{
@@ -9099,7 +9253,122 @@
 							"title": "avoidMoreHurt",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "avoidMoreHurtLastHp",
+									"type": "number",
+									"initialValue": "-1",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 626268561990901
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 626268561990902
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 626268561990903,
+											"parameters": {
+												"variable": "avoidMoreHurtLastHp",
+												"value": "hp"
+											}
+										}
+									],
+									"sid": 626268561990904
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 626268561990905
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 626268561990906,
+											"parameters": {
+												"variable": "avoidMoreHurtLastHp",
+												"comparison": 5,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 626268561990907,
+											"parameters": {
+												"variable": "hp",
+												"comparison": 2,
+												"value": "avoidMoreHurtLastHp"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 626268561990914,
+											"parameters": {
+												"object": "enemyBullets"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 626268561990908,
+											"parameters": {
+												"first-value": "distance(player1.X, player1.Y, enemyBullets.X, enemyBullets.Y)",
+												"comparison": 3,
+												"second-value": "100"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "player took damage: destroy enemy and boss bullets within 100 pixels"
+										},
+										{
+											"id": "destroy",
+											"objectClass": "enemyBullets",
+											"sid": 626268561990909
+										}
+									],
+									"sid": 626268561990910
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 626268561990911
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 626268561990912,
+											"parameters": {
+												"variable": "avoidMoreHurtLastHp",
+												"value": "hp"
+											}
+										}
+									],
+									"sid": 626268561990913
+								}
+							],
 							"sid": 626268561990839
 						},
 						{
@@ -9389,7 +9658,7 @@
 							"disabled": false,
 							"title": "smoke",
 							"description": "",
-							"isActiveOnStart": false,
+							"isActiveOnStart": true,
 							"children": [],
 							"sid": 942166890904504
 						},
@@ -9408,7 +9677,2278 @@
 							"title": "enemyBulletSpeed",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "enemyBulletSpeedSeen",
+									"type": "string",
+									"initialValue": "",
+									"comment": "uid:bullet:orbit:bullet2 speeds already slowed",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 767297442433701
+								},
+								{
+									"eventType": "variable",
+									"name": "enemyBulletSpeedNext",
+									"type": "string",
+									"initialValue": "",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 767297442433702
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 767297442433703
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 767297442433704,
+											"parameters": {
+												"variable": "enemyBulletSpeedSeen",
+												"value": "\"\""
+											}
+										}
+									],
+									"sid": 767297442433705
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 767297442433706
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "slow enemy and boss bullets, and slow again if a pattern raises their speed"
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 767297442433707,
+											"parameters": {
+												"variable": "enemyBulletSpeedNext",
+												"value": "\"\""
+											}
+										}
+									],
+									"sid": 767297442433708,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433720,
+													"parameters": {
+														"object": "needle"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433721,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433711,
+															"parameters": {
+																"first-value": "needle.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & needle.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & needle.UID & \":\") + len(\"|\" & needle.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "needle",
+															"sid": 767297442433712,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "needle.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433713
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433715,
+															"parameters": {
+																"first-value": "needle.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & needle.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & needle.UID & \":\") + len(\"|\" & needle.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "needle",
+															"sid": 767297442433716,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "needle.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433717
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433718,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & needle.UID & \":\" & needle.Bullet.Speed & \":\" & -1 & \":\" & needle.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433719
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433731,
+													"parameters": {
+														"object": "lightBulletAttackLamp"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433732,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433722,
+															"parameters": {
+																"first-value": "lightBulletAttackLamp.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & lightBulletAttackLamp.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & lightBulletAttackLamp.UID & \":\") + len(\"|\" & lightBulletAttackLamp.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "lightBulletAttackLamp",
+															"sid": 767297442433723,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "lightBulletAttackLamp.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433724
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433726,
+															"parameters": {
+																"first-value": "lightBulletAttackLamp.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & lightBulletAttackLamp.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & lightBulletAttackLamp.UID & \":\") + len(\"|\" & lightBulletAttackLamp.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "lightBulletAttackLamp",
+															"sid": 767297442433727,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "lightBulletAttackLamp.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433728
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433729,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & lightBulletAttackLamp.UID & \":\" & lightBulletAttackLamp.Bullet.Speed & \":\" & -1 & \":\" & lightBulletAttackLamp.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433730
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433742,
+													"parameters": {
+														"object": "snailBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433743,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433733,
+															"parameters": {
+																"first-value": "snailBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & snailBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & snailBullet.UID & \":\") + len(\"|\" & snailBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "snailBullet",
+															"sid": 767297442433734,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "snailBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433735
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433737,
+															"parameters": {
+																"first-value": "snailBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & snailBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & snailBullet.UID & \":\") + len(\"|\" & snailBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "snailBullet",
+															"sid": 767297442433738,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "snailBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433739
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433740,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & snailBullet.UID & \":\" & snailBullet.Bullet.Speed & \":\" & -1 & \":\" & snailBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433741
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433753,
+													"parameters": {
+														"object": "bigEyeBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433754,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433744,
+															"parameters": {
+																"first-value": "bigEyeBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & bigEyeBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & bigEyeBullet.UID & \":\") + len(\"|\" & bigEyeBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "bigEyeBullet",
+															"sid": 767297442433745,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "bigEyeBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433746
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433748,
+															"parameters": {
+																"first-value": "bigEyeBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & bigEyeBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & bigEyeBullet.UID & \":\") + len(\"|\" & bigEyeBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "bigEyeBullet",
+															"sid": 767297442433749,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "bigEyeBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433750
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433751,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & bigEyeBullet.UID & \":\" & bigEyeBullet.Bullet.Speed & \":\" & -1 & \":\" & bigEyeBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433752
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433764,
+													"parameters": {
+														"object": "handBossKnife"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433765,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433755,
+															"parameters": {
+																"first-value": "handBossKnife.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & handBossKnife.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & handBossKnife.UID & \":\") + len(\"|\" & handBossKnife.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "handBossKnife",
+															"sid": 767297442433756,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "handBossKnife.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433757
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433759,
+															"parameters": {
+																"first-value": "handBossKnife.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & handBossKnife.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & handBossKnife.UID & \":\") + len(\"|\" & handBossKnife.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "handBossKnife",
+															"sid": 767297442433760,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "handBossKnife.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433761
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433762,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & handBossKnife.UID & \":\" & handBossKnife.Bullet.Speed & \":\" & -1 & \":\" & handBossKnife.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433763
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433775,
+													"parameters": {
+														"object": "treeBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433776,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433766,
+															"parameters": {
+																"first-value": "treeBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & treeBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & treeBullet.UID & \":\") + len(\"|\" & treeBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "treeBullet",
+															"sid": 767297442433767,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "treeBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433768
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433770,
+															"parameters": {
+																"first-value": "treeBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & treeBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & treeBullet.UID & \":\") + len(\"|\" & treeBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "treeBullet",
+															"sid": 767297442433771,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "treeBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433772
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433773,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & treeBullet.UID & \":\" & treeBullet.Bullet.Speed & \":\" & -1 & \":\" & treeBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433774
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433786,
+													"parameters": {
+														"object": "airCloud"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433787,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433777,
+															"parameters": {
+																"first-value": "airCloud.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & airCloud.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & airCloud.UID & \":\") + len(\"|\" & airCloud.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "airCloud",
+															"sid": 767297442433778,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "airCloud.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433779
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433781,
+															"parameters": {
+																"first-value": "airCloud.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & airCloud.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & airCloud.UID & \":\") + len(\"|\" & airCloud.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "airCloud",
+															"sid": 767297442433782,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "airCloud.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433783
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433784,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & airCloud.UID & \":\" & airCloud.Bullet.Speed & \":\" & -1 & \":\" & airCloud.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433785
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433797,
+													"parameters": {
+														"object": "maskBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433798,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433788,
+															"parameters": {
+																"first-value": "maskBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & maskBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & maskBullet.UID & \":\") + len(\"|\" & maskBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "maskBullet",
+															"sid": 767297442433789,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "maskBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433790
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433792,
+															"parameters": {
+																"first-value": "maskBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & maskBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & maskBullet.UID & \":\") + len(\"|\" & maskBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "maskBullet",
+															"sid": 767297442433793,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "maskBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433794
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433795,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & maskBullet.UID & \":\" & maskBullet.Bullet.Speed & \":\" & -1 & \":\" & maskBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433796
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433808,
+													"parameters": {
+														"object": "tearBulletEnemy"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433809,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433799,
+															"parameters": {
+																"first-value": "tearBulletEnemy.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & tearBulletEnemy.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & tearBulletEnemy.UID & \":\") + len(\"|\" & tearBulletEnemy.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "tearBulletEnemy",
+															"sid": 767297442433800,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "tearBulletEnemy.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433801
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433803,
+															"parameters": {
+																"first-value": "tearBulletEnemy.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & tearBulletEnemy.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & tearBulletEnemy.UID & \":\") + len(\"|\" & tearBulletEnemy.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "tearBulletEnemy",
+															"sid": 767297442433804,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "tearBulletEnemy.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433805
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433806,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & tearBulletEnemy.UID & \":\" & tearBulletEnemy.Bullet.Speed & \":\" & -1 & \":\" & tearBulletEnemy.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433807
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433819,
+													"parameters": {
+														"object": "mediumEyeBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433820,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433810,
+															"parameters": {
+																"first-value": "mediumEyeBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & mediumEyeBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & mediumEyeBullet.UID & \":\") + len(\"|\" & mediumEyeBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "mediumEyeBullet",
+															"sid": 767297442433811,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "mediumEyeBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433812
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433814,
+															"parameters": {
+																"first-value": "mediumEyeBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & mediumEyeBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & mediumEyeBullet.UID & \":\") + len(\"|\" & mediumEyeBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "mediumEyeBullet",
+															"sid": 767297442433815,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "mediumEyeBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433816
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433817,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & mediumEyeBullet.UID & \":\" & mediumEyeBullet.Bullet.Speed & \":\" & -1 & \":\" & mediumEyeBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433818
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433833,
+													"parameters": {
+														"object": "angelBossBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433834,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433821,
+															"parameters": {
+																"first-value": "angelBossBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & angelBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & angelBossBullet.UID & \":\") + len(\"|\" & angelBossBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "angelBossBullet",
+															"sid": 767297442433822,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "angelBossBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433823
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433824,
+															"parameters": {
+																"first-value": "angelBossBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & angelBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & angelBossBullet.UID & \":\") + len(\"|\" & angelBossBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "angelBossBullet",
+															"sid": 767297442433825,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "angelBossBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433826
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433828,
+															"parameters": {
+																"first-value": "angelBossBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & angelBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & angelBossBullet.UID & \":\") + len(\"|\" & angelBossBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "angelBossBullet",
+															"sid": 767297442433829,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "angelBossBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433830
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433831,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & angelBossBullet.UID & \":\" & angelBossBullet.Bullet.Speed & \":\" & angelBossBullet.Orbit.Speed & \":\" & angelBossBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433832
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433847,
+													"parameters": {
+														"object": "weirdPlantBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433848,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433835,
+															"parameters": {
+																"first-value": "weirdPlantBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & weirdPlantBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & weirdPlantBullet.UID & \":\") + len(\"|\" & weirdPlantBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "weirdPlantBullet",
+															"sid": 767297442433836,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "weirdPlantBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433837
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433838,
+															"parameters": {
+																"first-value": "weirdPlantBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & weirdPlantBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & weirdPlantBullet.UID & \":\") + len(\"|\" & weirdPlantBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "weirdPlantBullet",
+															"sid": 767297442433839,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "weirdPlantBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433840
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433842,
+															"parameters": {
+																"first-value": "weirdPlantBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & weirdPlantBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & weirdPlantBullet.UID & \":\") + len(\"|\" & weirdPlantBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "weirdPlantBullet",
+															"sid": 767297442433843,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "weirdPlantBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433844
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433845,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & weirdPlantBullet.UID & \":\" & weirdPlantBullet.Bullet.Speed & \":\" & weirdPlantBullet.Orbit.Speed & \":\" & weirdPlantBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433846
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433861,
+													"parameters": {
+														"object": "leaveBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433862,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433849,
+															"parameters": {
+																"first-value": "leaveBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & leaveBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & leaveBullet.UID & \":\") + len(\"|\" & leaveBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "leaveBullet",
+															"sid": 767297442433850,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "leaveBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433851
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433852,
+															"parameters": {
+																"first-value": "leaveBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & leaveBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & leaveBullet.UID & \":\") + len(\"|\" & leaveBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "leaveBullet",
+															"sid": 767297442433853,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "leaveBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433854
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433856,
+															"parameters": {
+																"first-value": "leaveBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & leaveBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & leaveBullet.UID & \":\") + len(\"|\" & leaveBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "leaveBullet",
+															"sid": 767297442433857,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "leaveBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433858
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433859,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & leaveBullet.UID & \":\" & leaveBullet.Bullet.Speed & \":\" & leaveBullet.Orbit.Speed & \":\" & leaveBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433860
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433875,
+													"parameters": {
+														"object": "maskBossBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433876,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433863,
+															"parameters": {
+																"first-value": "maskBossBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & maskBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & maskBossBullet.UID & \":\") + len(\"|\" & maskBossBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "maskBossBullet",
+															"sid": 767297442433864,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "maskBossBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433865
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433866,
+															"parameters": {
+																"first-value": "maskBossBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & maskBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & maskBossBullet.UID & \":\") + len(\"|\" & maskBossBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "maskBossBullet",
+															"sid": 767297442433867,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "maskBossBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433868
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433870,
+															"parameters": {
+																"first-value": "maskBossBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & maskBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & maskBossBullet.UID & \":\") + len(\"|\" & maskBossBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "maskBossBullet",
+															"sid": 767297442433871,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "maskBossBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433872
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433873,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & maskBossBullet.UID & \":\" & maskBossBullet.Bullet.Speed & \":\" & maskBossBullet.Orbit.Speed & \":\" & maskBossBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433874
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433889,
+													"parameters": {
+														"object": "starBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433890,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433877,
+															"parameters": {
+																"first-value": "starBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & starBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & starBullet.UID & \":\") + len(\"|\" & starBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "starBullet",
+															"sid": 767297442433878,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "starBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433879
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433880,
+															"parameters": {
+																"first-value": "starBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & starBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & starBullet.UID & \":\") + len(\"|\" & starBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "starBullet",
+															"sid": 767297442433881,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "starBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433882
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433884,
+															"parameters": {
+																"first-value": "starBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & starBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & starBullet.UID & \":\") + len(\"|\" & starBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "starBullet",
+															"sid": 767297442433885,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "starBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433886
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433887,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & starBullet.UID & \":\" & starBullet.Bullet.Speed & \":\" & starBullet.Orbit.Speed & \":\" & starBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433888
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433903,
+													"parameters": {
+														"object": "air"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433904,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433891,
+															"parameters": {
+																"first-value": "air.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & air.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & air.UID & \":\") + len(\"|\" & air.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "air",
+															"sid": 767297442433892,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "air.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433893
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433894,
+															"parameters": {
+																"first-value": "air.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & air.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & air.UID & \":\") + len(\"|\" & air.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "air",
+															"sid": 767297442433895,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "air.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433896
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433898,
+															"parameters": {
+																"first-value": "air.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & air.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & air.UID & \":\") + len(\"|\" & air.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "air",
+															"sid": 767297442433899,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "air.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433900
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433901,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & air.UID & \":\" & air.Bullet.Speed & \":\" & air.Orbit.Speed & \":\" & air.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433902
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433917,
+													"parameters": {
+														"object": "earBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433918,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433905,
+															"parameters": {
+																"first-value": "earBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & earBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & earBullet.UID & \":\") + len(\"|\" & earBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "earBullet",
+															"sid": 767297442433906,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "earBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433907
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433908,
+															"parameters": {
+																"first-value": "earBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & earBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & earBullet.UID & \":\") + len(\"|\" & earBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "earBullet",
+															"sid": 767297442433909,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "earBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433910
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433912,
+															"parameters": {
+																"first-value": "earBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & earBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & earBullet.UID & \":\") + len(\"|\" & earBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "earBullet",
+															"sid": 767297442433913,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "earBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433914
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433915,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & earBullet.UID & \":\" & earBullet.Bullet.Speed & \":\" & earBullet.Orbit.Speed & \":\" & earBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433916
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433931,
+													"parameters": {
+														"object": "plantBossBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433932,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433919,
+															"parameters": {
+																"first-value": "plantBossBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & plantBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & plantBossBullet.UID & \":\") + len(\"|\" & plantBossBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "plantBossBullet",
+															"sid": 767297442433920,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "plantBossBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433921
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433922,
+															"parameters": {
+																"first-value": "plantBossBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & plantBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & plantBossBullet.UID & \":\") + len(\"|\" & plantBossBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "plantBossBullet",
+															"sid": 767297442433923,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "plantBossBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433924
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433926,
+															"parameters": {
+																"first-value": "plantBossBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & plantBossBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & plantBossBullet.UID & \":\") + len(\"|\" & plantBossBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "plantBossBullet",
+															"sid": 767297442433927,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "plantBossBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433928
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433929,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & plantBossBullet.UID & \":\" & plantBossBullet.Bullet.Speed & \":\" & plantBossBullet.Orbit.Speed & \":\" & plantBossBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433930
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433945,
+													"parameters": {
+														"object": "sheepHeadBullet"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433946,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433933,
+															"parameters": {
+																"first-value": "sheepHeadBullet.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & sheepHeadBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & sheepHeadBullet.UID & \":\") + len(\"|\" & sheepHeadBullet.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "sheepHeadBullet",
+															"sid": 767297442433934,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "sheepHeadBullet.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433935
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433936,
+															"parameters": {
+																"first-value": "sheepHeadBullet.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & sheepHeadBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & sheepHeadBullet.UID & \":\") + len(\"|\" & sheepHeadBullet.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "sheepHeadBullet",
+															"sid": 767297442433937,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "sheepHeadBullet.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433938
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433940,
+															"parameters": {
+																"first-value": "sheepHeadBullet.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & sheepHeadBullet.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & sheepHeadBullet.UID & \":\") + len(\"|\" & sheepHeadBullet.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "sheepHeadBullet",
+															"sid": 767297442433941,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "sheepHeadBullet.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433942
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433943,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & sheepHeadBullet.UID & \":\" & sheepHeadBullet.Bullet.Speed & \":\" & sheepHeadBullet.Orbit.Speed & \":\" & sheepHeadBullet.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433944
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433959,
+													"parameters": {
+														"object": "sawSurgeon"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433960,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433947,
+															"parameters": {
+																"first-value": "sawSurgeon.Bullet.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & sawSurgeon.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & sawSurgeon.UID & \":\") + len(\"|\" & sawSurgeon.UID & \":\"), 64), 0, \"|\"), 0, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "sawSurgeon",
+															"sid": 767297442433948,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "sawSurgeon.Bullet.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433949
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433950,
+															"parameters": {
+																"first-value": "sawSurgeon.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & sawSurgeon.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & sawSurgeon.UID & \":\") + len(\"|\" & sawSurgeon.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "sawSurgeon",
+															"sid": 767297442433951,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "sawSurgeon.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433952
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433954,
+															"parameters": {
+																"first-value": "sawSurgeon.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & sawSurgeon.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & sawSurgeon.UID & \":\") + len(\"|\" & sawSurgeon.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "sawSurgeon",
+															"sid": 767297442433955,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "sawSurgeon.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433956
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433957,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & sawSurgeon.UID & \":\" & sawSurgeon.Bullet.Speed & \":\" & sawSurgeon.Orbit.Speed & \":\" & sawSurgeon.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433958
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433970,
+													"parameters": {
+														"object": "plantBossWave"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433971,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433961,
+															"parameters": {
+																"first-value": "plantBossWave.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & plantBossWave.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & plantBossWave.UID & \":\") + len(\"|\" & plantBossWave.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "plantBossWave",
+															"sid": 767297442433962,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "plantBossWave.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433963
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433965,
+															"parameters": {
+																"first-value": "plantBossWave.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & plantBossWave.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & plantBossWave.UID & \":\") + len(\"|\" & plantBossWave.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "plantBossWave",
+															"sid": 767297442433966,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "plantBossWave.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433967
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433968,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & plantBossWave.UID & \":\" & -1 & \":\" & plantBossWave.Orbit.Speed & \":\" & plantBossWave.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433969
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 767297442433981,
+													"parameters": {
+														"object": "cloudWhisperer"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 767297442433982,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433972,
+															"parameters": {
+																"first-value": "cloudWhisperer.Orbit.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & cloudWhisperer.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & cloudWhisperer.UID & \":\") + len(\"|\" & cloudWhisperer.UID & \":\"), 64), 0, \"|\"), 1, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "cloudWhisperer",
+															"sid": 767297442433973,
+															"behaviorType": "Orbit",
+															"parameters": {
+																"speed": "cloudWhisperer.Orbit.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433974
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 767297442433976,
+															"parameters": {
+																"first-value": "cloudWhisperer.Bullet2.Speed",
+																"comparison": 4,
+																"second-value": "((find(enemyBulletSpeedSeen, \"|\" & cloudWhisperer.UID & \":\") < 0) ? -1 : float(tokenat(tokenat(mid(enemyBulletSpeedSeen, find(enemyBulletSpeedSeen, \"|\" & cloudWhisperer.UID & \":\") + len(\"|\" & cloudWhisperer.UID & \":\"), 64), 0, \"|\"), 2, \":\")))"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-speed",
+															"objectClass": "cloudWhisperer",
+															"sid": 767297442433977,
+															"behaviorType": "Bullet2",
+															"parameters": {
+																"speed": "cloudWhisperer.Bullet2.Speed * 0.7"
+															}
+														}
+													],
+													"sid": 767297442433978
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 767297442433979,
+															"parameters": {
+																"variable": "enemyBulletSpeedNext",
+																"value": "enemyBulletSpeedNext & \"|\" & cloudWhisperer.UID & \":\" & -1 & \":\" & cloudWhisperer.Orbit.Speed & \":\" & cloudWhisperer.Bullet2.Speed"
+															}
+														}
+													],
+													"sid": 767297442433980
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 767297442433709,
+													"parameters": {
+														"variable": "enemyBulletSpeedSeen",
+														"value": "enemyBulletSpeedNext"
+													}
+												}
+											],
+											"sid": 767297442433710
+										}
+									]
+								}
+							],
 							"sid": 767297442433648
 						},
 						{
