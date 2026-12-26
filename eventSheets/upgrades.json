@@ -4668,6 +4668,16 @@
 									"sid": 645889495318603
 								},
 								{
+									"eventType": "variable",
+									"name": "crossfireJitter",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "one random spread offset shared by a side bullet angle and its motion",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 645889495319300
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
@@ -4838,11 +4848,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319302,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "revolverBullet",
 																			"sid": 136822780379740,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4851,7 +4870,7 @@
 																			"sid": 645889495318633,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4867,11 +4886,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319303,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "revolverBullet",
 																			"sid": 565991130300492,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4880,7 +4908,7 @@
 																			"sid": 645889495318636,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -4912,11 +4940,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319304,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "laserPistolBullet",
 																			"sid": 834911550628116,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4925,7 +4962,7 @@
 																			"sid": 645889495318641,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4941,11 +4978,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319305,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "laserPistolBullet",
 																			"sid": 975184049234328,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4954,7 +5000,7 @@
 																			"sid": 645889495318644,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -4986,11 +5032,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319306,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "laserGunBullet",
 																			"sid": 832198666337585,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -4999,7 +5054,7 @@
 																			"sid": 645889495318649,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5015,11 +5070,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319307,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "laserGunBullet",
 																			"sid": 190958481433958,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5028,7 +5092,7 @@
 																			"sid": 645889495318652,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5060,11 +5124,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319308,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "pneumaticBullet",
 																			"sid": 427246532723392,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5073,7 +5146,7 @@
 																			"sid": 645889495318657,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5089,11 +5162,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319309,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "pneumaticBullet",
 																			"sid": 642502768104413,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5102,7 +5184,7 @@
 																			"sid": 645889495318660,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5134,11 +5216,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319310,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "uziBullet",
 																			"sid": 519995437337891,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5147,7 +5238,7 @@
 																			"sid": 645889495318665,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5163,11 +5254,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319311,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "uziBullet",
 																			"sid": 787160953681532,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5176,7 +5276,7 @@
 																			"sid": 645889495318668,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5208,11 +5308,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319312,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "riffleBullet",
 																			"sid": 408885856959899,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5221,7 +5330,7 @@
 																			"sid": 645889495318673,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5237,11 +5346,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319313,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "riffleBullet",
 																			"sid": 316805615085251,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5250,7 +5368,7 @@
 																			"sid": 645889495318676,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5282,11 +5400,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319314,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "riffleHardBullet",
 																			"sid": 893711583322762,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5295,7 +5422,7 @@
 																			"sid": 645889495318681,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5311,11 +5438,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319315,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "riffleHardBullet",
 																			"sid": 871719337825655,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5324,7 +5460,7 @@
 																			"sid": 645889495318684,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5356,11 +5492,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319316,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "riffleSniperBullet",
 																			"sid": 715454618671688,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5369,7 +5514,7 @@
 																			"sid": 645889495318689,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5385,11 +5530,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319317,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "riffleSniperBullet",
 																			"sid": 326922004944844,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5398,7 +5552,7 @@
 																			"sid": 645889495318692,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5430,11 +5584,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319318,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "granateBullet",
 																			"sid": 869208720854296,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5443,7 +5606,7 @@
 																			"sid": 645889495318697,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5459,11 +5622,20 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319319,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "granateBullet",
 																			"sid": 591319984283349,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle - 45 + crossfireJitter"
 																			}
 																		},
 																		{
@@ -5472,7 +5644,7 @@
 																			"sid": 645889495318700,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5494,7 +5666,7 @@
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "guns",
-																			"sid": 645889495318703,
+																			"sid": 645889495319001,
 																			"parameters": {
 																				"object": "shotGunBullet",
 																				"layer": "\"bullets\"",
@@ -5504,26 +5676,35 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319320,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "shotGunBullet",
-																			"sid": 432965319064739,
+																			"sid": 645889495319002,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "shotGunBullet",
-																			"sid": 645889495318705,
+																			"sid": 645889495319003,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "guns",
-																			"sid": 645889495318706,
+																			"sid": 645889495319004,
 																			"parameters": {
 																				"object": "shotGunBullet",
 																				"layer": "\"bullets\"",
@@ -5533,20 +5714,713 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319321,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "shotGunBullet",
-																			"sid": 246767463101565,
+																			"sid": 645889495319005,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "shotGunBullet",
-																			"sid": 645889495318708,
+																			"sid": 645889495319006,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319007,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319322,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319008,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319009,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319010,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319323,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319011,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319012,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319013,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319324,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319014,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319015,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319016,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319325,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319017,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319018,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319019,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319326,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319020,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319021,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319022,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319327,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319023,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319024,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319025,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319328,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319026,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319027,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319028,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319329,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319029,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319030,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319031,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319330,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319032,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319033,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319034,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319331,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319035,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319036,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319037,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319332,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319038,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319039,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319040,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319333,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319041,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319042,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319043,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319334,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319044,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319045,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319046,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319335,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319047,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319048,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319049,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319336,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319050,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319051,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319052,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319337,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319053,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319054,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319055,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319338,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319056,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319057,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319058,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319339,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319059,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495319060,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5568,7 +6442,7 @@
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "guns",
-																			"sid": 645889495318711,
+																			"sid": 645889495319061,
 																			"parameters": {
 																				"object": "powerShotGunBullet",
 																				"layer": "\"bullets\"",
@@ -5578,26 +6452,35 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319340,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "powerShotGunBullet",
-																			"sid": 191219828648990,
+																			"sid": 645889495319062,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "powerShotGunBullet",
-																			"sid": 645889495318713,
+																			"sid": 645889495319063,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "guns",
-																			"sid": 645889495318714,
+																			"sid": 645889495319064,
 																			"parameters": {
 																				"object": "powerShotGunBullet",
 																				"layer": "\"bullets\"",
@@ -5607,20 +6490,1625 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319341,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "powerShotGunBullet",
-																			"sid": 947991818307933,
+																			"sid": 645889495319065,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "powerShotGunBullet",
-																			"sid": 645889495318716,
+																			"sid": 645889495319066,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319067,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319342,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319068,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319069,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319070,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319343,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319071,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319072,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319073,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319344,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319074,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319075,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319076,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319345,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319077,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319078,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319079,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319346,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319080,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319081,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319082,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319347,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319083,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319084,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319085,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319348,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319086,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319087,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319088,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319349,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319089,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319090,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319091,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319350,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319092,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319093,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319094,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319351,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319095,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319096,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319097,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319352,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319098,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319099,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319100,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319353,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319101,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319102,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319103,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319354,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319104,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319105,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319106,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319355,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319107,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319108,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319109,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319356,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319110,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319111,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319112,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319357,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319113,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319114,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319115,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319358,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319116,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319117,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319118,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319359,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319119,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319120,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319121,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319360,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319122,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319123,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319124,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319361,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319125,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319126,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319127,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319362,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319128,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319129,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319130,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319363,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319131,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319132,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319133,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319364,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319134,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319135,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319136,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319365,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319137,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319138,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319139,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319366,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319140,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319141,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319142,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319367,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319143,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319144,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319145,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319368,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319146,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319147,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319148,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319369,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319149,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319150,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319151,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319370,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319152,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319153,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319154,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319371,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319155,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319156,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319157,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319372,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319158,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319159,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319160,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319373,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319161,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319162,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319163,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319374,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319164,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319165,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319166,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319375,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319167,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319168,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319169,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319376,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319170,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319171,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319172,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319377,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319173,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319174,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319175,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319378,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319176,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319177,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319178,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319379,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319179,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319180,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319181,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319380,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319182,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319183,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319184,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319381,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319185,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319186,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319187,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319382,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319188,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319189,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319190,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319383,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319191,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495319192,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -5642,7 +8130,7 @@
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "guns",
-																			"sid": 645889495318719,
+																			"sid": 645889495319193,
 																			"parameters": {
 																				"object": "autoShotGunBullet",
 																				"layer": "\"bullets\"",
@@ -5652,26 +8140,35 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319384,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "autoShotGunBullet",
-																			"sid": 696494512632005,
+																			"sid": 645889495319194,
 																			"parameters": {
-																				"angle": "guns.Angle + 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "autoShotGunBullet",
-																			"sid": 645889495318721,
+																			"sid": 645889495319195,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle + 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "spawn-another-object",
 																			"objectClass": "guns",
-																			"sid": 645889495318722,
+																			"sid": 645889495319196,
 																			"parameters": {
 																				"object": "autoShotGunBullet",
 																				"layer": "\"bullets\"",
@@ -5681,20 +8178,865 @@
 																			}
 																		},
 																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319385,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
 																			"id": "set-angle",
 																			"objectClass": "autoShotGunBullet",
-																			"sid": 135095441365984,
+																			"sid": 645889495319197,
 																			"parameters": {
-																				"angle": "guns.Angle - 45"
+																				"angle": "guns.Angle + 45 + crossfireJitter"
 																			}
 																		},
 																		{
 																			"id": "set-angle-of-motion",
 																			"objectClass": "autoShotGunBullet",
-																			"sid": 645889495318724,
+																			"sid": 645889495319198,
 																			"behaviorType": "Bullet",
 																			"parameters": {
-																				"angle": "guns.Angle - 90"
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319199,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319386,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319200,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319201,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319202,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319387,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319203,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319204,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319205,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319388,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319206,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319207,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319208,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319389,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319209,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319210,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319211,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319390,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319212,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319213,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319214,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319391,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319215,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319216,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319217,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319392,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319218,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319219,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319220,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319393,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319221,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319222,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319223,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319394,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319224,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319225,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319226,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319395,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319227,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319228,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319229,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319396,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319230,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319231,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319232,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319397,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319233,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319234,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319235,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319398,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319236,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319237,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319238,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319399,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319239,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319240,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319241,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319400,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319242,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319243,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319244,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319401,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319245,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319246,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319247,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319402,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319248,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319249,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319250,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319403,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319251,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319252,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319253,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319404,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319254,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319255,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319256,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319405,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319257,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319258,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319259,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319406,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319260,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319261,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495319262,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 645889495319407,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319263,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495319264,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
 																			}
 																		}
 																	],
@@ -6078,7 +9420,7 @@
 							"children": [
 								{
 									"eventType": "variable",
-									"name": "xpNotHurtFighting",
+									"name": "xpNotHurtOn",
 									"type": "boolean",
 									"initialValue": "false",
 									"comment": "",
@@ -6088,7 +9430,7 @@
 								},
 								{
 									"eventType": "variable",
-									"name": "xpNotHurtDamaged",
+									"name": "xpNotHurtHurt",
 									"type": "boolean",
 									"initialValue": "false",
 									"comment": "",
@@ -6098,7 +9440,7 @@
 								},
 								{
 									"eventType": "variable",
-									"name": "xpNotHurtLastHp",
+									"name": "xpNotHurtHp",
 									"type": "number",
 									"initialValue": "-1",
 									"comment": "",
@@ -6108,13 +9450,23 @@
 								},
 								{
 									"eventType": "variable",
-									"name": "xpNotHurtKills",
+									"name": "xpNotHurtWaves",
 									"type": "number",
-									"initialValue": "0",
+									"initialValue": "-1",
 									"comment": "",
 									"isStatic": true,
 									"isConstant": false,
-									"sid": 658234031670504
+									"sid": 658234031670543
+								},
+								{
+									"eventType": "variable",
+									"name": "xpNotHurtDead",
+									"type": "string",
+									"initialValue": "",
+									"comment": "x,y; of each enemy that died in this wave",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 658234031670564
 								},
 								{
 									"eventType": "block",
@@ -6131,7 +9483,7 @@
 											"objectClass": "System",
 											"sid": 658234031670506,
 											"parameters": {
-												"variable": "xpNotHurtFighting",
+												"variable": "xpNotHurtOn",
 												"value": "false"
 											}
 										},
@@ -6140,30 +9492,178 @@
 											"objectClass": "System",
 											"sid": 658234031670507,
 											"parameters": {
-												"variable": "xpNotHurtDamaged",
+												"variable": "xpNotHurtHurt",
 												"value": "false"
 											}
 										},
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 658234031670508,
+											"sid": 658234031670565,
 											"parameters": {
-												"variable": "xpNotHurtKills",
-												"value": "0"
+												"variable": "xpNotHurtDead",
+												"value": "\"\""
+											}
+										}
+									],
+									"sid": 658234031670510
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 658234031670515
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670516,
+											"parameters": {
+												"variable": "playerIsInFight"
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670518,
+											"parameters": {
+												"variable": "xpNotHurtOn"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "combatEnemyArena",
+											"sid": 658234031670519,
+											"parameters": {
+												"instance-variable": "isFight"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "wave started"
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670520,
+											"parameters": {
+												"variable": "xpNotHurtOn",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670521,
+											"parameters": {
+												"variable": "xpNotHurtHurt",
+												"value": "false"
 											}
 										},
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 658234031670509,
+											"sid": 658234031670522,
 											"parameters": {
-												"variable": "xpNotHurtLastHp",
+												"variable": "xpNotHurtHp",
+												"value": "hp"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 658234031670545,
+											"parameters": {
+												"variable": "xpNotHurtWaves",
+												"value": "combatEnemyArena.wavesRemained"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 658234031670568,
+											"parameters": {
+												"variable": "xpNotHurtDead",
+												"value": "\"\""
+											}
+										}
+									],
+									"sid": 658234031670523
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 658234031670524
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670525,
+											"parameters": {
+												"variable": "xpNotHurtOn"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670526,
+											"parameters": {
+												"variable": "hp",
+												"comparison": 2,
+												"value": "xpNotHurtHp"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670527,
+											"parameters": {
+												"variable": "xpNotHurtHurt",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 658234031670528
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 658234031670529
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670530,
+											"parameters": {
+												"variable": "xpNotHurtOn"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 658234031670531,
+											"parameters": {
+												"variable": "xpNotHurtHp",
 												"value": "hp"
 											}
 										}
 									],
-									"sid": 658234031670510
+									"sid": 658234031670532
 								},
 								{
 									"eventType": "block",
@@ -6181,18 +9681,18 @@
 											"objectClass": "System",
 											"sid": 658234031670512,
 											"parameters": {
-												"variable": "xpNotHurtFighting"
+												"variable": "xpNotHurtOn"
 											}
 										}
 									],
 									"actions": [
 										{
-											"id": "add-to-eventvar",
+											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 658234031670513,
+											"sid": 658234031670567,
 											"parameters": {
-												"variable": "xpNotHurtKills",
-												"value": "1"
+												"variable": "xpNotHurtDead",
+												"value": "xpNotHurtDead & enemies.X & \",\" & enemies.Y & \";\""
 											}
 										}
 									],
@@ -6204,19 +9704,42 @@
 										{
 											"id": "every-tick",
 											"objectClass": "System",
-											"sid": 658234031670515
+											"sid": 658234031670546
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670547,
+											"parameters": {
+												"variable": "xpNotHurtOn"
+											}
 										},
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "combatEnemyArena",
-											"sid": 658234031670516,
+											"sid": 658234031670548,
 											"parameters": {
 												"instance-variable": "isFight"
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "combatEnemyArena",
+											"sid": 658234031670549,
+											"parameters": {
+												"instance-variable": "wavesRemained",
+												"comparison": 2,
+												"value": "xpNotHurtWaves"
+											}
 										}
 									],
-									"actions": [],
-									"sid": 658234031670517,
+									"actions": [
+										{
+											"type": "comment",
+											"text": "wave killed, next wave starts"
+										}
+									],
+									"sid": 658234031670550,
 									"children": [
 										{
 											"eventType": "block",
@@ -6224,9 +9747,9 @@
 												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
-													"sid": 658234031670518,
+													"sid": 658234031670551,
 													"parameters": {
-														"variable": "xpNotHurtFighting"
+														"variable": "xpNotHurtHurt"
 													},
 													"isInverted": true
 												}
@@ -6234,100 +9757,115 @@
 											"actions": [
 												{
 													"type": "comment",
-													"text": "room fight started: track damage and kills from here"
-												},
+													"text": "no damage this wave: 2 coins at each corpse"
+												}
+											],
+											"sid": 658234031670552,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 658234031670553,
+															"parameters": {
+																"count": "tokencount(xpNotHurtDead, \";\") - 1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 658234031670554,
+															"parameters": {
+																"object-to-create": "gameCurrency",
+																"layer": "\"obj1\"",
+																"x": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 0, \",\"))",
+																"y": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 1, \",\"))",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "gameCurrency",
+															"sid": 658234031670555,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "random(360)"
+															}
+														},
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 658234031670569,
+															"parameters": {
+																"object-to-create": "gameCurrency",
+																"layer": "\"obj1\"",
+																"x": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 0, \",\"))",
+																"y": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 1, \",\"))",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "gameCurrency",
+															"sid": 658234031670570,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "random(360)"
+															}
+														}
+													],
+													"sid": 658234031670556
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
 												{
 													"id": "set-boolean-eventvar",
 													"objectClass": "System",
-													"sid": 658234031670519,
+													"sid": 658234031670557,
 													"parameters": {
-														"variable": "xpNotHurtFighting",
-														"value": "true"
-													}
-												},
-												{
-													"id": "set-boolean-eventvar",
-													"objectClass": "System",
-													"sid": 658234031670520,
-													"parameters": {
-														"variable": "xpNotHurtDamaged",
+														"variable": "xpNotHurtHurt",
 														"value": "false"
 													}
 												},
 												{
 													"id": "set-eventvar-value",
 													"objectClass": "System",
-													"sid": 658234031670521,
+													"sid": 658234031670558,
 													"parameters": {
-														"variable": "xpNotHurtKills",
-														"value": "0"
+														"variable": "xpNotHurtHp",
+														"value": "hp"
 													}
 												},
 												{
 													"id": "set-eventvar-value",
 													"objectClass": "System",
-													"sid": 658234031670522,
+													"sid": 658234031670559,
 													"parameters": {
-														"variable": "xpNotHurtLastHp",
-														"value": "hp"
+														"variable": "xpNotHurtWaves",
+														"value": "combatEnemyArena.wavesRemained"
 													}
-												}
-											],
-											"sid": 658234031670523
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "else",
-													"objectClass": "System",
-													"sid": 658234031670524
 												},
-												{
-													"id": "compare-eventvar",
-													"objectClass": "System",
-													"sid": 658234031670525,
-													"parameters": {
-														"variable": "hp",
-														"comparison": 2,
-														"value": "xpNotHurtLastHp"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-boolean-eventvar",
-													"objectClass": "System",
-													"sid": 658234031670526,
-													"parameters": {
-														"variable": "xpNotHurtDamaged",
-														"value": "true"
-													}
-												}
-											],
-											"sid": 658234031670527
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "every-tick",
-													"objectClass": "System",
-													"sid": 658234031670528
-												}
-											],
-											"actions": [
 												{
 													"id": "set-eventvar-value",
 													"objectClass": "System",
-													"sid": 658234031670529,
+													"sid": 658234031670571,
 													"parameters": {
-														"variable": "xpNotHurtLastHp",
-														"value": "hp"
+														"variable": "xpNotHurtDead",
+														"value": "\"\""
 													}
 												}
 											],
-											"sid": 658234031670530
+											"sid": 658234031670560
 										}
 									]
 								},
@@ -6337,38 +9875,42 @@
 										{
 											"id": "every-tick",
 											"objectClass": "System",
-											"sid": 658234031670531
+											"sid": 658234031670533
 										},
 										{
 											"id": "compare-boolean-eventvar",
 											"objectClass": "System",
-											"sid": 658234031670532,
+											"sid": 658234031670534,
 											"parameters": {
-												"variable": "xpNotHurtFighting"
+												"variable": "xpNotHurtOn"
 											}
 										},
 										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "combatEnemyArena",
-											"sid": 658234031670533,
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670535,
 											"parameters": {
-												"instance-variable": "isFight"
+												"variable": "playerIsInFight"
 											},
 											"isInverted": true
 										}
 									],
 									"actions": [
 										{
+											"type": "comment",
+											"text": "last wave of the room killed"
+										},
+										{
 											"id": "set-boolean-eventvar",
 											"objectClass": "System",
-											"sid": 658234031670534,
+											"sid": 658234031670536,
 											"parameters": {
-												"variable": "xpNotHurtFighting",
+												"variable": "xpNotHurtOn",
 												"value": "false"
 											}
 										}
 									],
-									"sid": 658234031670535,
+									"sid": 658234031670537,
 									"children": [
 										{
 											"eventType": "block",
@@ -6376,30 +9918,20 @@
 												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
-													"sid": 658234031670536,
+													"sid": 658234031670538,
 													"parameters": {
-														"variable": "xpNotHurtDamaged"
+														"variable": "xpNotHurtHurt"
 													},
 													"isInverted": true
-												},
-												{
-													"id": "compare-eventvar",
-													"objectClass": "System",
-													"sid": 658234031670537,
-													"parameters": {
-														"variable": "xpNotHurtKills",
-														"comparison": 4,
-														"value": "0"
-													}
 												}
 											],
 											"actions": [
 												{
 													"type": "comment",
-													"text": "clean room clear: drop one extra gameCurrency for each enemy killed in that room"
+													"text": "no damage this wave: 2 coins at each corpse"
 												}
 											],
-											"sid": 658234031670538,
+											"sid": 658234031670539,
 											"children": [
 												{
 													"eventType": "block",
@@ -6409,7 +9941,7 @@
 															"objectClass": "System",
 															"sid": 331929066452257,
 															"parameters": {
-																"count": "xpNotHurtKills * 3"
+																"count": "tokencount(xpNotHurtDead, \";\") - 1"
 															}
 														}
 													],
@@ -6421,8 +9953,8 @@
 															"parameters": {
 																"object-to-create": "gameCurrency",
 																"layer": "\"obj1\"",
-																"x": "player1.X",
-																"y": "player1.Y",
+																"x": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 0, \",\"))",
+																"y": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 1, \",\"))",
 																"create-hierarchy": false,
 																"template-name": "\"\""
 															}
@@ -6431,6 +9963,28 @@
 															"id": "set-angle-of-motion",
 															"objectClass": "gameCurrency",
 															"sid": 658234031670541,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "random(360)"
+															}
+														},
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 658234031670573,
+															"parameters": {
+																"object-to-create": "gameCurrency",
+																"layer": "\"obj1\"",
+																"x": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 0, \",\"))",
+																"y": "float(tokenat(tokenat(xpNotHurtDead, loopindex, \";\"), 1, \",\"))",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "gameCurrency",
+															"sid": 658234031670574,
 															"behaviorType": "Bullet",
 															"parameters": {
 																"angle": "random(360)"

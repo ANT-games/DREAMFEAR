@@ -576,6 +576,58 @@
 						{
 							"id": "on-collision-with-another-object",
 							"objectClass": "bosses",
+							"sid": 979049608177692,
+							"parameters": {
+								"object": "shards"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "bosses",
+							"sid": 918359555881156,
+							"parameters": {
+								"instance-variable": "hp",
+								"value": "shards.damage"
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 357618169296937,
+							"parameters": {
+								"mode": "enable",
+								"effect": "\"hurt\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 708838277462914,
+							"parameters": {
+								"seconds": "0.05",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 127866420747018,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"hurt\""
+							}
+						}
+					],
+					"sid": 292758249830513
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "bosses",
 							"sid": 706305435377588,
 							"parameters": {
 								"object": "enemyBullets"
