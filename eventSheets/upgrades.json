@@ -351,6 +351,36 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 451812841084216,
+							"parameters": {
+								"where": "back",
+								"value": "\"crossfire\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 495333461221970,
+							"parameters": {
+								"where": "back",
+								"value": "\"xpNotHurt\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 452567388464010,
+							"parameters": {
+								"where": "back",
+								"value": "\"revenge\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 950684329537944,
 							"parameters": {
 								"where": "back",
@@ -4606,7 +4636,1101 @@
 							"title": "crossfire",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "crossfireShots",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "shots fired since the upgrade was picked",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 645889495318601
+								},
+								{
+									"eventType": "variable",
+									"name": "crossfireLastAmmo",
+									"type": "number",
+									"initialValue": "-1",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 645889495318602
+								},
+								{
+									"eventType": "variable",
+									"name": "crossfireLastGun",
+									"type": "number",
+									"initialValue": "-1",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 645889495318603
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 645889495318604
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "guns",
+											"sid": 645889495318605,
+											"parameters": {
+												"instance-variable": "isUsed"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 645889495318606,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 645889495318607,
+													"parameters": {
+														"first-value": "guns.UID",
+														"comparison": 1,
+														"second-value": "crossfireLastGun"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 645889495318608,
+													"parameters": {
+														"first-value": "crossfireLastAmmo",
+														"comparison": 2,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "remember the current gun and ammo, do not count this tick as a shot"
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 645889495318609,
+													"parameters": {
+														"variable": "crossfireLastGun",
+														"value": "guns.UID"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 645889495318610,
+													"parameters": {
+														"variable": "crossfireLastAmmo",
+														"value": "guns.bulletsInTheGun"
+													}
+												}
+											],
+											"sid": 645889495318611,
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 645889495318612
+												}
+											],
+											"actions": [],
+											"sid": 645889495318613,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "guns",
+															"sid": 645889495318614,
+															"parameters": {
+																"instance-variable": "bulletsInTheGun",
+																"comparison": 2,
+																"value": "crossfireLastAmmo"
+															}
+														}
+													],
+													"actions": [
+														{
+															"type": "comment",
+															"text": "ammo dropped, so this is a new shot"
+														},
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 645889495318615,
+															"parameters": {
+																"variable": "crossfireShots",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 645889495318616,
+															"parameters": {
+																"variable": "crossfireLastAmmo",
+																"value": "guns.bulletsInTheGun"
+															}
+														}
+													],
+													"sid": 645889495318617,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 947546610060722,
+																	"parameters": {
+																		"first-value": "crossfireShots % 3",
+																		"comparison": 0,
+																		"second-value": "0"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "every fifth shot, fire two side bullets of this gun type"
+																}
+															],
+															"sid": 645889495318619,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "revolver",
+																			"sid": 774837849423092,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318631,
+																			"parameters": {
+																				"object": "revolverBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "revolverBullet",
+																			"sid": 136822780379740,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "revolverBullet",
+																			"sid": 645889495318633,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318634,
+																			"parameters": {
+																				"object": "revolverBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "revolverBullet",
+																			"sid": 565991130300492,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "revolverBullet",
+																			"sid": 645889495318636,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318637
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "laserPistol",
+																			"sid": 728074325208670,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318639,
+																			"parameters": {
+																				"object": "laserPistolBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "laserPistolBullet",
+																			"sid": 834911550628116,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "laserPistolBullet",
+																			"sid": 645889495318641,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318642,
+																			"parameters": {
+																				"object": "laserPistolBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "laserPistolBullet",
+																			"sid": 975184049234328,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "laserPistolBullet",
+																			"sid": 645889495318644,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318645
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "laserGun",
+																			"sid": 168516805061239,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318647,
+																			"parameters": {
+																				"object": "laserGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "laserGunBullet",
+																			"sid": 832198666337585,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "laserGunBullet",
+																			"sid": 645889495318649,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318650,
+																			"parameters": {
+																				"object": "laserGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "laserGunBullet",
+																			"sid": 190958481433958,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "laserGunBullet",
+																			"sid": 645889495318652,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318653
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "pneumaticGun",
+																			"sid": 815048871413744,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318655,
+																			"parameters": {
+																				"object": "pneumaticBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "pneumaticBullet",
+																			"sid": 427246532723392,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "pneumaticBullet",
+																			"sid": 645889495318657,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318658,
+																			"parameters": {
+																				"object": "pneumaticBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "pneumaticBullet",
+																			"sid": 642502768104413,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "pneumaticBullet",
+																			"sid": 645889495318660,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318661
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "uzi",
+																			"sid": 829892400109837,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318663,
+																			"parameters": {
+																				"object": "uziBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "uziBullet",
+																			"sid": 519995437337891,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "uziBullet",
+																			"sid": 645889495318665,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318666,
+																			"parameters": {
+																				"object": "uziBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "uziBullet",
+																			"sid": 787160953681532,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "uziBullet",
+																			"sid": 645889495318668,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318669
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "riffle1",
+																			"sid": 522448752648144,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318671,
+																			"parameters": {
+																				"object": "riffleBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "riffleBullet",
+																			"sid": 408885856959899,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "riffleBullet",
+																			"sid": 645889495318673,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318674,
+																			"parameters": {
+																				"object": "riffleBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "riffleBullet",
+																			"sid": 316805615085251,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "riffleBullet",
+																			"sid": 645889495318676,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318677
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "riffle",
+																			"sid": 717790126575308,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318679,
+																			"parameters": {
+																				"object": "riffleHardBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "riffleHardBullet",
+																			"sid": 893711583322762,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "riffleHardBullet",
+																			"sid": 645889495318681,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318682,
+																			"parameters": {
+																				"object": "riffleHardBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "riffleHardBullet",
+																			"sid": 871719337825655,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "riffleHardBullet",
+																			"sid": 645889495318684,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318685
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "sniperRiffle",
+																			"sid": 196799870309960,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318687,
+																			"parameters": {
+																				"object": "riffleSniperBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "riffleSniperBullet",
+																			"sid": 715454618671688,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "riffleSniperBullet",
+																			"sid": 645889495318689,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318690,
+																			"parameters": {
+																				"object": "riffleSniperBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "riffleSniperBullet",
+																			"sid": 326922004944844,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "riffleSniperBullet",
+																			"sid": 645889495318692,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318693
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "granateThrower",
+																			"sid": 907773546838549,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318695,
+																			"parameters": {
+																				"object": "granateBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "granateBullet",
+																			"sid": 869208720854296,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "granateBullet",
+																			"sid": 645889495318697,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318698,
+																			"parameters": {
+																				"object": "granateBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "granateBullet",
+																			"sid": 591319984283349,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "granateBullet",
+																			"sid": 645889495318700,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318701
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "shotgun",
+																			"sid": 417794022561011,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318703,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 432965319064739,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495318705,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318706,
+																			"parameters": {
+																				"object": "shotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "shotGunBullet",
+																			"sid": 246767463101565,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "shotGunBullet",
+																			"sid": 645889495318708,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318709
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "powerShotgun",
+																			"sid": 827656437463935,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318711,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 191219828648990,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495318713,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318714,
+																			"parameters": {
+																				"object": "powerShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 947991818307933,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerShotGunBullet",
+																			"sid": 645889495318716,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318717
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "autoShotgun",
+																			"sid": 449963387732610,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318719,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 696494512632005,
+																			"parameters": {
+																				"angle": "guns.Angle + 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495318721,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 645889495318722,
+																			"parameters": {
+																				"object": "autoShotGunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 135095441365984,
+																			"parameters": {
+																				"angle": "guns.Angle - 45"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "autoShotGunBullet",
+																			"sid": 645889495318724,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90"
+																			}
+																		}
+																	],
+																	"sid": 645889495318725
+																}
+															]
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 645889495318620
+														}
+													],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 645889495318621,
+															"parameters": {
+																"variable": "crossfireLastAmmo",
+																"value": "guns.bulletsInTheGun"
+															}
+														}
+													],
+													"sid": 645889495318622
+												}
+											]
+										}
+									]
+								}
+							],
 							"sid": 645889495318529
 						},
 						{
@@ -4642,7 +5766,280 @@
 							"title": "revenge",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "revengeLastHp",
+									"type": "number",
+									"initialValue": "-1",
+									"comment": "static so the previous hp survives across ticks",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 270677972822501
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 270677972822502
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 270677972822503,
+											"parameters": {
+												"variable": "revengeLastHp",
+												"value": "hp"
+											}
+										}
+									],
+									"sid": 270677972822504
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 270677972822505
+										}
+									],
+									"actions": [],
+									"sid": 270677972822506,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 270677972822507,
+													"parameters": {
+														"first-value": "revengeLastHp",
+														"comparison": 2,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 270677972822508,
+													"parameters": {
+														"variable": "revengeLastHp",
+														"value": "hp"
+													}
+												}
+											],
+											"sid": 270677972822509
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 270677972822510
+												},
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 270677972822511,
+													"parameters": {
+														"variable": "hp",
+														"comparison": 2,
+														"value": "revengeLastHp"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "player lost hp: fire the same shards splitOnHit uses, outward from the player"
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 270677972822512,
+													"parameters": {
+														"variable": "revengeLastHp",
+														"value": "hp"
+													}
+												}
+											],
+											"sid": 270677972822513,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 782452411051769,
+															"parameters": {
+																"count": "24"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "player1",
+															"sid": 270677972822515,
+															"parameters": {
+																"object": "shards",
+																"layer": "\"bullets\"",
+																"image-point": "0",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle",
+															"objectClass": "shards",
+															"sid": 873256853865138,
+															"parameters": {
+																"angle": "random(360)"
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "shards",
+															"sid": 270677972822517,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "loopindex * 30"
+															}
+														}
+													],
+													"sid": 270677972822518
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 270677972822519
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 270677972822520,
+													"parameters": {
+														"variable": "revengeLastHp",
+														"value": "hp"
+													}
+												}
+											],
+											"sid": 270677972822521
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "shards",
+											"sid": 270677972822522
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "same delay as splitOnHit, so shards do not die on the frame they spawn"
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 270677972822523,
+											"parameters": {
+												"seconds": "0.1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "shards",
+											"sid": 270677972822524,
+											"parameters": {
+												"instance-variable": "canBeDestroyed",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 270677972822525
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "shards",
+											"sid": 270677972822526,
+											"parameters": {
+												"object": "walls"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "shards",
+											"sid": 270677972822527,
+											"parameters": {
+												"object": "sprike"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "shards",
+											"sid": 270677972822528,
+											"parameters": {
+												"object": "enemies"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 270677972822529,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "shards",
+													"sid": 270677972822530,
+													"parameters": {
+														"instance-variable": "canBeDestroyed"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "shardDestroyParticle",
+													"sid": 270677972822531
+												},
+												{
+													"id": "destroy",
+													"objectClass": "shards",
+													"sid": 270677972822532
+												}
+											],
+											"sid": 270677972822533
+										}
+									],
+									"isOrBlock": true
+								}
+							],
 							"sid": 270677972822480
 						},
 						{
@@ -4650,7 +6047,7 @@
 							"disabled": false,
 							"title": "smoke",
 							"description": "",
-							"isActiveOnStart": true,
+							"isActiveOnStart": false,
 							"children": [],
 							"sid": 942166890904504
 						},
@@ -4678,7 +6075,375 @@
 							"title": "xpNotHurt",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "xpNotHurtFighting",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 658234031670501
+								},
+								{
+									"eventType": "variable",
+									"name": "xpNotHurtDamaged",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 658234031670502
+								},
+								{
+									"eventType": "variable",
+									"name": "xpNotHurtLastHp",
+									"type": "number",
+									"initialValue": "-1",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 658234031670503
+								},
+								{
+									"eventType": "variable",
+									"name": "xpNotHurtKills",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 658234031670504
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 658234031670505
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670506,
+											"parameters": {
+												"variable": "xpNotHurtFighting",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670507,
+											"parameters": {
+												"variable": "xpNotHurtDamaged",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 658234031670508,
+											"parameters": {
+												"variable": "xpNotHurtKills",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 658234031670509,
+											"parameters": {
+												"variable": "xpNotHurtLastHp",
+												"value": "hp"
+											}
+										}
+									],
+									"sid": 658234031670510
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-animation-finished",
+											"objectClass": "enemies",
+											"sid": 658234031670511,
+											"parameters": {
+												"animation": "\"death\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670512,
+											"parameters": {
+												"variable": "xpNotHurtFighting"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670513,
+											"parameters": {
+												"variable": "xpNotHurtKills",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 658234031670514
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 658234031670515
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "combatEnemyArena",
+											"sid": 658234031670516,
+											"parameters": {
+												"instance-variable": "isFight"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 658234031670517,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670518,
+													"parameters": {
+														"variable": "xpNotHurtFighting"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "room fight started: track damage and kills from here"
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670519,
+													"parameters": {
+														"variable": "xpNotHurtFighting",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670520,
+													"parameters": {
+														"variable": "xpNotHurtDamaged",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 658234031670521,
+													"parameters": {
+														"variable": "xpNotHurtKills",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 658234031670522,
+													"parameters": {
+														"variable": "xpNotHurtLastHp",
+														"value": "hp"
+													}
+												}
+											],
+											"sid": 658234031670523
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 658234031670524
+												},
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670525,
+													"parameters": {
+														"variable": "hp",
+														"comparison": 2,
+														"value": "xpNotHurtLastHp"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670526,
+													"parameters": {
+														"variable": "xpNotHurtDamaged",
+														"value": "true"
+													}
+												}
+											],
+											"sid": 658234031670527
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-tick",
+													"objectClass": "System",
+													"sid": 658234031670528
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 658234031670529,
+													"parameters": {
+														"variable": "xpNotHurtLastHp",
+														"value": "hp"
+													}
+												}
+											],
+											"sid": 658234031670530
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 658234031670531
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670532,
+											"parameters": {
+												"variable": "xpNotHurtFighting"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "combatEnemyArena",
+											"sid": 658234031670533,
+											"parameters": {
+												"instance-variable": "isFight"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 658234031670534,
+											"parameters": {
+												"variable": "xpNotHurtFighting",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 658234031670535,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670536,
+													"parameters": {
+														"variable": "xpNotHurtDamaged"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 658234031670537,
+													"parameters": {
+														"variable": "xpNotHurtKills",
+														"comparison": 4,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "clean room clear: drop one extra gameCurrency for each enemy killed in that room"
+												}
+											],
+											"sid": 658234031670538,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 331929066452257,
+															"parameters": {
+																"count": "xpNotHurtKills * 3"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 658234031670540,
+															"parameters": {
+																"object-to-create": "gameCurrency",
+																"layer": "\"obj1\"",
+																"x": "player1.X",
+																"y": "player1.Y",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "gameCurrency",
+															"sid": 658234031670541,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "random(360)"
+															}
+														}
+													],
+													"sid": 658234031670542
+												}
+											]
+										}
+									]
+								}
+							],
 							"sid": 658234031670988
 						},
 						{

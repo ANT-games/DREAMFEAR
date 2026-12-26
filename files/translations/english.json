@@ -96,7 +96,7 @@
         "strongerForBossfightsName": "Scare the fear",
         "strongerForBossfightsDesc": "Deal 20% more damage with bullets during boss fights",
         "crossfireName": "Crossfire",
-        "crossfireDesc": "Every fifth shot fires additional side bullets",
+        "crossfireDesc": "Every 3rd shot fires additional side bullets",
         "stationaryTurretName": "Stationary Turret",
         "stationaryTurretDesc": "If you don't move for 1 second, your rate of fire increases by 50%",
         "explosionsDefenceName": "Don't explode",
