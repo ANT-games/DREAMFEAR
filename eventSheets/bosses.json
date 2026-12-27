@@ -524,6 +524,162 @@
 						{
 							"id": "on-collision-with-another-object",
 							"objectClass": "bosses",
+							"sid": 608919138880315,
+							"parameters": {
+								"object": "maskProtector"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "bosses",
+							"sid": 697103895057240,
+							"parameters": {
+								"instance-variable": "hp",
+								"value": "maskProtector.damage"
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 301951410517318,
+							"parameters": {
+								"mode": "enable",
+								"effect": "\"hurt\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 742490550177218,
+							"parameters": {
+								"seconds": "0.05",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 557502164852650,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"hurt\""
+							}
+						}
+					],
+					"sid": 661825914150238
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "bosses",
+							"sid": 566429561846974,
+							"parameters": {
+								"object": "blade"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "bosses",
+							"sid": 636012915539879,
+							"parameters": {
+								"instance-variable": "hp",
+								"value": "blade.damage"
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 902926877432268,
+							"parameters": {
+								"mode": "enable",
+								"effect": "\"hurt\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 792494313977117,
+							"parameters": {
+								"seconds": "0.05",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 923595428690335,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"hurt\""
+							}
+						}
+					],
+					"sid": 431698946613252
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "bosses",
+							"sid": 640157958520142,
+							"parameters": {
+								"object": "postExplosionCloud"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "bosses",
+							"sid": 139643159774127,
+							"parameters": {
+								"instance-variable": "hp",
+								"value": "postExplosionCloud.damage"
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 456097591641358,
+							"parameters": {
+								"mode": "enable",
+								"effect": "\"hurt\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 779195571507351,
+							"parameters": {
+								"seconds": "0.05",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bosses",
+							"sid": 404346196038696,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"hurt\""
+							}
+						}
+					],
+					"sid": 204695209702838
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "bosses",
 							"sid": 214293501262130,
 							"parameters": {
 								"object": "bullets"

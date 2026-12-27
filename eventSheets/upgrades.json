@@ -362,6 +362,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 945206014555757,
+							"parameters": {
+								"where": "back",
+								"value": "\"smoke\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 545311915262688,
 							"parameters": {
 								"where": "back",
@@ -9811,7 +9821,120 @@
 							"title": "smoke",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "fxBomb",
+											"sid": 391885873489167,
+											"parameters": {
+												"animation": "\"bomb\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "fxBomb",
+											"sid": 751391672992740,
+											"parameters": {
+												"animation": "\"granate\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 978708836928207,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "fxBomb",
+													"sid": 557552377809123,
+													"parameters": {
+														"comparison": 0,
+														"number": "2"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 140002336732210
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "fxBomb",
+													"sid": 101935734075359,
+													"parameters": {
+														"object": "postExplosionCloud",
+														"layer": "\"obj2\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												}
+											],
+											"sid": 505270604113948
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "postExplosionCloud",
+											"sid": 158100712561613
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 900651504357876,
+											"parameters": {
+												"seconds": "3",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "postExplosionCloud",
+											"sid": 250335236544801,
+											"parameters": {
+												"animation": "\"disappear\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 174184854285592
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-animation-finished",
+											"objectClass": "postExplosionCloud",
+											"sid": 197867861209034,
+											"parameters": {
+												"animation": "\"disappear\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "postExplosionCloud",
+											"sid": 776526459650725
+										}
+									],
+									"sid": 605561338221237
+								}
+							],
 							"sid": 942166890904504
 						},
 						{

@@ -13651,8 +13651,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 677,
-						"y": -89,
+						"x": 646,
+						"y": -75,
 						"width": 64,
 						"height": 64,
 						"originX": 0.46875,
@@ -48853,6 +48853,42 @@
 							1,
 							1,
 							0.85
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "postExplosionCloud",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "base",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 634,
+					"sid": 878140049296324,
+					"tags": "",
+					"instanceVariables": {
+						"damage": 30
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 343,
+						"y": -622,
+						"width": 250,
+						"height": 250,
+						"originX": 0.492,
+						"originY": 0.48,
+						"color": [
+							1,
+							1,
+							1,
+							0.5
 						],
 						"z": 0,
 						"angle": 0
