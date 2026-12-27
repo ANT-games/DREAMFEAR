@@ -108,7 +108,7 @@
         "smokeName": "Consequences",
         "smokeDesc": "After the explosion, a cloud of smoke remains, which inflicts damage on enemies",
         "addBombName": "Break It Down Even Harder",
-        "addBombDesc": "Get one bomb for every 35 kills, if you have enough space",
+        "addBombDesc": "Get one bomb for every 20 kills, if you have enough space",
         "enemyBulletSpeedName": "Don't rush",
         "enemyBulletSpeedDesc": "All enemy bullets move more slowly",
         "xpNotHurtName": "Do It Carefully",

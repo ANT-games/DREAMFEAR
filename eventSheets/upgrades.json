@@ -351,6 +351,27 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 941212179005613,
+							"disabled": true,
+							"parameters": {
+								"where": "back",
+								"value": "\"addBomb\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 545311915262688,
+							"parameters": {
+								"where": "back",
+								"value": "\"stationaryTurret\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 701664950772693,
 							"parameters": {
 								"where": "back",
@@ -9121,7 +9142,128 @@
 							"title": "stationaryTurret",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "stationaryTurretOn",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 234425945325002
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-moving",
+											"objectClass": "player1",
+											"sid": 451626076053110,
+											"behaviorType": "8Direction",
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 747502119378410,
+											"parameters": {
+												"variable": "stationaryTurretOn"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 469918039996927
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 980615094518327,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guns",
+											"sid": 431229853905128,
+											"parameters": {
+												"instance-variable": "fireRate",
+												"value": "guns.fireRate / 1.5"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 994561533595724,
+											"parameters": {
+												"variable": "stationaryTurretOn",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 357031293530093
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 642372514226640
+										},
+										{
+											"id": "is-moving",
+											"objectClass": "player1",
+											"sid": 605177605275597,
+											"behaviorType": "8Direction"
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 476312219095690,
+											"parameters": {
+												"variable": "stationaryTurretOn"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 623356755770574
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "moving resets the stationary timer and the fire rate boost"
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guns",
+											"sid": 214554758256482,
+											"parameters": {
+												"instance-variable": "fireRate",
+												"value": "guns.fireRate * 1.5"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 452467022659628,
+											"parameters": {
+												"variable": "stationaryTurretOn",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 494430218098818
+								}
+							],
 							"sid": 234425945324666
 						},
 						{
@@ -9674,11 +9816,145 @@
 						},
 						{
 							"eventType": "group",
-							"disabled": false,
+							"disabled": true,
 							"title": "addBomb",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "addBombCounted",
+									"type": "number",
+									"initialValue": "-1",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 945574224009001
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 945574224009002
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 945574224009003,
+											"parameters": {
+												"variable": "addBombCounted",
+												"value": "enemiesKilled"
+											}
+										}
+									],
+									"sid": 945574224009004,
+									"disabled": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 945574224009006,
+											"parameters": {
+												"variable": "addBombCounted",
+												"comparison": 2,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 945574224009007,
+											"parameters": {
+												"variable": "addBombCounted",
+												"value": "enemiesKilled"
+											}
+										}
+									],
+									"sid": 945574224009008,
+									"disabled": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 945574224009010,
+											"parameters": {
+												"variable": "addBombCounted",
+												"comparison": 5,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 945574224009011,
+											"parameters": {
+												"first-value": "enemiesKilled",
+												"comparison": 5,
+												"second-value": "addBombCounted + 20"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "every 20 kills, add one bomb if bombs is below bombsLimit"
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 945574224009012,
+											"parameters": {
+												"variable": "addBombCounted",
+												"value": "20"
+											}
+										}
+									],
+									"sid": 945574224009013,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 945574224009014,
+													"parameters": {
+														"variable": "bombs",
+														"comparison": 2,
+														"value": "bombsLimit"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 945574224009015,
+													"parameters": {
+														"variable": "bombs",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 945574224009016,
+											"disabled": true
+										}
+									]
+								}
+							],
 							"sid": 945574224008765
 						},
 						{
