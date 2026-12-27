@@ -273,6 +273,92 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "enemies",
+									"sid": 898152748755319,
+									"parameters": {
+										"object": "blade"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "enemies",
+									"sid": 478835375310152,
+									"parameters": {
+										"instance-variable": "hp",
+										"comparison": 4,
+										"value": "0"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "enemies",
+									"sid": 966071214051736,
+									"parameters": {
+										"instance-variable": "damagable"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 516419853536630,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 251394197487884
+										},
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 562949335631004,
+											"parameters": {
+												"interval-seconds": "0.5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "shake",
+											"objectClass": "camera",
+											"sid": 620254828332026,
+											"behaviorType": "ScrollTo",
+											"parameters": {
+												"magnitude": "4 * (screenShake/100)",
+												"duration": "0.1",
+												"mode": "reducing-magnitude"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "enemies",
+											"sid": 920556920032632,
+											"parameters": {
+												"animation": "\"hurt\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "enemies",
+											"sid": 539439177965644,
+											"parameters": {
+												"instance-variable": "hp",
+												"value": "blade.damage"
+											}
+										}
+									],
+									"sid": 785554788649916,
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "on-collision-with-another-object",
 									"objectClass": "enemies",
 									"sid": 846948060755646,

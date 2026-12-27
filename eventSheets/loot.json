@@ -5,7 +5,7 @@
 			"eventType": "variable",
 			"name": "bombHpProbability",
 			"type": "number",
-			"initialValue": "10",
+			"initialValue": "6",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -62,11 +62,11 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 285706125016738,
+									"sid": 803445768464014,
 									"parameters": {
 										"first-value": "random(100)",
 										"comparison": 3,
-										"second-value": "50"
+										"second-value": "80"
 									}
 								}
 							],

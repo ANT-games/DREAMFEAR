@@ -48821,6 +48821,42 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "blade",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 633,
+					"sid": 199937768540211,
+					"tags": "",
+					"instanceVariables": {
+						"damage": 40
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 144,
+						"y": -85,
+						"width": 50,
+						"height": 50,
+						"originX": 0.48,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.85
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 541775901189717,

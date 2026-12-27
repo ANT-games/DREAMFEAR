@@ -351,6 +351,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 701664950772693,
+							"parameters": {
+								"where": "back",
+								"value": "\"blade\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 934605587812164,
 							"parameters": {
 								"where": "back",
@@ -12546,7 +12556,318 @@
 							"title": "blade",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "bladeRadius",
+									"type": "number",
+									"initialValue": "64",
+									"comment": "half diagonal of the rhombus",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 871577649833001
+								},
+								{
+									"eventType": "variable",
+									"name": "bladeSpeed",
+									"type": "number",
+									"initialValue": "180",
+									"comment": "pixels per second along the rhombus",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 871577649833002
+								},
+								{
+									"eventType": "variable",
+									"name": "bladeTravel",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 871577649833003
+								},
+								{
+									"eventType": "variable",
+									"name": "bladeSeg",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 871577649833004
+								},
+								{
+									"eventType": "variable",
+									"name": "bladeT",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 871577649833005
+								},
+								{
+									"eventType": "variable",
+									"name": "bladeDamage",
+									"type": "number",
+									"initialValue": "15",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 871577649833006
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 871577649833010
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 871577649833011,
+											"parameters": {
+												"first-value": "blade.Count",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 871577649833012,
+											"parameters": {
+												"first-value": "player1.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "spawn the blade on the player"
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "player1",
+											"sid": 871577649833013,
+											"parameters": {
+												"object": "blade",
+												"layer": "\"characters\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 871577649833014
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 871577649833020
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 871577649833021,
+											"parameters": {
+												"first-value": "blade.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 871577649833022,
+											"parameters": {
+												"first-value": "player1.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "move the blade along a rhombus around the player and spin it"
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 871577649833023,
+											"parameters": {
+												"variable": "bladeTravel",
+												"value": "bladeSpeed * dt"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 871577649833024,
+											"parameters": {
+												"variable": "bladeTravel",
+												"value": "bladeTravel % (bladeRadius * sqrt(2) * 4)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 871577649833025,
+											"parameters": {
+												"variable": "bladeSeg",
+												"value": "floor(bladeTravel / (bladeRadius * sqrt(2)))"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 871577649833026,
+											"parameters": {
+												"variable": "bladeT",
+												"value": "bladeTravel / (bladeRadius * sqrt(2)) - bladeSeg"
+											}
+										},
+										{
+											"id": "set-position",
+											"objectClass": "blade",
+											"sid": 871577649833027,
+											"parameters": {
+												"x": "player1.X + ((bladeSeg = 0) ? bladeRadius * (1 - bladeT) : ((bladeSeg = 1) ? -bladeRadius * bladeT : ((bladeSeg = 2) ? -bladeRadius * (1 - bladeT) : bladeRadius * bladeT)))",
+												"y": "player1.Y + ((bladeSeg = 0) ? bladeRadius * bladeT : ((bladeSeg = 1) ? bladeRadius * (1 - bladeT) : ((bladeSeg = 2) ? -bladeRadius * bladeT : -bladeRadius * (1 - bladeT))))"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "blade",
+											"sid": 871577649833028,
+											"parameters": {
+												"angle": "blade.Angle + 540 * dt"
+											}
+										}
+									],
+									"sid": 871577649833029
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "blade",
+											"sid": 871577649833030,
+											"parameters": {
+												"object": "enemies"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "enemies",
+											"sid": 871577649833031,
+											"parameters": {
+												"instance-variable": "damagable"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "enemies",
+											"sid": 871577649833032,
+											"parameters": {
+												"instance-variable": "hp",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 871577649833033,
+											"parameters": {
+												"interval-seconds": "0.25"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "blade damages overlapping enemies"
+										},
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "enemies",
+											"sid": 871577649833034,
+											"parameters": {
+												"instance-variable": "hp",
+												"value": "bladeDamage"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "enemies",
+											"sid": 871577649833035,
+											"parameters": {
+												"animation": "\"hurt\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 871577649833036
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "blade",
+											"sid": 871577649833040,
+											"parameters": {
+												"object": "bosses"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bosses",
+											"sid": 871577649833041,
+											"parameters": {
+												"instance-variable": "hp",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 871577649833042,
+											"parameters": {
+												"interval-seconds": "0.25"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "blade damages overlapping bosses"
+										},
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "bosses",
+											"sid": 871577649833043,
+											"parameters": {
+												"instance-variable": "hp",
+												"value": "bladeDamage"
+											}
+										}
+									],
+									"sid": 871577649833044
+								}
+							],
 							"sid": 204958203893211
 						}
 					],

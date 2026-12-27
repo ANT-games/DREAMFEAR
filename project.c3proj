@@ -453,7 +453,8 @@
 			"bossNotiffication",
 			"lastChanceUpgradeUI",
 			"riaAbilityCountdown",
-			"gunGivingZoneUpgrade"
+			"gunGivingZoneUpgrade",
+			"blade"
 		],
 		"subfolders": [
 			{
