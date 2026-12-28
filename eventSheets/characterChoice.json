@@ -160,6 +160,49 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 973155151099061,
+							"parameters": {
+								"variable": "currentCharacter",
+								"comparison": 0,
+								"value": "\"vash\""
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 452088725665011
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "player1",
+							"sid": 131120535804105,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "player1",
+							"sid": 134252586907498,
+							"parameters": {
+								"object": "character4",
+								"layer": "\"characters\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 406207014733311
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "is-animation-playing",
 							"objectClass": "playableCharacters",
 							"sid": 716313028739565,
@@ -940,61 +983,70 @@
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "is-overlapping-another-object",
-					"objectClass": "characterForChoice",
-					"sid": 312946697713757,
-					"parameters": {
-						"object": "priceCharacterText"
-					}
-				},
-				{
-					"id": "is-overlapping-another-object",
-					"objectClass": "characterForChoice",
-					"sid": 192485451785346,
-					"parameters": {
-						"object": "coinsUI"
-					}
-				},
-				{
-					"id": "is-overlapping-another-object",
-					"objectClass": "characterForChoice",
-					"sid": 782714656832691,
-					"parameters": {
-						"object": "characterIcon"
-					}
-				},
-				{
 					"id": "is-boolean-instance-variable-set",
 					"objectClass": "characterForChoice",
-					"sid": 974157679947071,
+					"sid": 675113279609147,
 					"parameters": {
 						"instance-variable": "locked"
 					},
 					"isInverted": true
-				}
-			],
-			"actions": [
-				{
-					"id": "destroy",
-					"objectClass": "coinsUI",
-					"sid": 821965641723045
 				},
 				{
-					"id": "set-effect-enabled",
-					"objectClass": "characterIcon",
-					"sid": 176448592961627,
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 270066447626359,
 					"parameters": {
-						"mode": "disable",
-						"effect": "\"closed\""
+						"object": "characterForChoice"
 					}
-				},
-				{
-					"id": "destroy",
-					"objectClass": "priceCharacterText",
-					"sid": 681042256866440
 				}
 			],
-			"sid": 601868358609315
+			"actions": [],
+			"sid": 601868358609315,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "characterForChoice",
+							"sid": 563830247086449,
+							"parameters": {
+								"object": "priceCharacterText"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "characterForChoice",
+							"sid": 215937964805020,
+							"parameters": {
+								"object": "coinsUI"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "coinsUI",
+							"sid": 692674491639785
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "characterIcon",
+							"sid": 413808495923036,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"closed\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "priceCharacterText",
+							"sid": 454445261572647
+						}
+					],
+					"sid": 365343124590042
+				}
+			]
 		},
 		{
 			"eventType": "block",

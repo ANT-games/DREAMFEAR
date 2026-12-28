@@ -126,6 +126,8 @@
         "elisabethName": "Elisabeth",
         "riaName": "Ria",
         "riaDescription": "Can become completely invulnerable for 2 seconds, but will be unable to shoot",
+        "vashName": "Vash",
+        "vashDescription": "Can increase its shooting speed for 3 seconds",
         "startGame": "Start",
         "upgrades": "Upgrades",
         "unlock": "Unlock",

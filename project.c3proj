@@ -455,7 +455,8 @@
 			"riaAbilityCountdown",
 			"gunGivingZoneUpgrade",
 			"blade",
-			"postExplosionCloud"
+			"postExplosionCloud",
+			"vashAbilityCountdown"
 		],
 		"subfolders": [
 			{
@@ -710,7 +711,8 @@
 					{
 						"items": [
 							"character2",
-							"character3"
+							"character3",
+							"character4"
 						],
 						"subfolders": [],
 						"name": "player costumes"

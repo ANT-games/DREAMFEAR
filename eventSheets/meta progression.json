@@ -2934,7 +2934,6 @@
 							],
 							"actions": [],
 							"sid": 312350020000035,
-							"isOrBlock": true,
 							"children": [
 								{
 									"eventType": "block",
@@ -2962,7 +2961,8 @@
 									],
 									"sid": 312350020000088
 								}
-							]
+							],
+							"isOrBlock": true
 						},
 						{
 							"eventType": "block",
