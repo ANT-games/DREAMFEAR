@@ -1518,7 +1518,377 @@
 							"title": "wave",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "waveInterval",
+									"type": "number",
+									"initialValue": "5",
+									"comment": "seconds between wave bursts",
+									"isStatic": true,
+									"isConstant": true,
+									"sid": 178974890000001
+								},
+								{
+									"eventType": "variable",
+									"name": "waveBurstAngle",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 178974890000002
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 178974890000008,
+											"parameters": {
+												"first-value": "player1.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 178974890000009,
+											"parameters": {
+												"first-value": "timescale",
+												"comparison": 1,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 178974890000010,
+											"parameters": {
+												"animation": "\"death\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 178974890000011
+										}
+									],
+									"actions": [],
+									"sid": 178974890000013,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "repeat",
+													"objectClass": "System",
+													"sid": 178974890000014,
+													"parameters": {
+														"count": "8"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "first burst as soon as the upgrade is active"
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "player1",
+													"sid": 178974890000015,
+													"parameters": {
+														"object": "waveBullet",
+														"layer": "\"bullets\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "waveBullet",
+													"sid": 178974890000016,
+													"parameters": {
+														"instance-variable": "damage",
+														"value": "15"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "waveBullet",
+													"sid": 178974890000017,
+													"parameters": {
+														"instance-variable": "size",
+														"value": "55"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "waveBullet",
+													"sid": 178974890000018,
+													"parameters": {
+														"instance-variable": "kbPower",
+														"value": "340"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "waveBullet",
+													"sid": 178974890000019,
+													"parameters": {
+														"angle": "waveBurstAngle + loopindex * 45"
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "waveBullet",
+													"sid": 178974890000020,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "waveBurstAngle + loopindex * 45"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "waveBullet",
+													"sid": 178974890000021,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "110"
+													}
+												},
+												{
+													"id": "set-acceleration",
+													"objectClass": "waveBullet",
+													"sid": 178974890000022,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"acceleration": "-8"
+													}
+												}
+											],
+											"sid": 178974890000023
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 178974890000024,
+													"parameters": {
+														"variable": "waveBurstAngle",
+														"value": "22.5"
+													}
+												}
+											],
+											"sid": 178974890000025
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 178974890000026,
+											"parameters": {
+												"interval-seconds": "waveInterval"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 178974890000027,
+											"parameters": {
+												"first-value": "player1.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 178974890000028,
+											"parameters": {
+												"first-value": "timescale",
+												"comparison": 1,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 178974890000029,
+											"parameters": {
+												"animation": "\"death\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [],
+									"sid": 178974890000031,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "repeat",
+													"objectClass": "System",
+													"sid": 178974890000032,
+													"parameters": {
+														"count": "8"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "eight wave bullets, each arm starts 45 degrees apart"
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "player1",
+													"sid": 178974890000033,
+													"parameters": {
+														"object": "waveBullet",
+														"layer": "\"bullets\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "waveBullet",
+													"sid": 178974890000034,
+													"parameters": {
+														"instance-variable": "damage",
+														"value": "15"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "waveBullet",
+													"sid": 178974890000035,
+													"parameters": {
+														"instance-variable": "size",
+														"value": "55"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "waveBullet",
+													"sid": 178974890000036,
+													"parameters": {
+														"instance-variable": "kbPower",
+														"value": "340"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "waveBullet",
+													"sid": 178974890000037,
+													"parameters": {
+														"angle": "waveBurstAngle + loopindex * 45"
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "waveBullet",
+													"sid": 178974890000038,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "waveBurstAngle + loopindex * 45"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "waveBullet",
+													"sid": 178974890000039,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "110"
+													}
+												},
+												{
+													"id": "set-acceleration",
+													"objectClass": "waveBullet",
+													"sid": 178974890000040,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"acceleration": "-8"
+													}
+												}
+											],
+											"sid": 178974890000041
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 178974890000042,
+													"parameters": {
+														"variable": "waveBurstAngle",
+														"value": "22.5"
+													}
+												}
+											],
+											"sid": 178974890000043
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 178974890000044,
+											"parameters": {
+												"first-value": "waveBullet.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "each bullet turns at its own rate, so the ring twists into a spiral"
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "waveBullet",
+											"sid": 231501371098803,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "Self.Bullet.AngleOfMotion + (80 + 8 * (Self.UID % 8)) * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "waveBullet",
+											"sid": 178974890000046,
+											"disabled": true,
+											"parameters": {
+												"angle": "Self.Bullet.AngleOfMotion"
+											}
+										}
+									],
+									"sid": 178974890000047
+								}
+							],
 							"sid": 178974896022730
 						},
 						{
