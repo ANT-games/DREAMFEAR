@@ -695,7 +695,8 @@
 							"powerShotGunBullet",
 							"laserGunBullet",
 							"pneumaticBullet",
-							"summonEyeBullet"
+							"summonEyeBullet",
+							"waveBullet"
 						],
 						"subfolders": [],
 						"name": "bullets"

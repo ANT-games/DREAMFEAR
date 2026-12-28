@@ -21234,8 +21234,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 337.9414978027344,
-						"y": -686.0755004882812,
+						"x": 370,
+						"y": -716,
 						"width": 256,
 						"height": 256,
 						"originX": 0.51171875,
@@ -47690,8 +47690,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 490,
-						"y": -131,
+						"x": 496,
+						"y": -153,
 						"width": 96,
 						"height": 96,
 						"originX": 0.5,
@@ -48763,7 +48763,7 @@
 					"tags": "",
 					"instanceVariables": {
 						"damage": 30,
-						"size": 4,
+						"size": 55,
 						"kbPower": 340,
 						"pierceHits": 0,
 						"pierceLimit": 0,
@@ -48943,6 +48943,79 @@
 							1,
 							1,
 							0.5
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "waveBullet",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 639,
+					"sid": 166632164214173,
+					"tags": "",
+					"instanceVariables": {
+						"damage": 15,
+						"size": 55,
+						"kbPower": 340,
+						"pierceHits": 0,
+						"pierceLimit": 0,
+						"ricochetHits": 0,
+						"ricochetLimit": 0
+					},
+					"behaviors": {
+						"Bullet": {
+							"properties": {
+								"speed": 100,
+								"acceleration": -5,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": false,
+								"step": false,
+								"enabled": true
+							}
+						},
+						"DestroyOutsideLayout": {
+							"properties": {
+								"region": "layout"
+							}
+						}
+					},
+					"effects": {
+						"GlowHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						},
+						"GlowVertical": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 230,
+						"y": -485,
+						"width": 8,
+						"height": 8,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"z": 0,
 						"angle": 0

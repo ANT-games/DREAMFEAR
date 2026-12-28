@@ -1466,6 +1466,16 @@
 							"sid": 238097780831505
 						},
 						{
+							"id": "compare-instance-variable",
+							"objectClass": "bullets",
+							"sid": 717705069989395,
+							"parameters": {
+								"instance-variable": "size",
+								"comparison": 1,
+								"value": "55"
+							}
+						},
+						{
 							"id": "is-boolean-instance-variable-set",
 							"objectClass": "guns",
 							"sid": 386960104693941,

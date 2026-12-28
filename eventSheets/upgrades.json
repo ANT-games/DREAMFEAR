@@ -362,6 +362,26 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 346663267357621,
+							"parameters": {
+								"where": "back",
+								"value": "\"wave\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 897438131021231,
+							"parameters": {
+								"where": "back",
+								"value": "\"eyeSummon\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 945206014555757,
 							"parameters": {
 								"where": "back",
@@ -456,16 +476,6 @@
 							"parameters": {
 								"where": "back",
 								"value": "\"strongerForBossfights\"",
-								"axis": "x"
-							}
-						},
-						{
-							"id": "push",
-							"objectClass": "upgradesAvailableArray",
-							"sid": 841462504282648,
-							"parameters": {
-								"where": "back",
-								"value": "\"eyeSummon\"",
 								"axis": "x"
 							}
 						},
@@ -1502,6 +1512,15 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "wave",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 178974896022730
+						},
 						{
 							"eventType": "group",
 							"disabled": false,

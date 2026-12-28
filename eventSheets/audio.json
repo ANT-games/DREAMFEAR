@@ -35,6 +35,16 @@
 							"id": "on-created",
 							"objectClass": "bullets",
 							"sid": 630547488587623
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bullets",
+							"sid": 313734563029662,
+							"parameters": {
+								"instance-variable": "size",
+								"comparison": 1,
+								"value": "55"
+							}
 						}
 					],
 					"actions": [],
