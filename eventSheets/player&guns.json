@@ -4910,6 +4910,911 @@
 			"sid": 663817750110125
 		},
 		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "madness (vash)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "vashMadnessDuration",
+					"type": "number",
+					"initialValue": "5",
+					"comment": "madness duration in seconds",
+					"isStatic": true,
+					"isConstant": true,
+					"sid": 781560010000088
+				},
+				{
+					"eventType": "variable",
+					"name": "vashRecoveryDuration",
+					"type": "number",
+					"initialValue": "30",
+					"comment": "recovery duration in seconds",
+					"isStatic": true,
+					"isConstant": true,
+					"sid": 781560010000089
+				},
+				{
+					"eventType": "variable",
+					"name": "vashMadnessOn",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 781560010000001
+				},
+				{
+					"eventType": "variable",
+					"name": "vashMadnessCooldown",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 781560010000002
+				},
+				{
+					"eventType": "variable",
+					"name": "vashPhaseEnd",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 781560010000003
+				},
+				{
+					"eventType": "variable",
+					"name": "vashBoostedRate",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 781560010000004
+				},
+				{
+					"eventType": "variable",
+					"name": "vashBoostedGun",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 781560010000078
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 781560010000005
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 781560010000006,
+							"parameters": {
+								"variable": "vashMadnessOn",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 781560010000007,
+							"parameters": {
+								"variable": "vashMadnessCooldown",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 781560010000008,
+							"parameters": {
+								"variable": "vashPhaseEnd",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 781560010000009,
+							"parameters": {
+								"variable": "vashBoostedRate",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 781560010000079,
+							"parameters": {
+								"variable": "vashBoostedGun",
+								"value": "\"\""
+							}
+						}
+					],
+					"sid": 781560010000010,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 781560010000011,
+									"parameters": {
+										"first-value": "left(LayoutName, 3)",
+										"comparison": 0,
+										"second-value": "\"lev\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 781560010000012,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"testLevel\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 781560010000013,
+									"parameters": {
+										"object-to-create": "vashAbilityCountdown",
+										"layer": "\"UI\"",
+										"x": "ViewportMidX(\"UI\")",
+										"y": "ViewportBottom(\"UI\") - 50",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000014,
+									"parameters": {
+										"width": "160"
+									}
+								},
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000015,
+									"parameters": {
+										"mode": "disable",
+										"effect": "\"AdjustHSL\""
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000016,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 781560010000017,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 781560010000018,
+							"parameters": {
+								"variable": "currentCharacter",
+								"comparison": 0,
+								"value": "\"vash\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 781560010000019,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 781560010000020,
+									"parameters": {
+										"mouse-button": "right",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "on-button-pressed",
+									"objectClass": "Gamepad",
+									"sid": 781560010000021,
+									"parameters": {
+										"gamepad": "0",
+										"button": "right-shoulder-button"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 781560010000022,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 781560010000023,
+											"parameters": {
+												"first-value": "timescale",
+												"comparison": 1,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 781560010000024,
+											"parameters": {
+												"animation": "\"roll\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 781560010000025,
+											"parameters": {
+												"animation": "\"death\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 781560010000026,
+											"parameters": {
+												"variable": "vashMadnessOn"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 781560010000027,
+											"parameters": {
+												"variable": "vashMadnessCooldown"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 781560010000028,
+											"parameters": {
+												"variable": "vashMadnessOn",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 781560010000029,
+											"parameters": {
+												"variable": "vashPhaseEnd",
+												"value": "time + vashMadnessDuration"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guns",
+											"sid": 781560010000030,
+											"parameters": {
+												"instance-variable": "fireRate",
+												"value": "guns.fireRate * 0.5"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guns",
+											"sid": 781560010000031,
+											"parameters": {
+												"instance-variable": "fireRateConst",
+												"value": "guns.fireRateConst * 0.5"
+											}
+										},
+										{
+											"id": "set-width",
+											"objectClass": "vashAbilityCountdown",
+											"sid": 781560010000032,
+											"parameters": {
+												"width": "160"
+											}
+										},
+										{
+											"id": "set-effect-enabled",
+											"objectClass": "vashAbilityCountdown",
+											"sid": 781560010000033,
+											"parameters": {
+												"mode": "disable",
+												"effect": "\"AdjustHSL\""
+											}
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "vashAbilityCountdown",
+											"sid": 781560010000034,
+											"parameters": {
+												"visibility": "visible"
+											}
+										}
+									],
+									"sid": 781560010000035,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "guns",
+													"sid": 781560010000036,
+													"parameters": {
+														"instance-variable": "isUsed"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 781560010000037,
+													"parameters": {
+														"variable": "vashBoostedRate",
+														"value": "guns.fireRate"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 781560010000080,
+													"parameters": {
+														"variable": "vashBoostedGun",
+														"value": "guns.gunName"
+													}
+												}
+											],
+											"sid": 781560010000038
+										}
+									]
+								}
+							],
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000081,
+									"parameters": {
+										"variable": "vashMadnessOn"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "guns",
+									"sid": 781560010000082,
+									"parameters": {
+										"instance-variable": "isUsed"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guns",
+									"sid": 781560010000083,
+									"parameters": {
+										"instance-variable": "gunName",
+										"comparison": 1,
+										"value": "vashBoostedGun"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 781560010000084,
+									"parameters": {
+										"variable": "vashBoostedRate",
+										"value": "guns.fireRate"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 781560010000085,
+									"parameters": {
+										"variable": "vashBoostedGun",
+										"value": "guns.gunName"
+									}
+								}
+							],
+							"sid": 781560010000086
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000039,
+									"parameters": {
+										"variable": "vashMadnessOn"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "guns",
+									"sid": 781560010000040,
+									"parameters": {
+										"instance-variable": "isUsed"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guns",
+									"sid": 781560010000087,
+									"parameters": {
+										"instance-variable": "gunName",
+										"comparison": 0,
+										"value": "vashBoostedGun"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 781560010000041,
+									"parameters": {
+										"first-value": "guns.fireRate",
+										"comparison": 4,
+										"second-value": "vashBoostedRate + 0.0001"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guns",
+									"sid": 781560010000042,
+									"parameters": {
+										"instance-variable": "fireRate",
+										"value": "guns.fireRate * 0.5"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 781560010000043,
+									"parameters": {
+										"variable": "vashBoostedRate",
+										"value": "guns.fireRate"
+									}
+								}
+							],
+							"sid": 781560010000044
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000045,
+									"parameters": {
+										"variable": "vashMadnessOn"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 781560010000046,
+									"parameters": {
+										"first-value": "time",
+										"comparison": 5,
+										"second-value": "vashPhaseEnd"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guns",
+									"sid": 781560010000047,
+									"parameters": {
+										"instance-variable": "fireRate",
+										"value": "guns.fireRate * 2"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guns",
+									"sid": 781560010000048,
+									"parameters": {
+										"instance-variable": "fireRateConst",
+										"value": "guns.fireRateConst * 2"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000049,
+									"parameters": {
+										"variable": "vashMadnessOn",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000050,
+									"parameters": {
+										"variable": "vashMadnessCooldown",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 781560010000051,
+									"parameters": {
+										"variable": "vashPhaseEnd",
+										"value": "time + vashRecoveryDuration"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000052,
+									"parameters": {
+										"width": "160"
+									}
+								},
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000053,
+									"parameters": {
+										"mode": "enable",
+										"effect": "\"AdjustHSL\""
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000054,
+									"parameters": {
+										"visibility": "visible"
+									}
+								}
+							],
+							"sid": 781560010000055,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-group-active",
+											"objectClass": "System",
+											"sid": 781560010000090,
+											"parameters": {
+												"group-name": "\"fasterReload\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-speed",
+											"objectClass": "reloadUI",
+											"sid": 781560010000091,
+											"parameters": {
+												"speed": "12"
+											}
+										}
+									],
+									"sid": 781560010000092
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 781560010000093
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-speed",
+											"objectClass": "reloadUI",
+											"sid": 781560010000094,
+											"parameters": {
+												"speed": "8"
+											}
+										}
+									],
+									"sid": 781560010000095
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000056,
+									"parameters": {
+										"variable": "vashMadnessCooldown"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 781560010000057,
+									"parameters": {
+										"first-value": "time",
+										"comparison": 5,
+										"second-value": "vashPhaseEnd"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000058,
+									"parameters": {
+										"variable": "vashMadnessCooldown",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000059,
+									"parameters": {
+										"width": "160"
+									}
+								},
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000060,
+									"parameters": {
+										"mode": "disable",
+										"effect": "\"AdjustHSL\""
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000061,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 781560010000062
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000063,
+									"parameters": {
+										"variable": "vashMadnessOn"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000064,
+									"parameters": {
+										"mode": "disable",
+										"effect": "\"AdjustHSL\""
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000065,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000066,
+									"parameters": {
+										"width": "160 * max(0, vashPhaseEnd - time) / vashMadnessDuration"
+									}
+								}
+							],
+							"sid": 781560010000067
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000068,
+									"parameters": {
+										"variable": "vashMadnessCooldown"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000069,
+									"parameters": {
+										"mode": "enable",
+										"effect": "\"AdjustHSL\""
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000070,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "vashAbilityCountdown",
+									"sid": 781560010000071,
+									"parameters": {
+										"width": "160 * max(0, vashPhaseEnd - time) / vashRecoveryDuration"
+									}
+								}
+							],
+							"sid": 781560010000072
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "guns",
+									"sid": 781560010000073
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000074,
+									"parameters": {
+										"variable": "vashMadnessOn"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guns",
+									"sid": 781560010000075,
+									"parameters": {
+										"instance-variable": "fireRate",
+										"value": "Self.fireRate * 0.5"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guns",
+									"sid": 781560010000076,
+									"parameters": {
+										"instance-variable": "fireRateConst",
+										"value": "Self.fireRateConst * 0.5"
+									}
+								}
+							],
+							"sid": 781560010000077
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 781560010000096,
+									"parameters": {
+										"variable": "vashMadnessOn"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 781560010000097,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-group-active",
+											"objectClass": "System",
+											"sid": 781560010000098,
+											"parameters": {
+												"group-name": "\"fasterReload\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-speed",
+											"objectClass": "reloadUI",
+											"sid": 781560010000099,
+											"parameters": {
+												"speed": "24"
+											}
+										}
+									],
+									"sid": 781560010000100
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 781560010000101
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-speed",
+											"objectClass": "reloadUI",
+											"sid": 781560010000102,
+											"parameters": {
+												"speed": "16"
+											}
+										}
+									],
+									"sid": 781560010000103
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 619156374932068
+		},
+		{
 			"eventType": "variable",
 			"name": "hp",
 			"type": "number",
