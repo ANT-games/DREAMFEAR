@@ -362,6 +362,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 408698196517661,
+							"parameters": {
+								"where": "back",
+								"value": "\"slowCloseEnemies\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 345000819809739,
 							"parameters": {
 								"where": "back",
@@ -1532,6 +1542,15 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "slowCloseEnemies",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [],
+							"sid": 423215034796566
+						},
 						{
 							"eventType": "group",
 							"disabled": false,
