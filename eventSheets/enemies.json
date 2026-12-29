@@ -4727,6 +4727,714 @@
 								}
 							],
 							"sid": 882350210036699
+						},
+						{
+							"eventType": "variable",
+							"name": "maskFlyWaveInterval",
+							"type": "number",
+							"initialValue": "3",
+							"comment": "seconds between mask1bullet waves",
+							"isStatic": true,
+							"isConstant": true,
+							"sid": 964432489370001
+						},
+						{
+							"eventType": "variable",
+							"name": "maskFlyWavePattern",
+							"type": "number",
+							"initialValue": "1",
+							"comment": "1 pinwheel spiral, 2 counter spiral",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 964432489370002
+						},
+						{
+							"eventType": "variable",
+							"name": "maskFlyWaveAim",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 964432489370003
+						},
+						{
+							"eventType": "variable",
+							"name": "maskFlyWaveClock",
+							"type": "number",
+							"initialValue": "3",
+							"comment": "",
+							"isStatic": true,
+							"isConstant": false,
+							"sid": 964432489370004
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 964432489370005
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 964432489370006,
+									"parameters": {
+										"variable": "maskFlyWaveClock",
+										"value": "maskFlyWaveInterval"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 964432489370007,
+									"parameters": {
+										"variable": "maskFlyWavePattern",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 964432489370008
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "maskFlying",
+									"sid": 964432489370009,
+									"parameters": {
+										"instance-variable": "sawPlayer"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "maskFlying",
+									"sid": 964432489370010,
+									"parameters": {
+										"animation": "\"death\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 964432489370011,
+									"parameters": {
+										"first-value": "player1.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 964432489370012,
+									"parameters": {
+										"first-value": "timescale",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 964432489370013,
+									"parameters": {
+										"variable": "maskFlyWaveClock",
+										"value": "dt"
+									}
+								}
+							],
+							"sid": 964432489370014,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 964432489370015,
+											"parameters": {
+												"first-value": "maskFlyWaveClock",
+												"comparison": 5,
+												"second-value": "maskFlyWaveInterval"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 964432489370016,
+											"parameters": {
+												"variable": "maskFlyWaveClock",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 964432489370017,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 964432489370018,
+													"parameters": {
+														"object": "maskFlying"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 964432489370019,
+													"parameters": {
+														"variable": "maskFlyWaveAim",
+														"value": "angle(maskFlying.X, maskFlying.Y, player1.X, player1.Y)"
+													}
+												}
+											],
+											"sid": 964432489370020,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 964432489370021,
+															"parameters": {
+																"first-value": "maskFlyWavePattern",
+																"comparison": 0,
+																"second-value": "1"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 964432489370022,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "repeat",
+																	"objectClass": "System",
+																	"sid": 964432489370023,
+																	"parameters": {
+																		"count": "8"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "pattern 1: eight arms fly outward and curve slowly, so the spiral travels instead of circling the mask"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "maskFlying",
+																	"sid": 964432489370024,
+																	"parameters": {
+																		"object": "mask1bullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370025,
+																	"parameters": {
+																		"instance-variable": "damage",
+																		"value": "10"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370026,
+																	"parameters": {
+																		"instance-variable": "lifetime",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370027,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "1"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370028,
+																	"parameters": {
+																		"instance-variable": "primeAngle",
+																		"value": "16 + loopindex * 2.5"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370029,
+																	"parameters": {
+																		"instance-variable": "canBeHitBack",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-enabled",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370030,
+																	"behaviorType": "Orbit",
+																	"parameters": {
+																		"state": "disabled"
+																	}
+																},
+																{
+																	"id": "set-enabled",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370031,
+																	"behaviorType": "Bullet2",
+																	"parameters": {
+																		"state": "disabled"
+																	}
+																},
+																{
+																	"id": "set-enabled",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370032,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"state": "enabled"
+																	}
+																},
+																{
+																	"id": "set-angle",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370033,
+																	"parameters": {
+																		"angle": "maskFlyWaveAim + loopindex * 45"
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370034,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "maskFlyWaveAim + loopindex * 45"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "mask1bullet",
+																	"sid": 651562101774387,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "80"
+																	}
+																},
+																{
+																	"id": "set-acceleration",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370036,
+																	"disabled": true,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"acceleration": "4"
+																	}
+																}
+															],
+															"sid": 964432489370037
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 964432489370038,
+															"parameters": {
+																"first-value": "maskFlyWavePattern",
+																"comparison": 1,
+																"second-value": "1"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 964432489370039,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "repeat",
+																	"objectClass": "System",
+																	"sid": 964432489370040,
+																	"parameters": {
+																		"count": "8"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "pattern 2: bullets leave sideways and outward, even and odd arms curve opposite ways, and the spirals keep traveling"
+																},
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "maskFlying",
+																	"sid": 964432489370041,
+																	"parameters": {
+																		"object": "mask1bullet",
+																		"layer": "\"bullets\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370042,
+																	"parameters": {
+																		"instance-variable": "damage",
+																		"value": "10"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370043,
+																	"parameters": {
+																		"instance-variable": "lifetime",
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370044,
+																	"parameters": {
+																		"instance-variable": "pattern",
+																		"value": "2"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370045,
+																	"parameters": {
+																		"instance-variable": "primeAngle",
+																		"value": "(loopindex % 2) * 56 - 28"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370046,
+																	"parameters": {
+																		"instance-variable": "canBeHitBack",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-enabled",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370047,
+																	"behaviorType": "Orbit",
+																	"parameters": {
+																		"state": "disabled"
+																	}
+																},
+																{
+																	"id": "set-enabled",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370048,
+																	"behaviorType": "Bullet2",
+																	"parameters": {
+																		"state": "disabled"
+																	}
+																},
+																{
+																	"id": "set-enabled",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370049,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"state": "enabled"
+																	}
+																},
+																{
+																	"id": "set-angle",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370050,
+																	"parameters": {
+																		"angle": "maskFlyWaveAim + 22.5 + loopindex * 45 + 38"
+																	}
+																},
+																{
+																	"id": "set-angle-of-motion",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370051,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"angle": "maskFlyWaveAim + 22.5 + loopindex * 45 + 38"
+																	}
+																},
+																{
+																	"id": "set-speed",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370052,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"speed": "88"
+																	}
+																},
+																{
+																	"id": "set-acceleration",
+																	"objectClass": "mask1bullet",
+																	"sid": 964432489370053,
+																	"disabled": true,
+																	"behaviorType": "Bullet",
+																	"parameters": {
+																		"acceleration": "8"
+																	}
+																}
+															],
+															"sid": 964432489370054
+														}
+													]
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 964432489370055,
+													"parameters": {
+														"variable": "maskFlyWavePattern",
+														"value": "3 - maskFlyWavePattern"
+													}
+												}
+											],
+											"sid": 964432489370056
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "mask1bullet",
+									"sid": 964432489370057,
+									"parameters": {
+										"instance-variable": "pattern",
+										"comparison": 4,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 964432489370058,
+									"parameters": {
+										"first-value": "timescale",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-instvar",
+									"objectClass": "mask1bullet",
+									"sid": 964432489370059,
+									"parameters": {
+										"instance-variable": "lifetime",
+										"value": "dt"
+									}
+								}
+							],
+							"sid": 964432489370060,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-enabled",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370061,
+											"behaviorType": "Bullet2",
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370062,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "Self.Bullet.AngleOfMotion + Self.primeAngle * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370063,
+											"disabled": true,
+											"parameters": {
+												"angle": "Self.Bullet.AngleOfMotion"
+											}
+										}
+									],
+									"sid": 964432489370064
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-speed",
+									"objectClass": "mask1bullet",
+									"sid": 253260586915392,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"comparison": 3,
+										"speed": "15"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "mask1bullet",
+									"sid": 964432489370067
+								}
+							],
+							"sid": 964432489370068
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "mask1bullet",
+									"sid": 964432489370069,
+									"parameters": {
+										"instance-variable": "pattern",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 964432489370076,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370070,
+											"parameters": {
+												"object": "walls"
+											}
+										},
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370071,
+											"parameters": {
+												"object": "sprike"
+											}
+										},
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370072,
+											"parameters": {
+												"object": "shield"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 964432489370074,
+											"parameters": {
+												"seconds": "0.01",
+												"use-timescale": false
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370075
+										}
+									],
+									"sid": 964432489370077,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-speed",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370073,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"comparison": 3,
+												"speed": "0"
+											}
+										},
+										{
+											"id": "is-enabled",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370078,
+											"behaviorType": "Bullet2",
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "mask1bullet",
+											"sid": 964432489370079
+										}
+									],
+									"sid": 964432489370080
+								}
+							]
 						}
 					],
 					"sid": 973457148838148

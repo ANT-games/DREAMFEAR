@@ -49056,7 +49056,7 @@
 						"Bullet": {
 							"properties": {
 								"speed": 40,
-								"acceleration": 0,
+								"acceleration": -10,
 								"gravity": 0,
 								"bounce-off-solids": false,
 								"set-angle": false,

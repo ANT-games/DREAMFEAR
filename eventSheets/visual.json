@@ -2109,6 +2109,58 @@
 					"conditions": [
 						{
 							"id": "on-destroyed",
+							"objectClass": "mask1bullet",
+							"sid": 855006973470945
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "mask1bullet",
+							"sid": 530839767408524,
+							"parameters": {
+								"object": "bulletHitParticle",
+								"layer": "\"obj2\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "bulletHitParticle",
+							"sid": 260613583562789,
+							"parameters": {
+								"animation": "\"wallBig\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "bulletHitParticle",
+							"sid": 114105197320140,
+							"parameters": {
+								"angle": "mask1bullet.Bullet.AngleOfMotion"
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "bulletHitParticle",
+							"sid": 899598791426256,
+							"parameters": {
+								"mode": "enable",
+								"effect": "\"laserRed\""
+							}
+						}
+					],
+					"sid": 677478515454945,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
 							"objectClass": "maskBossBullet",
 							"sid": 797886903608032
 						}
