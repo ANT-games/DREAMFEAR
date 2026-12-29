@@ -543,7 +543,8 @@
 							"leaveBullet",
 							"treeBullet",
 							"weirdPlantBullet",
-							"angelBossBullet"
+							"angelBossBullet",
+							"mask1bullet"
 						],
 						"subfolders": [],
 						"name": "enemyObj"
