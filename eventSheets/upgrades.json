@@ -362,10 +362,20 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
-							"sid": 105466122661902,
+							"sid": 345000819809739,
 							"parameters": {
 								"where": "back",
 								"value": "\"totalRecover\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
+							"sid": 430188998023297,
+							"parameters": {
+								"where": "back",
+								"value": "\"reloadingRun\"",
 								"axis": "x"
 							}
 						},
@@ -1522,6 +1532,177 @@
 					"description": "",
 					"isActiveOnStart": true,
 					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "reloadingRun",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "reloadingRunBoost",
+									"type": "number",
+									"initialValue": "2",
+									"comment": "speed multiplier while reloading",
+									"isStatic": true,
+									"isConstant": true,
+									"sid": 242493320898901
+								},
+								{
+									"eventType": "variable",
+									"name": "reloadingRunOn",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 242493320898902
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 242493320898903
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 242493320898904,
+											"parameters": {
+												"variable": "reloadingRunOn"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 242493320898905,
+											"parameters": {
+												"variable": "maxSpeedPlayer",
+												"value": "maxSpeedPlayer / reloadingRunBoost"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 242493320898906,
+											"parameters": {
+												"variable": "reloadingRunOn",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 242493320898907
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-visible",
+											"objectClass": "reloadUI",
+											"sid": 242493320898908
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 242493320898909,
+											"parameters": {
+												"variable": "reloadingRunOn"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "reloadUI is visible while the gun is reloading"
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 242493320898910,
+											"parameters": {
+												"variable": "maxSpeedPlayer",
+												"value": "maxSpeedPlayer * reloadingRunBoost"
+											}
+										},
+										{
+											"id": "set-max-speed",
+											"objectClass": "player1",
+											"sid": 242493320898911,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"max-speed": "maxSpeedPlayer"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 242493320898912,
+											"parameters": {
+												"variable": "reloadingRunOn",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 242493320898913
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-visible",
+											"objectClass": "reloadUI",
+											"sid": 242493320898914,
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 242493320898915,
+											"parameters": {
+												"variable": "reloadingRunOn"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 242493320898916,
+											"parameters": {
+												"variable": "maxSpeedPlayer",
+												"value": "maxSpeedPlayer / reloadingRunBoost"
+											}
+										},
+										{
+											"id": "set-max-speed",
+											"objectClass": "player1",
+											"sid": 242493320898917,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"max-speed": "maxSpeedPlayer"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 242493320898918,
+											"parameters": {
+												"variable": "reloadingRunOn",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 242493320898919
+								}
+							],
+							"sid": 242493320898807
+						},
 						{
 							"eventType": "group",
 							"disabled": false,
