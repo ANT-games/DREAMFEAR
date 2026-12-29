@@ -362,6 +362,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 105466122661902,
+							"parameters": {
+								"where": "back",
+								"value": "\"totalRecover\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 346663267357621,
 							"parameters": {
 								"where": "back",
@@ -1518,7 +1528,66 @@
 							"title": "totalRecover",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "totalRecoverDone",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 739934505228101
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 739934505228102,
+											"parameters": {
+												"variable": "totalRecoverDone"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "restore hp and bombs once, when this upgrade group becomes active"
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 739934505228103,
+											"parameters": {
+												"variable": "hp",
+												"value": "maxHp"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 739934505228104,
+											"parameters": {
+												"variable": "bombs",
+												"value": "bombsLimit"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 739934505228105,
+											"parameters": {
+												"variable": "totalRecoverDone",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 739934505228106
+								}
+							],
 							"sid": 739934505228001
 						},
 						{
