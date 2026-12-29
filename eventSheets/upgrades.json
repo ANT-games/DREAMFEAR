@@ -362,6 +362,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 706841933305592,
+							"parameters": {
+								"where": "back",
+								"value": "\"eyeSummon\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 763880031049053,
 							"parameters": {
 								"where": "back",
@@ -406,16 +416,6 @@
 							"parameters": {
 								"where": "back",
 								"value": "\"wave\"",
-								"axis": "x"
-							}
-						},
-						{
-							"id": "push",
-							"objectClass": "upgradesAvailableArray",
-							"sid": 897438131021231,
-							"parameters": {
-								"where": "back",
-								"value": "\"eyeSummon\"",
 								"axis": "x"
 							}
 						},
@@ -1558,7 +1558,83 @@
 							"title": "doubleXpChance",
 							"description": "",
 							"isActiveOnStart": true,
-							"children": [],
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "doubleXpChancePercent",
+									"type": "number",
+									"initialValue": "20",
+									"comment": "percent chance to drop coinsDrop a second time",
+									"isStatic": true,
+									"isConstant": true,
+									"sid": 964432489369801
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "enemies",
+											"sid": 730318413577432,
+											"parameters": {
+												"animation": "\"death\""
+											}
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "enemies",
+											"sid": 442981491540535,
+											"parameters": {
+												"comparison": 0,
+												"number": "0"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 952958875842600
+										}
+									],
+									"actions": [],
+									"sid": 964432489369804,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 141517967665498,
+													"parameters": {
+														"first-value": "random(100)",
+														"comparison": 2,
+														"second-value": "doubleXpChancePercent"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "enemies",
+													"sid": 396057183958328,
+													"parameters": {
+														"instance-variable": "coinsDrop",
+														"value": "Self.coinsDrop * 2"
+													}
+												},
+												{
+													"type": "script",
+													"language": "javascript",
+													"script": [
+														"console.log(\"DOUBLE XP\")"
+													]
+												}
+											],
+											"sid": 889215857157879
+										}
+									]
+								}
+							],
 							"sid": 964432489369771
 						},
 						{
@@ -2879,63 +2955,81 @@
 											}
 										}
 									],
-									"actions": [
+									"actions": [],
+									"sid": 913211315500026,
+									"children": [
 										{
-											"id": "spawn-another-object",
-											"objectClass": "eyeTurretSummon",
-											"sid": 913211315500023,
-											"parameters": {
-												"object": "summonEyeBullet",
-												"layer": "\"bullets\"",
-												"image-point": "0",
-												"create-hierarchy": false,
-												"template-name": "\"\""
-											}
-										},
-										{
-											"id": "wait",
-											"objectClass": "System",
-											"sid": 264896835419085,
-											"parameters": {
-												"seconds": "0.1",
-												"use-timescale": true
-											}
-										},
-										{
-											"id": "spawn-another-object",
-											"objectClass": "eyeTurretSummon",
-											"sid": 183575442954675,
-											"parameters": {
-												"object": "summonEyeBullet",
-												"layer": "\"bullets\"",
-												"image-point": "0",
-												"create-hierarchy": false,
-												"template-name": "\"\""
-											}
-										},
-										{
-											"id": "wait",
-											"objectClass": "System",
-											"sid": 715141374956331,
-											"parameters": {
-												"seconds": "0.1",
-												"use-timescale": true
-											}
-										},
-										{
-											"id": "spawn-another-object",
-											"objectClass": "eyeTurretSummon",
-											"sid": 339358342740024,
-											"parameters": {
-												"object": "summonEyeBullet",
-												"layer": "\"bullets\"",
-												"image-point": "0",
-												"create-hierarchy": false,
-												"template-name": "\"\""
-											}
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "combatEnemyArena",
+													"sid": 901284684773023,
+													"parameters": {
+														"instance-variable": "isFight"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "eyeTurretSummon",
+													"sid": 331518135791778,
+													"parameters": {
+														"object": "summonEyeBullet",
+														"layer": "\"bullets\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 742721297515354,
+													"parameters": {
+														"seconds": "0.1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "eyeTurretSummon",
+													"sid": 604162875778039,
+													"parameters": {
+														"object": "summonEyeBullet",
+														"layer": "\"bullets\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 787099469335680,
+													"parameters": {
+														"seconds": "0.1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "eyeTurretSummon",
+													"sid": 717389173271347,
+													"parameters": {
+														"object": "summonEyeBullet",
+														"layer": "\"bullets\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												}
+											],
+											"sid": 755614589067262,
+											"isOrBlock": true
 										}
-									],
-									"sid": 913211315500026
+									]
 								},
 								{
 									"eventType": "block",
@@ -2944,6 +3038,12 @@
 											"id": "on-created",
 											"objectClass": "summonEyeBullet",
 											"sid": 254954876476031
+										},
+										{
+											"id": "is-on-screen",
+											"objectClass": "enemies",
+											"sid": 465125064174618,
+											"disabled": true
 										}
 									],
 									"actions": [],
@@ -2953,9 +3053,26 @@
 											"eventType": "block",
 											"conditions": [
 												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "combatEnemyArena",
+													"sid": 600356332140613,
+													"parameters": {
+														"instance-variable": "isFight"
+													}
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "enemies",
+													"sid": 434119073218032,
+													"parameters": {
+														"animation": "\"death\""
+													},
+													"isInverted": true
+												},
+												{
 													"id": "pick-nearestfurthest",
 													"objectClass": "enemies",
-													"sid": 724700117374468,
+													"sid": 933985077653372,
 													"parameters": {
 														"which": "nearest",
 														"x": "player1.X",
@@ -2963,34 +3080,45 @@
 														"z": "0",
 														"pick-all-tied": false
 													}
-												},
-												{
-													"id": "is-animation-playing",
-													"objectClass": "enemies",
-													"sid": 304216978312703,
-													"parameters": {
-														"animation": "\"death\""
-													},
-													"isInverted": true
-												},
-												{
-													"id": "is-on-screen",
-													"objectClass": "enemies",
-													"sid": 739285043935792
 												}
 											],
 											"actions": [
 												{
 													"id": "set-angle-toward-position",
 													"objectClass": "summonEyeBullet",
-													"sid": 587610533109535,
+													"sid": 529834778968580,
 													"parameters": {
 														"x": "enemies.X",
 														"y": "enemies.Y"
 													}
 												}
 											],
-											"sid": 825538436057074
+											"sid": 659759051143567
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "bosses",
+													"sid": 797321547148558,
+													"parameters": {
+														"instance-variable": "active"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "summonEyeBullet",
+													"sid": 279557334870313,
+													"parameters": {
+														"x": "bosses.X",
+														"y": "bosses.Y"
+													}
+												}
+											],
+											"sid": 159548148902127
 										}
 									]
 								}
@@ -15564,10 +15692,10 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 322390848366096,
+							"sid": 230077632387468,
 							"parameters": {
 								"variable": "goalForNextLevel",
-								"value": "60"
+								"value": "50"
 							}
 						}
 					],

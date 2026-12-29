@@ -48762,7 +48762,7 @@
 					"sid": 997446130482265,
 					"tags": "",
 					"instanceVariables": {
-						"damage": 30,
+						"damage": 20,
 						"size": 55,
 						"kbPower": 340,
 						"pierceHits": 0,

@@ -960,9 +960,9 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "is-overlapping-another-object",
+											"id": "on-collision-with-another-object",
 											"objectClass": "bullets",
-											"sid": 195139895634905,
+											"sid": 600907794855166,
 											"parameters": {
 												"object": "enemies"
 											}
@@ -982,11 +982,6 @@
 														"animation": "\"hide\""
 													},
 													"isInverted": true
-												},
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 944101623681679
 												}
 											],
 											"actions": [
@@ -1011,17 +1006,12 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "is-overlapping-another-object",
+											"id": "on-collision-with-another-object",
 											"objectClass": "bullets",
-											"sid": 307636527676824,
+											"sid": 538208501959944,
 											"parameters": {
 												"object": "bosses"
 											}
-										},
-										{
-											"id": "trigger-once-while-true",
-											"objectClass": "System",
-											"sid": 900049961339539
 										}
 									],
 									"actions": [
@@ -1043,17 +1033,12 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "is-overlapping-another-object",
+											"id": "on-collision-with-another-object",
 											"objectClass": "bullets",
-											"sid": 654248869943673,
+											"sid": 527069487786620,
 											"parameters": {
 												"object": "enemies"
 											}
-										},
-										{
-											"id": "trigger-once-while-true",
-											"objectClass": "System",
-											"sid": 131112395295965
 										}
 									],
 									"actions": [
@@ -1136,17 +1121,12 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "is-overlapping-another-object",
+											"id": "on-collision-with-another-object",
 											"objectClass": "bullets",
-											"sid": 405928997900009,
+											"sid": 771078115385028,
 											"parameters": {
 												"object": "walls"
 											}
-										},
-										{
-											"id": "trigger-once-while-true",
-											"objectClass": "System",
-											"sid": 405928997900010
 										}
 									],
 									"actions": [
@@ -1251,56 +1231,88 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "is-overlapping-another-object",
+											"id": "on-collision-with-another-object",
 											"objectClass": "bullets",
-											"sid": 405928997900023,
-											"parameters": {
-												"object": "enemyParts"
-											}
-										},
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "bullets",
-											"sid": 405928997900024,
-											"parameters": {
-												"object": "bosses"
-											}
-										},
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "bullets",
-											"sid": 405928997900025,
+											"sid": 806326428176270,
 											"parameters": {
 												"object": "sprike"
 											}
 										}
 									],
-									"actions": [
-										{
-											"type": "comment",
-											"text": "bullets destroy: enemyParts / bosses / sprike always destroy the bullet (no pierce/ricochet)"
-										}
-									],
-									"sid": 340146765936594,
+									"actions": [],
+									"sid": 491973935767809,
 									"children": [
 										{
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 556462166184762
+													"id": "compare-instance-variable",
+													"objectClass": "bullets",
+													"sid": 425780070637698,
+													"parameters": {
+														"instance-variable": "ricochetHits",
+														"comparison": 2,
+														"value": "bullets.ricochetLimit"
+													}
 												}
 											],
 											"actions": [
 												{
 													"type": "comment",
-													"text": "bullets destroy: run destroy once per continuous overlap with enemyParts/bosses/sprike"
+													"text": "ricochet: bounce off wall, push out so we do not instantly re-hit, then count the bounce"
+												},
+												{
+													"id": "bounce-off-object",
+													"objectClass": "bullets",
+													"sid": 640345440850148,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"object": "sprike"
+													}
+												},
+												{
+													"id": "set-position",
+													"objectClass": "bullets",
+													"sid": 817777386436753,
+													"parameters": {
+														"x": "Self.X + cos(Self.Bullet.AngleOfMotion) * 8",
+														"y": "Self.Y + sin(Self.Bullet.AngleOfMotion) * 8"
+													}
+												},
+												{
+													"id": "add-to-instvar",
+													"objectClass": "bullets",
+													"sid": 247257380957821,
+													"parameters": {
+														"instance-variable": "ricochetHits",
+														"value": "1"
+													}
+												},
+												{
+													"callFunction": "bulletHitBackSound",
+													"sid": 151949429928559
+												}
+											],
+											"sid": 142360969069781
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 789350919944968
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "ricochet: no bounce charges left — destroy bullet on this wall hit"
 												},
 												{
 													"id": "wait",
 													"objectClass": "System",
-													"sid": 738739363733243,
+													"sid": 338729922836293,
 													"parameters": {
 														"seconds": "0.01",
 														"use-timescale": true
@@ -1308,27 +1320,77 @@
 												},
 												{
 													"callFunction": "spawnBulletDestroyParticle",
-													"sid": 578551772462287
+													"sid": 324697869597553
 												},
 												{
 													"id": "destroy",
 													"objectClass": "bullets",
-													"sid": 194984394324306
-												},
-												{
-													"id": "set-speed",
-													"objectClass": "bullets",
-													"sid": 914242821889211,
-													"disabled": true,
-													"behaviorType": "Bullet",
-													"parameters": {
-														"speed": "0"
-													}
+													"sid": 584587615846931
 												}
 											],
-											"sid": 405928997900026
+											"sid": 857967249087540
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "bullets",
+											"sid": 862540525982750,
+											"parameters": {
+												"object": "enemyParts"
+											}
+										},
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "bullets",
+											"sid": 725231131744465,
+											"parameters": {
+												"object": "bosses"
+											}
 										}
 									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "bullets destroy: enemyParts / bosses / sprike always destroy the bullet (no pierce/ricochet)"
+										},
+										{
+											"type": "comment",
+											"text": "bullets destroy: run destroy once per continuous overlap with enemyParts/bosses/sprike"
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 557799197378385,
+											"parameters": {
+												"seconds": "0.01",
+												"use-timescale": true
+											}
+										},
+										{
+											"callFunction": "spawnBulletDestroyParticle",
+											"sid": 547900195905225
+										},
+										{
+											"id": "destroy",
+											"objectClass": "bullets",
+											"sid": 519479384389897
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "bullets",
+											"sid": 760781233796680,
+											"disabled": true,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "0"
+											}
+										}
+									],
+									"sid": 340146765936594,
 									"isOrBlock": true
 								}
 							],

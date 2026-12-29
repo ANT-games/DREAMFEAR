@@ -1009,14 +1009,6 @@
 								{
 									"id": "is-overlapping-another-object",
 									"objectClass": "bullets",
-									"sid": 911354561592792,
-									"parameters": {
-										"object": "walls"
-									}
-								},
-								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "bullets",
 									"sid": 269111049543499,
 									"parameters": {
 										"object": "sprike"
@@ -1172,6 +1164,171 @@
 										}
 									],
 									"sid": 486455138306795
+								}
+							],
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "bullets",
+									"sid": 926595383441157,
+									"parameters": {
+										"object": "walls"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "bullets",
+									"sid": 831243786054063,
+									"parameters": {
+										"object": "bulletHitParticle",
+										"layer": "\"obj2\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "bulletHitParticle",
+									"sid": 628965067835538,
+									"parameters": {
+										"angle": "bullets.Angle"
+									}
+								}
+							],
+							"sid": 972438144403375,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bullets",
+											"sid": 849765279220909,
+											"parameters": {
+												"instance-variable": "size",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "bulletHitParticle",
+											"sid": 533792733343819,
+											"parameters": {
+												"animation": "\"wallSmall\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 379931658935240
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bullets",
+											"sid": 930508418183397,
+											"parameters": {
+												"instance-variable": "size",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "bulletHitParticle",
+											"sid": 756594792778208,
+											"parameters": {
+												"animation": "\"wallBig\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 344206358377572
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bullets",
+											"sid": 223377539599028,
+											"parameters": {
+												"instance-variable": "size",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "bulletHitParticle",
+											"sid": 454017607763332,
+											"parameters": {
+												"animation": "\"wallBig\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-effect-enabled",
+											"objectClass": "bulletHitParticle",
+											"sid": 627698911586293,
+											"parameters": {
+												"mode": "enable",
+												"effect": "\"laserBlue\""
+											}
+										}
+									],
+									"sid": 380175348111597
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bullets",
+											"sid": 623455572503091,
+											"parameters": {
+												"instance-variable": "size",
+												"comparison": 0,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "bulletHitParticle",
+											"sid": 351721969029870,
+											"parameters": {
+												"animation": "\"wallBig\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-effect-enabled",
+											"objectClass": "bulletHitParticle",
+											"sid": 360558691831175,
+											"parameters": {
+												"mode": "enable",
+												"effect": "\"laserRed\""
+											}
+										}
+									],
+									"sid": 632108773928298
 								}
 							],
 							"isOrBlock": true
