@@ -362,6 +362,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 763880031049053,
+							"parameters": {
+								"where": "back",
+								"value": "\"doubleXpChance\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 408698196517661,
 							"parameters": {
 								"where": "back",
@@ -1545,10 +1555,492 @@
 						{
 							"eventType": "group",
 							"disabled": false,
-							"title": "slowCloseEnemies",
+							"title": "doubleXpChance",
 							"description": "",
 							"isActiveOnStart": true,
 							"children": [],
+							"sid": 964432489369771
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "slowCloseEnemies",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "slowCloseRange",
+									"type": "number",
+									"initialValue": "85",
+									"comment": "slowdown starts below this distance",
+									"isStatic": true,
+									"isConstant": true,
+									"sid": 423215034796601
+								},
+								{
+									"eventType": "variable",
+									"name": "slowCloseMin",
+									"type": "number",
+									"initialValue": "0.4",
+									"comment": "speed multiplier when an enemy is on top of the player",
+									"isStatic": true,
+									"isConstant": true,
+									"sid": 423215034796602
+								},
+								{
+									"eventType": "variable",
+									"name": "slowCloseSeen",
+									"type": "string",
+									"initialValue": "|",
+									"comment": "uid:originalMaxSpeed entries for enemies currently slowed",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 423215034796603
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 423215034796604
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 423215034796605,
+											"parameters": {
+												"variable": "slowCloseSeen",
+												"value": "\"|\""
+											}
+										}
+									],
+									"sid": 423215034796606
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 423215034796607
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 423215034796608,
+											"parameters": {
+												"first-value": "player1.Count",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 423215034796609,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 423215034796610,
+													"parameters": {
+														"object": "enemies"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 423215034796611,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 423215034796612,
+															"parameters": {
+																"first-value": "distance(player1.X, player1.Y, enemies.X, enemies.Y)",
+																"comparison": 2,
+																"second-value": "slowCloseRange"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "enemies",
+															"sid": 423215034796613,
+															"parameters": {
+																"instance-variable": "hp",
+																"comparison": 4,
+																"value": "0"
+															}
+														},
+														{
+															"id": "is-animation-playing",
+															"objectClass": "enemies",
+															"sid": 423215034796614,
+															"parameters": {
+																"animation": "\"death\""
+															},
+															"isInverted": true
+														}
+													],
+													"actions": [],
+													"sid": 423215034796615,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 423215034796616,
+																	"parameters": {
+																		"first-value": "find(slowCloseSeen, \"|\" & enemies.UID & \":\")",
+																		"comparison": 2,
+																		"second-value": "0"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 423215034796617,
+																	"parameters": {
+																		"variable": "slowCloseSeen",
+																		"value": "slowCloseSeen & enemies.UID & \":\" & enemies.maxSpeed & \"|\""
+																	}
+																}
+															],
+															"sid": 423215034796618
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"type": "comment",
+																	"text": "closer than slowCloseRange: speed falls from full at the edge to slowCloseMin on contact"
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "enemies",
+																	"sid": 423215034796619,
+																	"parameters": {
+																		"instance-variable": "maxSpeed",
+																		"value": "float(tokenat(mid(slowCloseSeen, find(slowCloseSeen, \"|\" & enemies.UID & \":\") + len(\"|\" & enemies.UID & \":\"), 32), 0, \"|\")) * (slowCloseMin + (1 - slowCloseMin) * distance(player1.X, player1.Y, enemies.X, enemies.Y) / slowCloseRange)"
+																	}
+																}
+															],
+															"sid": 423215034796620,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-animation-playing",
+																			"objectClass": "enemies",
+																			"sid": 423215034796621,
+																			"parameters": {
+																				"animation": "\"hurt\""
+																			},
+																			"isInverted": true
+																		},
+																		{
+																			"id": "is-animation-playing",
+																			"objectClass": "enemies",
+																			"sid": 423215034796622,
+																			"parameters": {
+																				"animation": "\"attack\""
+																			},
+																			"isInverted": true
+																		},
+																		{
+																			"id": "compare-instance-variable",
+																			"objectClass": "enemies",
+																			"sid": 423215034796623,
+																			"parameters": {
+																				"instance-variable": "startHP",
+																				"comparison": 4,
+																				"value": "0"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-max-speed",
+																			"objectClass": "enemies",
+																			"sid": 423215034796624,
+																			"behaviorType": "8Direction",
+																			"parameters": {
+																				"max-speed": "(enemies.maxSpeed * (enemies.hp / enemies.startHP) + enemies.maxSpeed / 2.5)"
+																			}
+																		},
+																		{
+																			"id": "set-max-speed",
+																			"objectClass": "enemies",
+																			"sid": 423215034796625,
+																			"behaviorType": "Pathfinding",
+																			"parameters": {
+																				"speed": "(enemies.maxSpeed * (enemies.hp / enemies.startHP) + enemies.maxSpeed / 2.5)"
+																			}
+																		}
+																	],
+																	"sid": 423215034796626,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "is-enabled",
+																					"objectClass": "enemies",
+																					"sid": 423215034796627,
+																					"behaviorType": "Bullet"
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-speed",
+																					"objectClass": "enemies",
+																					"sid": 423215034796628,
+																					"behaviorType": "Bullet",
+																					"parameters": {
+																						"speed": "(enemies.maxSpeed * (enemies.hp / enemies.startHP) + enemies.maxSpeed / 2.5)"
+																					}
+																				}
+																			],
+																			"sid": 423215034796629
+																		}
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "else",
+																			"objectClass": "System",
+																			"sid": 423215034796630
+																		},
+																		{
+																			"id": "is-animation-playing",
+																			"objectClass": "enemies",
+																			"sid": 423215034796631,
+																			"parameters": {
+																				"animation": "\"hurt\""
+																			},
+																			"isInverted": true
+																		},
+																		{
+																			"id": "is-animation-playing",
+																			"objectClass": "enemies",
+																			"sid": 423215034796632,
+																			"parameters": {
+																				"animation": "\"attack\""
+																			},
+																			"isInverted": true
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-max-speed",
+																			"objectClass": "enemies",
+																			"sid": 423215034796633,
+																			"behaviorType": "8Direction",
+																			"parameters": {
+																				"max-speed": "enemies.maxSpeed"
+																			}
+																		},
+																		{
+																			"id": "set-max-speed",
+																			"objectClass": "enemies",
+																			"sid": 423215034796634,
+																			"behaviorType": "Pathfinding",
+																			"parameters": {
+																				"speed": "enemies.maxSpeed"
+																			}
+																		}
+																	],
+																	"sid": 423215034796635
+																}
+															]
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 423215034796636
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 423215034796637,
+															"parameters": {
+																"first-value": "find(slowCloseSeen, \"|\" & enemies.UID & \":\")",
+																"comparison": 5,
+																"second-value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "enemies",
+															"sid": 423215034796638,
+															"parameters": {
+																"instance-variable": "maxSpeed",
+																"value": "float(tokenat(mid(slowCloseSeen, find(slowCloseSeen, \"|\" & enemies.UID & \":\") + len(\"|\" & enemies.UID & \":\"), 32), 0, \"|\"))"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 423215034796639,
+															"parameters": {
+																"variable": "slowCloseSeen",
+																"value": "replace(slowCloseSeen, \"|\" & enemies.UID & \":\" & tokenat(mid(slowCloseSeen, find(slowCloseSeen, \"|\" & enemies.UID & \":\") + len(\"|\" & enemies.UID & \":\"), 32), 0, \"|\") & \"|\", \"|\")"
+															}
+														}
+													],
+													"sid": 423215034796640,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-animation-playing",
+																	"objectClass": "enemies",
+																	"sid": 423215034796641,
+																	"parameters": {
+																		"animation": "\"hurt\""
+																	},
+																	"isInverted": true
+																},
+																{
+																	"id": "is-animation-playing",
+																	"objectClass": "enemies",
+																	"sid": 423215034796642,
+																	"parameters": {
+																		"animation": "\"attack\""
+																	},
+																	"isInverted": true
+																},
+																{
+																	"id": "is-animation-playing",
+																	"objectClass": "enemies",
+																	"sid": 423215034796643,
+																	"parameters": {
+																		"animation": "\"death\""
+																	},
+																	"isInverted": true
+																},
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "enemies",
+																	"sid": 423215034796644,
+																	"parameters": {
+																		"instance-variable": "startHP",
+																		"comparison": 4,
+																		"value": "0"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-max-speed",
+																	"objectClass": "enemies",
+																	"sid": 423215034796645,
+																	"behaviorType": "8Direction",
+																	"parameters": {
+																		"max-speed": "(enemies.maxSpeed * (enemies.hp / enemies.startHP) + enemies.maxSpeed / 2.5)"
+																	}
+																},
+																{
+																	"id": "set-max-speed",
+																	"objectClass": "enemies",
+																	"sid": 423215034796646,
+																	"behaviorType": "Pathfinding",
+																	"parameters": {
+																		"speed": "(enemies.maxSpeed * (enemies.hp / enemies.startHP) + enemies.maxSpeed / 2.5)"
+																	}
+																}
+															],
+															"sid": 423215034796647
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "else",
+																	"objectClass": "System",
+																	"sid": 423215034796648
+																},
+																{
+																	"id": "is-animation-playing",
+																	"objectClass": "enemies",
+																	"sid": 423215034796649,
+																	"parameters": {
+																		"animation": "\"hurt\""
+																	},
+																	"isInverted": true
+																},
+																{
+																	"id": "is-animation-playing",
+																	"objectClass": "enemies",
+																	"sid": 423215034796650,
+																	"parameters": {
+																		"animation": "\"attack\""
+																	},
+																	"isInverted": true
+																},
+																{
+																	"id": "is-animation-playing",
+																	"objectClass": "enemies",
+																	"sid": 423215034796651,
+																	"parameters": {
+																		"animation": "\"death\""
+																	},
+																	"isInverted": true
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-max-speed",
+																	"objectClass": "enemies",
+																	"sid": 423215034796652,
+																	"behaviorType": "8Direction",
+																	"parameters": {
+																		"max-speed": "enemies.maxSpeed"
+																	}
+																},
+																{
+																	"id": "set-max-speed",
+																	"objectClass": "enemies",
+																	"sid": 423215034796653,
+																	"behaviorType": "Pathfinding",
+																	"parameters": {
+																		"speed": "enemies.maxSpeed"
+																	}
+																}
+															],
+															"sid": 423215034796654
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
 							"sid": 423215034796566
 						},
 						{

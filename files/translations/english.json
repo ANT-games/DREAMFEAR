@@ -123,6 +123,8 @@
         "reloadingRunDesc": "When reloading, your running speed increases significantly",
         "slowCloseEnemiesName": "Don't Come Too Close!",
         "slowCloseEnemiesDesc": "The closer your enemies are to you, the slower they move.",
+        "doubleXpChanceName": "Double It!",
+        "doubleXpChanceDesc": "There's a 20% chance the enemy will reward you with double XP",
         "youDied": "YOU DIED",
         "earned": "Earned",
         "killed": "Enemies killed",
