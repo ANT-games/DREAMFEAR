@@ -117,6 +117,8 @@
         "bladeDesc": "A blade that spins around you and deals damage to enemies",
         "waveName": "And Hell For All",
         "waveDesc": "Sometimes you create a wave of bullets that deals damage to nearby enemies",
+        "totalRecoverName": "Recover",
+        "totalRecoverDesc": "Fully restores HP and bombs",
         "youDied": "YOU DIED",
         "earned": "Earned",
         "killed": "Enemies killed",
