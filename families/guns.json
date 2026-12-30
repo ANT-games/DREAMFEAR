@@ -115,6 +115,10 @@
 		"autoShotgun",
 		"powerShotgun",
 		"laserGun",
-		"pneumaticGun"
+		"pneumaticGun",
+		"powerRevolver",
+		"pneumaticRiffle",
+		"laserRedRiffle",
+		"minigun"
 	]
 }

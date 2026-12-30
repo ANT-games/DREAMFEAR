@@ -89,6 +89,10 @@
 		"laserGunBullet",
 		"pneumaticBullet",
 		"summonEyeBullet",
-		"waveBullet"
+		"waveBullet",
+		"powerRevolverBullet",
+		"pneumaticRiffleBullet",
+		"laserRiffleBullet",
+		"minigunBullet"
 	]
 }

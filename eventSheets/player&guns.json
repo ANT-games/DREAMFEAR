@@ -2400,6 +2400,80 @@
 											"conditions": [
 												{
 													"id": "is-boolean-instance-variable-set",
+													"objectClass": "powerRevolver",
+													"sid": 916802725678408,
+													"parameters": {
+														"instance-variable": "isUsed"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 720542927934910,
+													"parameters": {
+														"interval-seconds": "powerRevolver.fireRate"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "powerRevolver",
+													"sid": 260654349627486,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"comparison": 4,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "powerRevolver",
+													"sid": 881178688392497,
+													"parameters": {
+														"object": "powerRevolverBullet",
+														"layer": "\"bullets\"",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "shake",
+													"objectClass": "camera",
+													"sid": 229482624390396,
+													"behaviorType": "ScrollTo",
+													"parameters": {
+														"magnitude": "7 * (screenShake/100)",
+														"duration": "0.1",
+														"mode": "reducing-magnitude"
+													}
+												},
+												{
+													"id": "subtract-from-instvar",
+													"objectClass": "powerRevolver",
+													"sid": 616224388971331,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"value": "1"
+													}
+												},
+												{
+													"callFunction": "substractStress",
+													"sid": 548785079540595
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 799294802760627
+												}
+											],
+											"sid": 568438801863039
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
 													"objectClass": "laserPistol",
 													"sid": 992223995525028,
 													"parameters": {
@@ -2548,6 +2622,80 @@
 											"conditions": [
 												{
 													"id": "is-boolean-instance-variable-set",
+													"objectClass": "laserRedRiffle",
+													"sid": 346410910668477,
+													"parameters": {
+														"instance-variable": "isUsed"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 823327649458896,
+													"parameters": {
+														"interval-seconds": "laserRedRiffle.fireRate"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "laserRedRiffle",
+													"sid": 677379280859919,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"comparison": 4,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "laserRedRiffle",
+													"sid": 426188131022242,
+													"parameters": {
+														"object": "laserRiffleBullet",
+														"layer": "\"bullets\"",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "shake",
+													"objectClass": "camera",
+													"sid": 418303115466853,
+													"behaviorType": "ScrollTo",
+													"parameters": {
+														"magnitude": "5 * (screenShake/100)",
+														"duration": "0.25",
+														"mode": "reducing-magnitude"
+													}
+												},
+												{
+													"id": "subtract-from-instvar",
+													"objectClass": "laserRedRiffle",
+													"sid": 579180772618774,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"value": "1"
+													}
+												},
+												{
+													"callFunction": "substractStress",
+													"sid": 845687309658863
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 330936793558196
+												}
+											],
+											"sid": 184669937951191
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
 													"objectClass": "pneumaticGun",
 													"sid": 360709501477771,
 													"parameters": {
@@ -2616,6 +2764,80 @@
 												}
 											],
 											"sid": 808611590031041
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "pneumaticRiffle",
+													"sid": 845918554821204,
+													"parameters": {
+														"instance-variable": "isUsed"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 465999936689861,
+													"parameters": {
+														"interval-seconds": "pneumaticRiffle.fireRate"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "pneumaticRiffle",
+													"sid": 606925240713015,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"comparison": 4,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "pneumaticRiffle",
+													"sid": 195459443177643,
+													"parameters": {
+														"object": "pneumaticRiffleBullet",
+														"layer": "\"bullets\"",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "shake",
+													"objectClass": "camera",
+													"sid": 564815419454398,
+													"behaviorType": "ScrollTo",
+													"parameters": {
+														"magnitude": "5 * (screenShake/100)",
+														"duration": "0.25",
+														"mode": "reducing-magnitude"
+													}
+												},
+												{
+													"id": "subtract-from-instvar",
+													"objectClass": "pneumaticRiffle",
+													"sid": 451469562075705,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"value": "1"
+													}
+												},
+												{
+													"callFunction": "substractStress",
+													"sid": 502720817774106
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 216568280762563
+												}
+											],
+											"sid": 139211871006610
 										},
 										{
 											"eventType": "block",
@@ -2764,6 +2986,80 @@
 												}
 											],
 											"sid": 124396520470241
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "minigun",
+													"sid": 197022018364776,
+													"parameters": {
+														"instance-variable": "isUsed"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 348932350577016,
+													"parameters": {
+														"interval-seconds": "minigun.fireRate"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "minigun",
+													"sid": 947243261229158,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"comparison": 4,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "minigun",
+													"sid": 845630330755849,
+													"parameters": {
+														"object": "minigunBullet",
+														"layer": "\"bullets\"",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "shake",
+													"objectClass": "camera",
+													"sid": 235495677245465,
+													"behaviorType": "ScrollTo",
+													"parameters": {
+														"magnitude": "4* (screenShake/100)",
+														"duration": "0.1",
+														"mode": "reducing-magnitude"
+													}
+												},
+												{
+													"id": "subtract-from-instvar",
+													"objectClass": "minigun",
+													"sid": 722672158447633,
+													"parameters": {
+														"instance-variable": "bulletsInTheGun",
+														"value": "1"
+													}
+												},
+												{
+													"callFunction": "substractStress",
+													"sid": 657666119259250
+												},
+												{
+													"callFunction": "bulletRecovery",
+													"sid": 743753138638977
+												}
+											],
+											"sid": 874462720326288
 										},
 										{
 											"eventType": "block",

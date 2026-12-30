@@ -103,6 +103,38 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "guns",
+											"sid": 614272466918363,
+											"parameters": {
+												"instance-variable": "gunName",
+												"comparison": 0,
+												"value": "\"powerRevolver\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 621281237087118,
+											"parameters": {
+												"audio-file": {
+													"path": "shooting/power revolver"
+												},
+												"loop": "not-looping",
+												"volume": "-8 + (sfx_volume - 100) + random(-2,2)",
+												"stereo-pan": "0",
+												"tag-optional": "\"shot\""
+											}
+										}
+									],
+									"sid": 969844152162722
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guns",
 											"sid": 494032566589340,
 											"parameters": {
 												"instance-variable": "gunName",
@@ -524,6 +556,70 @@
 										}
 									],
 									"sid": 130350901412359
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guns",
+											"sid": 931078909152108,
+											"parameters": {
+												"instance-variable": "gunName",
+												"comparison": 0,
+												"value": "\"laserRedRiffle\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 791457889933166,
+											"parameters": {
+												"audio-file": {
+													"path": "shooting/laser riffle "
+												},
+												"loop": "not-looping",
+												"volume": "-10+ (sfx_volume - 100) + random(-2, 2)",
+												"stereo-pan": "0",
+												"tag-optional": "\"shot\""
+											}
+										}
+									],
+									"sid": 256330194822388
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guns",
+											"sid": 882872967666581,
+											"parameters": {
+												"instance-variable": "gunName",
+												"comparison": 0,
+												"value": "\"minigun\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 597655036272668,
+											"parameters": {
+												"audio-file": {
+													"path": "shooting/machine gun"
+												},
+												"loop": "not-looping",
+												"volume": "-10+ (sfx_volume - 100) + random(-2, 2)",
+												"stereo-pan": "0",
+												"tag-optional": "\"shot\""
+											}
+										}
+									],
+									"sid": 440943710830917
 								}
 							]
 						}

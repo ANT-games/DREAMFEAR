@@ -1,0 +1,89 @@
+{
+	"name": "minigun",
+	"plugin-id": "Sprite",
+	"sid": 878665185351159,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 17,
+						"height": 9,
+						"originX": 0.29411764705882354,
+						"originY": 0.3333333333333333,
+						"originalSource": "C:\\Users\\Administrator\\Desktop\\Roboid Graphics\\Guns\\RoboCatGun\\RGunA1.png",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7090260,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "muzzle",
+								"x": 1,
+								"y": 0.4444444444444444
+							},
+							{
+								"name": "shotEffect",
+								"x": 1,
+								"y": 0.4444444444444444
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 267265705807174,
+				"name": "hands",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 17,
+						"height": 9,
+						"originX": 0.29411764705882354,
+						"originY": 0.3333333333333333,
+						"originalSource": "C:\\Users\\Administrator\\Desktop\\Roboid Graphics\\Guns\\RoboCatGun\\RGunA1.png",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6380230,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "muzzle",
+								"x": 1,
+								"y": 0.4444444444444444
+							},
+							{
+								"name": "shotEffect",
+								"x": 1,
+								"y": 0.4444444444444444
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 696865904938135,
+				"name": "no hands",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

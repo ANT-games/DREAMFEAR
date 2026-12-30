@@ -1,0 +1,119 @@
+{
+	"name": "pneumaticRiffle",
+	"plugin-id": "Sprite",
+	"sid": 648136297357830,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 19,
+						"height": 9,
+						"originX": 0.3684210526315789,
+						"originY": 0.5555555555555556,
+						"originalSource": "C:\\Users\\Administrator\\Desktop\\Roboid Graphics\\Guns\\RoboCatGun\\RGunA1.png",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7468215,
+						"collisionPoly": {
+							"points": [
+								0.3085872576177286,
+								1,
+								0.3085872576177286,
+								1,
+								0.6768462551033455,
+								1,
+								1,
+								1,
+								1,
+								1,
+								1,
+								1,
+								0.6768462551033455,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "muzzle",
+								"x": 0.9473684210526315,
+								"y": 0.2222222222222222
+							},
+							{
+								"name": "shotEffect",
+								"x": 0.9473684210526315,
+								"y": 0.2222222222222222
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 640918355897234,
+				"name": "hands",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 19,
+						"height": 9,
+						"originX": 0.3684210526315789,
+						"originY": 0.5555555555555556,
+						"originalSource": "C:\\Users\\Administrator\\Desktop\\Roboid Graphics\\Guns\\RoboCatGun\\RGunA1.png",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8356921,
+						"collisionPoly": {
+							"points": [
+								0.02770083102493074,
+								0,
+								1,
+								0,
+								1,
+								0.802469135802469,
+								0.02770083102493074,
+								0.802469135802469
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "muzzle",
+								"x": 0.9473684210526315,
+								"y": 0.2222222222222222
+							},
+							{
+								"name": "shotEffect",
+								"x": 0.9473684210526315,
+								"y": 0.2222222222222222
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 300506554116221,
+				"name": "no hands",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

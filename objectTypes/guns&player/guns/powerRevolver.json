@@ -1,0 +1,89 @@
+{
+	"name": "powerRevolver",
+	"plugin-id": "Sprite",
+	"sid": 927251380645966,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 16,
+						"height": 16,
+						"originX": 0.4375,
+						"originY": 0.5625,
+						"originalSource": "C:\\Users\\Administrator\\Desktop\\Roboid Graphics\\Guns\\RoboCatGun\\RGunA1.png",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6895491,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "muzzle",
+								"x": 0.875,
+								"y": 0.375
+							},
+							{
+								"name": "shotEffect",
+								"x": 0.875,
+								"y": 0.375
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 244212089419118,
+				"name": "hands",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 16,
+						"height": 16,
+						"originX": 0.4375,
+						"originY": 0.5625,
+						"originalSource": "C:\\Users\\Administrator\\Desktop\\Roboid Graphics\\Guns\\RoboCatGun\\RGunA1.png",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5380886,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "muzzle",
+								"x": 0.875,
+								"y": 0.375
+							},
+							{
+								"name": "shotEffect",
+								"x": 0.875,
+								"y": 0.375
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 425588636068464,
+				"name": "no hands",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

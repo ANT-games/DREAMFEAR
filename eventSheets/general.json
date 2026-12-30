@@ -275,6 +275,154 @@
 						{
 							"id": "on-key-pressed",
 							"objectClass": "Keyboard",
+							"sid": 451192543225348,
+							"parameters": {
+								"key": 53
+							}
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Keyboard",
+							"sid": 934405786314443,
+							"parameters": {
+								"key": 71
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 841610538231596,
+							"parameters": {
+								"object-to-create": "powerRevolver",
+								"layer": "\"guns\"",
+								"x": "player1.X + 40",
+								"y": "player1.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 485575708940599
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 630666547269838,
+							"parameters": {
+								"key": 54
+							}
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Keyboard",
+							"sid": 469788250986424,
+							"parameters": {
+								"key": 71
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 651164081599731,
+							"parameters": {
+								"object-to-create": "pneumaticRiffle",
+								"layer": "\"guns\"",
+								"x": "player1.X + 40",
+								"y": "player1.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 989018994522879
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 710826398672655,
+							"parameters": {
+								"key": 55
+							}
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Keyboard",
+							"sid": 505437534265160,
+							"parameters": {
+								"key": 71
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 729645460546203,
+							"parameters": {
+								"object-to-create": "laserRedRiffle",
+								"layer": "\"guns\"",
+								"x": "player1.X + 40",
+								"y": "player1.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 424694439512825
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 831468637652962,
+							"parameters": {
+								"key": 56
+							}
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Keyboard",
+							"sid": 242127034205040,
+							"parameters": {
+								"key": 71
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 454144764696536,
+							"parameters": {
+								"object-to-create": "minigun",
+								"layer": "\"guns\"",
+								"x": "player1.X + 40",
+								"y": "player1.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 348177236837255
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
 							"sid": 342127002126423,
 							"parameters": {
 								"key": 49

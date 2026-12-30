@@ -676,7 +676,11 @@
 							"autoShotgun",
 							"powerShotgun",
 							"laserGun",
-							"pneumaticGun"
+							"pneumaticGun",
+							"powerRevolver",
+							"pneumaticRiffle",
+							"laserRedRiffle",
+							"minigun"
 						],
 						"subfolders": [],
 						"name": "guns"
@@ -697,7 +701,11 @@
 							"laserGunBullet",
 							"pneumaticBullet",
 							"summonEyeBullet",
-							"waveBullet"
+							"waveBullet",
+							"powerRevolverBullet",
+							"pneumaticRiffleBullet",
+							"laserRiffleBullet",
+							"minigunBullet"
 						],
 						"subfolders": [],
 						"name": "bullets"
@@ -1137,6 +1145,38 @@
 							"name": "pneumatic gun.webm",
 							"type": "audio/webm; codecs=opus",
 							"sid": 465947409774066,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "power revolver.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 487621256693879,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "pneumatic riffle.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 603189427801607,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "laser riffle .webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 548038305945880,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "machine gun.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 748982036748509,
 							"file-info": {
 								"purpose": "none"
 							}
