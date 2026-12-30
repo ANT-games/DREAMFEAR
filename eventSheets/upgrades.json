@@ -372,6 +372,16 @@
 						{
 							"id": "push",
 							"objectClass": "upgradesAvailableArray",
+							"sid": 476303706919570,
+							"parameters": {
+								"where": "back",
+								"value": "\"crossfire\"",
+								"axis": "x"
+							}
+						},
+						{
+							"id": "push",
+							"objectClass": "upgradesAvailableArray",
 							"sid": 763880031049053,
 							"parameters": {
 								"where": "back",
@@ -476,16 +486,6 @@
 							"parameters": {
 								"where": "back",
 								"value": "\"enemyBulletSpeed\"",
-								"axis": "x"
-							}
-						},
-						{
-							"id": "push",
-							"objectClass": "upgradesAvailableArray",
-							"sid": 451812841084216,
-							"parameters": {
-								"where": "back",
-								"value": "\"crossfire\"",
 								"axis": "x"
 							}
 						},
@@ -6185,6 +6185,374 @@
 																	"conditions": [
 																		{
 																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "powerRevolver",
+																			"sid": 346721770902983,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 512823022618175,
+																			"parameters": {
+																				"object": "powerRevolverBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 573249398630026,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerRevolverBullet",
+																			"sid": 307477552589875,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerRevolverBullet",
+																			"sid": 179966556098280,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 207163633624109,
+																			"parameters": {
+																				"object": "powerRevolverBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 390932291329824,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "powerRevolverBullet",
+																			"sid": 677946990322010,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "powerRevolverBullet",
+																			"sid": 732884787377005,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		}
+																	],
+																	"sid": 622192432052953
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "pneumaticRiffle",
+																			"sid": 899236972875448,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 171145623596613,
+																			"parameters": {
+																				"object": "pneumaticRiffleBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 391937757770185,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "pneumaticRiffleBullet",
+																			"sid": 634609403438644,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "pneumaticRiffleBullet",
+																			"sid": 441590321053877,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 801935208007020,
+																			"parameters": {
+																				"object": "pneumaticRiffleBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 910929310024399,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "pneumaticRiffleBullet",
+																			"sid": 629124967434960,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "pneumaticRiffleBullet",
+																			"sid": 556411123475530,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		}
+																	],
+																	"sid": 717159918652228
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "laserRedRiffle",
+																			"sid": 457047200602638,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 622774864400165,
+																			"parameters": {
+																				"object": "laserRiffleBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 555065556505471,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "laserRiffleBullet",
+																			"sid": 431038022520130,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "laserRiffleBullet",
+																			"sid": 779413341203609,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 877051412618089,
+																			"parameters": {
+																				"object": "laserRiffleBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 758599030870949,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "laserRiffleBullet",
+																			"sid": 747282596444269,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "laserRiffleBullet",
+																			"sid": 902449645328122,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		}
+																	],
+																	"sid": 595951124419989
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
+																			"objectClass": "minigun",
+																			"sid": 722745952284428,
+																			"parameters": {
+																				"instance-variable": "isUsed"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 974486621406540,
+																			"parameters": {
+																				"object": "minigunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 438468481745931,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "minigunBullet",
+																			"sid": 199555511028816,
+																			"parameters": {
+																				"angle": "guns.Angle + 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "minigunBullet",
+																			"sid": 350102836533449,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle + 90 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "spawn-another-object",
+																			"objectClass": "guns",
+																			"sid": 272478359652843,
+																			"parameters": {
+																				"object": "minigunBullet",
+																				"layer": "\"bullets\"",
+																				"image-point": "1",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 660569666293430,
+																			"parameters": {
+																				"variable": "crossfireJitter",
+																				"value": "random(-guns.spread, guns.spread)"
+																			}
+																		},
+																		{
+																			"id": "set-angle",
+																			"objectClass": "minigunBullet",
+																			"sid": 624916974632403,
+																			"parameters": {
+																				"angle": "guns.Angle - 45 + crossfireJitter"
+																			}
+																		},
+																		{
+																			"id": "set-angle-of-motion",
+																			"objectClass": "minigunBullet",
+																			"sid": 154451063008360,
+																			"behaviorType": "Bullet",
+																			"parameters": {
+																				"angle": "guns.Angle - 90 + crossfireJitter"
+																			}
+																		}
+																	],
+																	"sid": 716894463903240
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "is-boolean-instance-variable-set",
 																			"objectClass": "revolver",
 																			"sid": 774837849423092,
 																			"parameters": {
@@ -10399,32 +10767,32 @@
 																		}
 																	],
 																	"sid": 645889495318725
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "else",
+																			"objectClass": "System",
+																			"sid": 657307103958882
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 874157649639184,
+																			"parameters": {
+																				"variable": "crossfireLastAmmo",
+																				"value": "guns.bulletsInTheGun"
+																			}
+																		}
+																	],
+																	"sid": 544806257524460
 																}
 															]
 														}
 													]
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "else",
-															"objectClass": "System",
-															"sid": 645889495318620
-														}
-													],
-													"actions": [
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 645889495318621,
-															"parameters": {
-																"variable": "crossfireLastAmmo",
-																"value": "guns.bulletsInTheGun"
-															}
-														}
-													],
-													"sid": 645889495318622
 												}
 											]
 										}
@@ -14866,7 +15234,7 @@
 							"sid": 202016235502105,
 							"parameters": {
 								"variable": "gunWeightTotal",
-								"value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1))"
+								"value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1)) + (powerRevolver.level = layoutGunLevel ? 10 : (powerRevolver.level < layoutGunLevel ? 3 : 1)) + (pneumaticRiffle.level = layoutGunLevel ? 10 : (pneumaticRiffle.level < layoutGunLevel ? 3 : 1)) + (laserRedRiffle.level = layoutGunLevel ? 10 : (laserRedRiffle.level < layoutGunLevel ? 3 : 1)) + (minigun.level = layoutGunLevel ? 10 : (minigun.level < layoutGunLevel ? 3 : 1))"
 							}
 						},
 						{
@@ -15212,6 +15580,16 @@
 									"id": "else",
 									"objectClass": "System",
 									"sid": 202016235502160
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235503001,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1))"
+									}
 								}
 							],
 							"actions": [
@@ -15226,6 +15604,124 @@
 								}
 							],
 							"sid": 202016235502141
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235503002
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235503003,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1)) + (powerRevolver.level = layoutGunLevel ? 10 : (powerRevolver.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235503004,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "12"
+									}
+								}
+							],
+							"sid": 202016235503005
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235503006
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235503007,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1)) + (powerRevolver.level = layoutGunLevel ? 10 : (powerRevolver.level < layoutGunLevel ? 3 : 1)) + (pneumaticRiffle.level = layoutGunLevel ? 10 : (pneumaticRiffle.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235503008,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "13"
+									}
+								}
+							],
+							"sid": 202016235503009
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235503010
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 202016235503011,
+									"parameters": {
+										"first-value": "gunSpawnRoll",
+										"comparison": 2,
+										"second-value": "(shotgun.level = layoutGunLevel ? 10 : (shotgun.level < layoutGunLevel ? 3 : 1)) + (uzi.level = layoutGunLevel ? 10 : (uzi.level < layoutGunLevel ? 3 : 1)) + (riffle1.level = layoutGunLevel ? 10 : (riffle1.level < layoutGunLevel ? 3 : 1)) + (laserPistol.level = layoutGunLevel ? 10 : (laserPistol.level < layoutGunLevel ? 3 : 1)) + (riffle.level = layoutGunLevel ? 10 : (riffle.level < layoutGunLevel ? 3 : 1)) + (granateThrower.level = layoutGunLevel ? 10 : (granateThrower.level < layoutGunLevel ? 3 : 1)) + (sniperRiffle.level = layoutGunLevel ? 10 : (sniperRiffle.level < layoutGunLevel ? 3 : 1)) + (autoShotgun.level = layoutGunLevel ? 10 : (autoShotgun.level < layoutGunLevel ? 3 : 1)) + (powerShotgun.level = layoutGunLevel ? 10 : (powerShotgun.level < layoutGunLevel ? 3 : 1)) + (laserGun.level = layoutGunLevel ? 10 : (laserGun.level < layoutGunLevel ? 3 : 1)) + (pneumaticGun.level = layoutGunLevel ? 10 : (pneumaticGun.level < layoutGunLevel ? 3 : 1)) + (powerRevolver.level = layoutGunLevel ? 10 : (powerRevolver.level < layoutGunLevel ? 3 : 1)) + (pneumaticRiffle.level = layoutGunLevel ? 10 : (pneumaticRiffle.level < layoutGunLevel ? 3 : 1)) + (laserRedRiffle.level = layoutGunLevel ? 10 : (laserRedRiffle.level < layoutGunLevel ? 3 : 1))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235503012,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "14"
+									}
+								}
+							],
+							"sid": 202016235503013
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 202016235503014
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 202016235503015,
+									"parameters": {
+										"variable": "randomGunPick",
+										"value": "15"
+									}
+								}
+							],
+							"sid": 202016235503016
 						},
 						{
 							"eventType": "block",
@@ -15633,6 +16129,154 @@
 								}
 							],
 							"sid": 999685045529488
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 202016235503017,
+									"parameters": {
+										"variable": "randomGunPick",
+										"comparison": 0,
+										"value": "12"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "gunGivingZone",
+									"sid": 202016235503018,
+									"parameters": {
+										"object": "powerRevolver",
+										"layer": "\"obj0\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"type": "script",
+									"language": "javascript",
+									"script": [
+										"console.log(\"GUN SPAWNED\")"
+									]
+								}
+							],
+							"sid": 202016235503019
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 202016235503020,
+									"parameters": {
+										"variable": "randomGunPick",
+										"comparison": 0,
+										"value": "13"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "gunGivingZone",
+									"sid": 202016235503021,
+									"parameters": {
+										"object": "pneumaticRiffle",
+										"layer": "\"obj0\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"type": "script",
+									"language": "javascript",
+									"script": [
+										"console.log(\"GUN SPAWNED\")"
+									]
+								}
+							],
+							"sid": 202016235503022
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 202016235503023,
+									"parameters": {
+										"variable": "randomGunPick",
+										"comparison": 0,
+										"value": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "gunGivingZone",
+									"sid": 202016235503024,
+									"parameters": {
+										"object": "laserRedRiffle",
+										"layer": "\"obj0\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"type": "script",
+									"language": "javascript",
+									"script": [
+										"console.log(\"GUN SPAWNED\")"
+									]
+								}
+							],
+							"sid": 202016235503025
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 202016235503026,
+									"parameters": {
+										"variable": "randomGunPick",
+										"comparison": 0,
+										"value": "15"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "gunGivingZone",
+									"sid": 202016235503027,
+									"parameters": {
+										"object": "minigun",
+										"layer": "\"obj0\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"type": "script",
+									"language": "javascript",
+									"script": [
+										"console.log(\"GUN SPAWNED\")"
+									]
+								}
+							],
+							"sid": 202016235503028
 						}
 					]
 				}

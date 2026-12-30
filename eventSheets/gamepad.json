@@ -1110,6 +1110,166 @@
 								}
 							],
 							"sid": 184095930579183
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "powerRevolver",
+									"sid": 77112233002001,
+									"parameters": {
+										"instance-variable": "isUsed"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "gamepad-vibrate-trigger-rumble",
+									"objectClass": "Gamepad",
+									"sid": 77112233002002,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "100",
+										"weak-magnitude": "50",
+										"strong-magnitude": "50",
+										"left-trigger": "50",
+										"right-trigger": "100"
+									}
+								},
+								{
+									"id": "gamepad-vibrate",
+									"objectClass": "Gamepad",
+									"sid": 77112233002003,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "200",
+										"weak-magnitude": "40",
+										"strong-magnitude": "60"
+									}
+								}
+							],
+							"sid": 77112233002004
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "pneumaticRiffle",
+									"sid": 77112233002011,
+									"parameters": {
+										"instance-variable": "isUsed"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "gamepad-vibrate-trigger-rumble",
+									"objectClass": "Gamepad",
+									"sid": 77112233002012,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "150",
+										"weak-magnitude": "80",
+										"strong-magnitude": "80",
+										"left-trigger": "70",
+										"right-trigger": "100"
+									}
+								},
+								{
+									"id": "gamepad-vibrate",
+									"objectClass": "Gamepad",
+									"sid": 77112233002013,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "150",
+										"weak-magnitude": "65",
+										"strong-magnitude": "90"
+									}
+								}
+							],
+							"sid": 77112233002014
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "laserRedRiffle",
+									"sid": 77112233002021,
+									"parameters": {
+										"instance-variable": "isUsed"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "gamepad-vibrate-trigger-rumble",
+									"objectClass": "Gamepad",
+									"sid": 77112233002022,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "200",
+										"weak-magnitude": "50",
+										"strong-magnitude": "40",
+										"left-trigger": "80",
+										"right-trigger": "100"
+									}
+								},
+								{
+									"id": "gamepad-vibrate",
+									"objectClass": "Gamepad",
+									"sid": 77112233002023,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "200",
+										"weak-magnitude": "50",
+										"strong-magnitude": "70"
+									}
+								}
+							],
+							"sid": 77112233002024
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "minigun",
+									"sid": 77112233002031,
+									"parameters": {
+										"instance-variable": "isUsed"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "gamepad-vibrate-trigger-rumble",
+									"objectClass": "Gamepad",
+									"sid": 77112233002032,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "50",
+										"weak-magnitude": "30",
+										"strong-magnitude": "40",
+										"left-trigger": "40",
+										"right-trigger": "70"
+									}
+								},
+								{
+									"id": "gamepad-vibrate",
+									"objectClass": "Gamepad",
+									"sid": 77112233002033,
+									"parameters": {
+										"gamepad": "0",
+										"duration": "100",
+										"weak-magnitude": "25",
+										"strong-magnitude": "45"
+									}
+								}
+							],
+							"sid": 77112233002034
 						}
 					]
 				}

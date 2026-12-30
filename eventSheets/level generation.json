@@ -322,6 +322,46 @@
 						"x": "curX*400 + 270 - 96",
 						"y": "curY*224 + 128 + 64 - 32"
 					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "powerRevolver",
+					"sid": 77112233004001,
+					"disabled": true,
+					"parameters": {
+						"x": "curX*400 + 230",
+						"y": "curY*224 + 128"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "pneumaticRiffle",
+					"sid": 77112233004002,
+					"disabled": true,
+					"parameters": {
+						"x": "curX*400 + 270",
+						"y": "curY*224 + 128"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "laserRedRiffle",
+					"sid": 77112233004003,
+					"disabled": true,
+					"parameters": {
+						"x": "curX*400 + 270",
+						"y": "curY*224 + 96"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "minigun",
+					"sid": 77112233004004,
+					"disabled": true,
+					"parameters": {
+						"x": "curX*400 + 238",
+						"y": "curY*224 + 128"
+					}
 				}
 			],
 			"sid": 140107875244005,

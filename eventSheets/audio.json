@@ -563,6 +563,38 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "guns",
+											"sid": 77112233001001,
+											"parameters": {
+												"instance-variable": "gunName",
+												"comparison": 0,
+												"value": "\"pneumaticRiffle\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 77112233001002,
+											"parameters": {
+												"audio-file": {
+													"path": "shooting/pneumatic riffle"
+												},
+												"loop": "not-looping",
+												"volume": "-10+ (sfx_volume - 100) + random(-2, 2)",
+												"stereo-pan": "0",
+												"tag-optional": "\"shot\""
+											}
+										}
+									],
+									"sid": 77112233001003
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guns",
 											"sid": 931078909152108,
 											"parameters": {
 												"instance-variable": "gunName",

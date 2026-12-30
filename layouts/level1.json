@@ -960,6 +960,222 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "powerRevolver",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "no hands",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 700,
+					"sid": 77112233003100,
+					"tags": "",
+					"instanceVariables": {
+						"isUsed": false,
+						"bulletsMax": 6,
+						"spread": 5,
+						"fireRate": 0.35,
+						"bulletsInTheGun": 6,
+						"energyNeededBullet": 1,
+						"typeFX": "powerRevolver",
+						"stress": 10,
+						"gunName": "powerRevolver",
+						"index": 0,
+						"aimDistance": 75,
+						"fireRateConst": 0,
+						"level": 1
+					},
+					"behaviors": {
+						"Pin": {
+							"properties": {
+								"destroy": false
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 900,
+						"y": -24,
+						"width": 16,
+						"height": 16,
+						"originX": 0.4375,
+						"originY": 0.5625,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "pneumaticRiffle",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "no hands",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 701,
+					"sid": 77112233003101,
+					"tags": "",
+					"instanceVariables": {
+						"isUsed": false,
+						"bulletsMax": 20,
+						"spread": 3,
+						"fireRate": 0.15,
+						"bulletsInTheGun": 10,
+						"energyNeededBullet": 1,
+						"typeFX": "pneumaticGun",
+						"stress": 10,
+						"gunName": "pneumaticRiffle",
+						"index": 5,
+						"aimDistance": 100,
+						"fireRateConst": 0,
+						"level": 4
+					},
+					"behaviors": {
+						"Pin": {
+							"properties": {
+								"destroy": false
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 924,
+						"y": -40,
+						"width": 19,
+						"height": 9,
+						"originX": 0.368421052631579,
+						"originY": 0.555555555555556,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "laserRedRiffle",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "no hands",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 702,
+					"sid": 77112233003102,
+					"tags": "",
+					"instanceVariables": {
+						"isUsed": false,
+						"bulletsMax": 30,
+						"spread": 3,
+						"fireRate": 0.1,
+						"bulletsInTheGun": 15,
+						"energyNeededBullet": 1,
+						"typeFX": "laserRed",
+						"stress": 10,
+						"gunName": "laserRedRiffle",
+						"index": 5,
+						"aimDistance": 100,
+						"fireRateConst": 0,
+						"level": 4
+					},
+					"behaviors": {
+						"Pin": {
+							"properties": {
+								"destroy": false
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 948,
+						"y": -56,
+						"width": 18,
+						"height": 8,
+						"originX": 0.388888888888889,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "minigun",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "no hands",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 703,
+					"sid": 77112233003103,
+					"tags": "",
+					"instanceVariables": {
+						"isUsed": false,
+						"bulletsMax": 150,
+						"spread": 10,
+						"fireRate": 0.05,
+						"bulletsInTheGun": 150,
+						"energyNeededBullet": 1,
+						"typeFX": "shotgun",
+						"stress": 10,
+						"gunName": "minigun",
+						"index": 3,
+						"aimDistance": 100,
+						"fireRateConst": 0,
+						"level": 4
+					},
+					"behaviors": {
+						"Pin": {
+							"properties": {
+								"destroy": false
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 972,
+						"y": -72,
+						"width": 17,
+						"height": 9,
+						"originX": 0.294117647058824,
+						"originY": 0.333333333333333,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 547382307039148,

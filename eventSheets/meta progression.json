@@ -1619,7 +1619,7 @@
 									"sid": 695259014662725,
 									"parameters": {
 										"variable": "startGunPick",
-										"value": "int(random(1, 12))"
+										"value": "int(random(1, 16))"
 									}
 								}
 							],
@@ -2097,6 +2097,178 @@
 										}
 									],
 									"sid": 695259014662835
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 695259014663001,
+											"parameters": {
+												"variable": "startGunPick",
+												"comparison": 0,
+												"value": "12"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 695259014663002,
+											"parameters": {
+												"object-to-create": "gunGivingZoneUpgrade",
+												"layer": "\"obj1\"",
+												"x": "player1.X",
+												"y": "player1.Y - 50",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "gunGivingZoneUpgrade",
+											"sid": 695259014663003,
+											"parameters": {
+												"object": "powerRevolver",
+												"layer": "\"obj0\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 695259014663004
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 695259014663005,
+											"parameters": {
+												"variable": "startGunPick",
+												"comparison": 0,
+												"value": "13"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 695259014663006,
+											"parameters": {
+												"object-to-create": "gunGivingZoneUpgrade",
+												"layer": "\"obj1\"",
+												"x": "player1.X",
+												"y": "player1.Y - 50",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "gunGivingZoneUpgrade",
+											"sid": 695259014663007,
+											"parameters": {
+												"object": "pneumaticRiffle",
+												"layer": "\"obj0\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 695259014663008
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 695259014663009,
+											"parameters": {
+												"variable": "startGunPick",
+												"comparison": 0,
+												"value": "14"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 695259014663010,
+											"parameters": {
+												"object-to-create": "gunGivingZoneUpgrade",
+												"layer": "\"obj1\"",
+												"x": "player1.X",
+												"y": "player1.Y - 50",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "gunGivingZoneUpgrade",
+											"sid": 695259014663011,
+											"parameters": {
+												"object": "laserRedRiffle",
+												"layer": "\"obj0\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 695259014663012
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 695259014663013,
+											"parameters": {
+												"variable": "startGunPick",
+												"comparison": 0,
+												"value": "15"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 695259014663014,
+											"parameters": {
+												"object-to-create": "gunGivingZoneUpgrade",
+												"layer": "\"obj1\"",
+												"x": "player1.X",
+												"y": "player1.Y - 50",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "gunGivingZoneUpgrade",
+											"sid": 695259014663015,
+											"parameters": {
+												"object": "minigun",
+												"layer": "\"obj0\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 695259014663016
 								}
 							]
 						}
