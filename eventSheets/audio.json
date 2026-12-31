@@ -32,6 +32,42 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "compare-animation-frame",
+							"objectClass": "blackHole",
+							"sid": 307285579887617,
+							"parameters": {
+								"comparison": 0,
+								"number": "0"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 119664974373621
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 345081337998706,
+							"parameters": {
+								"audio-file": {
+									"path": "magic_spell_air_04"
+								},
+								"loop": "not-looping",
+								"volume": "-12+ (sfx_volume - 100) + random(-2, 2)",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						}
+					],
+					"sid": 739594374370628
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "on-created",
 							"objectClass": "bullets",
 							"sid": 630547488587623

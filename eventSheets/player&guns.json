@@ -6183,7 +6183,7 @@
 					"eventType": "variable",
 					"name": "rickCooldownDuration",
 					"type": "number",
-					"initialValue": "30",
+					"initialValue": "15",
 					"comment": "cooldown duration in seconds",
 					"isStatic": true,
 					"isConstant": true,
@@ -6194,7 +6194,7 @@
 					"name": "rickDestroyRadius",
 					"type": "number",
 					"initialValue": "100",
-					"comment": "radius in pixels for destroying nearby enemy bullets",
+					"comment": "blackHole destroy radius in pixels",
 					"isStatic": true,
 					"isConstant": true,
 					"sid": 791560020000002
@@ -6433,34 +6433,32 @@
 									"children": [
 										{
 											"eventType": "block",
-											"conditions": [
+											"conditions": [],
+											"actions": [
 												{
-													"id": "for-each",
+													"id": "create-object",
 													"objectClass": "System",
-													"sid": 791560020000029,
+													"sid": 136703540750032,
 													"parameters": {
-														"object": "enemyBullets"
+														"object-to-create": "blackHole",
+														"layer": "\"obj1\"",
+														"x": "player1.X",
+														"y": "player1.Y",
+														"create-hierarchy": false,
+														"template-name": "\"\""
 													}
 												},
 												{
-													"id": "compare-two-values",
-													"objectClass": "System",
+													"id": "set-animation",
+													"objectClass": "blackHole",
 													"sid": 791560020000030,
 													"parameters": {
-														"first-value": "distance(player1.X, player1.Y, enemyBullets.X, enemyBullets.Y)",
-														"comparison": 3,
-														"second-value": "rickDestroyRadius"
+														"animation": "\"Animation 1\"",
+														"from": "beginning"
 													}
 												}
 											],
-											"actions": [
-												{
-													"id": "destroy",
-													"objectClass": "enemyBullets",
-													"sid": 791560020000031
-												}
-											],
-											"sid": 791560020000032
+											"sid": 791560020000031
 										}
 									]
 								}
@@ -6551,6 +6549,92 @@
 							"sid": 791560020000042
 						}
 					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 791560020000043
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 791560020000053,
+							"parameters": {
+								"first-value": "blackHole.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "blackHole",
+							"sid": 791560020000044,
+							"parameters": {
+								"x": "player1.X",
+								"y": "player1.Y"
+							}
+						}
+					],
+					"sid": 791560020000045,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 791560020000046,
+									"parameters": {
+										"object": "enemyBullets"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 791560020000047,
+									"parameters": {
+										"first-value": "distance(blackHole.X, blackHole.Y, enemyBullets.X, enemyBullets.Y)",
+										"comparison": 3,
+										"second-value": "rickDestroyRadius"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "enemyBullets",
+									"sid": 791560020000048
+								}
+							],
+							"sid": 791560020000049
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "blackHole",
+							"sid": 791560020000050,
+							"parameters": {
+								"animation": "\"Animation 1\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "blackHole",
+							"sid": 791560020000051
+						}
+					],
+					"sid": 791560020000052
 				}
 			],
 			"sid": 225075151811221

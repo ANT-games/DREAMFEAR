@@ -49828,6 +49828,15 @@
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"effects": {
+						"Bulge": {
+							"isEnabled": true,
+							"parameters": {
+								"radius": 0.5,
+								"scale": 0.4
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,

@@ -260,6 +260,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "bulge",
+			"name": "Bulge",
+			"author": "Brad Larson",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "contrast",
 			"name": "Contrast",
 			"author": "Scirra",
@@ -1002,6 +1009,14 @@
 					"name": "ui_equip_glass.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 168392292662848,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "magic_spell_air_04.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 683639705931901,
 					"file-info": {
 						"purpose": "none"
 					}
