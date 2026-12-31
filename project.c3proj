@@ -456,7 +456,9 @@
 			"gunGivingZoneUpgrade",
 			"blade",
 			"postExplosionCloud",
-			"vashAbilityCountdown"
+			"vashAbilityCountdown",
+			"rickAbilityCountdown",
+			"blackHole"
 		],
 		"subfolders": [
 			{

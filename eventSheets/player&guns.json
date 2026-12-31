@@ -6173,6 +6173,389 @@
 			"sid": 619156374932068
 		},
 		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "destroy bullets around (rick)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "rickCooldownDuration",
+					"type": "number",
+					"initialValue": "30",
+					"comment": "cooldown duration in seconds",
+					"isStatic": true,
+					"isConstant": true,
+					"sid": 791560020000001
+				},
+				{
+					"eventType": "variable",
+					"name": "rickDestroyRadius",
+					"type": "number",
+					"initialValue": "100",
+					"comment": "radius in pixels for destroying nearby enemy bullets",
+					"isStatic": true,
+					"isConstant": true,
+					"sid": 791560020000002
+				},
+				{
+					"eventType": "variable",
+					"name": "rickAbilityCooldown",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 791560020000003
+				},
+				{
+					"eventType": "variable",
+					"name": "rickPhaseEnd",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": true,
+					"isConstant": false,
+					"sid": 791560020000004
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 791560020000005
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 791560020000006,
+							"parameters": {
+								"variable": "rickAbilityCooldown",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 791560020000007,
+							"parameters": {
+								"variable": "rickPhaseEnd",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 791560020000008,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 791560020000009,
+									"parameters": {
+										"first-value": "left(LayoutName, 3)",
+										"comparison": 0,
+										"second-value": "\"lev\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 791560020000010,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"testLevel\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 791560020000011,
+									"parameters": {
+										"object-to-create": "rickAbilityCountdown",
+										"layer": "\"UI\"",
+										"x": "ViewportMidX(\"UI\")",
+										"y": "ViewportBottom(\"UI\") - 50",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "rickAbilityCountdown",
+									"sid": 791560020000012,
+									"parameters": {
+										"width": "160"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "rickAbilityCountdown",
+									"sid": 791560020000013,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 791560020000014,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 791560020000015,
+							"parameters": {
+								"variable": "currentCharacter",
+								"comparison": 0,
+								"value": "\"rick\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 791560020000016,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 791560020000017,
+									"parameters": {
+										"mouse-button": "right",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "on-button-pressed",
+									"objectClass": "Gamepad",
+									"sid": 791560020000018,
+									"parameters": {
+										"gamepad": "0",
+										"button": "right-shoulder-button"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 791560020000019,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 791560020000020,
+											"parameters": {
+												"first-value": "timescale",
+												"comparison": 1,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 791560020000021,
+											"parameters": {
+												"animation": "\"roll\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "player1",
+											"sid": 791560020000022,
+											"parameters": {
+												"animation": "\"death\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 791560020000023,
+											"parameters": {
+												"variable": "rickAbilityCooldown"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 791560020000024,
+											"parameters": {
+												"variable": "rickAbilityCooldown",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 791560020000025,
+											"parameters": {
+												"variable": "rickPhaseEnd",
+												"value": "time + rickCooldownDuration"
+											}
+										},
+										{
+											"id": "set-width",
+											"objectClass": "rickAbilityCountdown",
+											"sid": 791560020000026,
+											"parameters": {
+												"width": "160"
+											}
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "rickAbilityCountdown",
+											"sid": 791560020000027,
+											"parameters": {
+												"visibility": "visible"
+											}
+										}
+									],
+									"sid": 791560020000028,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 791560020000029,
+													"parameters": {
+														"object": "enemyBullets"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 791560020000030,
+													"parameters": {
+														"first-value": "distance(player1.X, player1.Y, enemyBullets.X, enemyBullets.Y)",
+														"comparison": 3,
+														"second-value": "rickDestroyRadius"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "enemyBullets",
+													"sid": 791560020000031
+												}
+											],
+											"sid": 791560020000032
+										}
+									]
+								}
+							],
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 791560020000033,
+									"parameters": {
+										"variable": "rickAbilityCooldown"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 791560020000034,
+									"parameters": {
+										"first-value": "time",
+										"comparison": 5,
+										"second-value": "rickPhaseEnd"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 791560020000035,
+									"parameters": {
+										"variable": "rickAbilityCooldown",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "rickAbilityCountdown",
+									"sid": 791560020000036,
+									"parameters": {
+										"width": "160"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "rickAbilityCountdown",
+									"sid": 791560020000037,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 791560020000038
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 791560020000039,
+									"parameters": {
+										"variable": "rickAbilityCooldown"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "rickAbilityCountdown",
+									"sid": 791560020000040,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "rickAbilityCountdown",
+									"sid": 791560020000041,
+									"parameters": {
+										"width": "160 * max(0, rickPhaseEnd - time) / rickCooldownDuration"
+									}
+								}
+							],
+							"sid": 791560020000042
+						}
+					]
+				}
+			],
+			"sid": 225075151811221
+		},
+		{
 			"eventType": "variable",
 			"name": "hp",
 			"type": "number",

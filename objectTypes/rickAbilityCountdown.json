@@ -1,0 +1,23 @@
+{
+	"name": "rickAbilityCountdown",
+	"plugin-id": "TiledBg",
+	"sid": 168759668578586,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 8,
+		"height": 8,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 3937534,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}
