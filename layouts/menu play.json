@@ -787,7 +787,7 @@
 					"type": "artMenu",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "vash",
+						"initial-animation": "rick",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -837,7 +837,7 @@
 						"y": 236,
 						"width": 256,
 						"height": 256,
-						"originX": 0.546875,
+						"originX": 0.5234375,
 						"originY": 1,
 						"color": [
 							1,
@@ -1028,7 +1028,7 @@
 					"type": "characterForChoice",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "closedForDemo",
+						"initial-animation": "base",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -1038,8 +1038,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"locked": true,
-						"character": "",
-						"price": 0
+						"character": "rick",
+						"price": 1000
 					},
 					"behaviors": {},
 					"effects": {
@@ -2134,6 +2134,134 @@
 					"world": {
 						"x": 89,
 						"y": 115.5,
+						"width": 6,
+						"height": 6,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "characterIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 4,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 648,
+					"sid": 787977015310162,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"closed": {
+							"isEnabled": false,
+							"parameters": {
+								"hue": 0,
+								"saturation": 0,
+								"luminosity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 64,
+						"y": 145,
+						"width": 11,
+						"height": 21,
+						"originX": 0.5454545454545454,
+						"originY": 0.38095238095238093,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "priceCharacterText",
+					"properties": {
+						"text": "1000",
+						"enable-bbcode": true,
+						"font": "Silver",
+						"size": 8,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.8901960784313725,
+							0.8666666666666667,
+							0.8196078431372549,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "top-left",
+						"read-aloud": false
+					},
+					"uid": 649,
+					"sid": 120414933418318,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 60,
+						"y": 139,
+						"width": 15,
+						"height": 19,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "coinsUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 650,
+					"sid": 875053974462005,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 57,
+						"y": 147,
 						"width": 6,
 						"height": 6,
 						"originX": 0.5,

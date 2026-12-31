@@ -138,6 +138,8 @@
         "riaDescription": "Can become completely invulnerable for 2 seconds, but will be unable to shoot",
         "vashName": "Vash",
         "vashDescription": "Can temporarily increase the rate of fire",
+        "rickName": "Rik",
+        "rickDescription": "Can destroy all the bullets around",
         "startGame": "Start",
         "upgrades": "Upgrades",
         "unlock": "Unlock",

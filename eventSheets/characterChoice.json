@@ -203,6 +203,49 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 472315123417084,
+							"parameters": {
+								"variable": "currentCharacter",
+								"comparison": 0,
+								"value": "\"rick\""
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 659231282044343
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "player1",
+							"sid": 823194655375653,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "player1",
+							"sid": 745965778351477,
+							"parameters": {
+								"object": "character5",
+								"layer": "\"characters\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 504173995258921
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "is-animation-playing",
 							"objectClass": "playableCharacters",
 							"sid": 716313028739565,
